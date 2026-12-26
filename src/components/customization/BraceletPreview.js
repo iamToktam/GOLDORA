@@ -1,0 +1,71 @@
+import { getChainStyle } from "@/lib/customization";
+import CharmShape from "./CharmShape";
+
+const CHAIN_PATH = "M120 140C120 300 520 300 520 140C520 20 120 20 120 140";
+
+function pointOnCharmArc(t) {
+  const u = 1 - t;
+  return {
+    x: u ** 3 * 120 + 3 * u * u * t * 120 + 3 * u * t * t * 520 + t ** 3 * 520,
+    y: u ** 3 * 140 + 3 * u * u * t * 300 + 3 * u * t * t * 300 + t ** 3 * 140,
+  };
+}
+
+export default function BraceletPreview({ chain, charms }) {
+  const chainStyle = getChainStyle(chain);
+  const charmScale =
+    charms.length > 8 ? 0.55 : charms.length > 6 ? 0.72 : charms.length > 4 ? 0.85 : 1;
+
+  return (
+    <svg
+      viewBox="0 0 640 360"
+      className="h-auto w-full"
+      role="img"
+      aria-label={`Live bracelet preview with ${charms.length} charms`}
+    >
+      <defs>
+        <linearGradient id="bracelet-chain-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#e2c98f" />
+          <stop offset="50%" stopColor="#b28e52" />
+          <stop offset="100%" stopColor="#d5b576" />
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="#f1eadf" />
+      <path
+        d={CHAIN_PATH}
+        fill="none"
+        stroke="url(#bracelet-chain-gold)"
+        strokeWidth={chainStyle.strokeWidth}
+        strokeDasharray={chainStyle.dashArray}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={CHAIN_PATH}
+        fill="none"
+        stroke="#fff7e6"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      {charms.map((charm, index) => {
+        const point = pointOnCharmArc((index + 1) / (charms.length + 1));
+        return (
+          <g key={charm.id} transform={`translate(${point.x} ${point.y})`}>
+            <circle r="5" fill="#faf8f3" stroke="#b28e52" strokeWidth="2" />
+            <line x1="0" y1="5" x2="0" y2="18" stroke="#b28e52" strokeWidth="2" />
+            <g transform={`translate(0 38) scale(${charmScale})`}>
+              <CharmShape shape={charm.shape} letter={charm.letter} color="#b28e52" />
+            </g>
+          </g>
+        );
+      })}
+      <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
+        LIVE 2D PREVIEW
+      </text>
+      <text x="320" y="340" textAnchor="middle" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="11">
+        {charms.length === 0 ? "Your chain, ready for charms" : `${charms.length} charms · reorder with arrows`}
+      </text>
+    </svg>
+  );
+}

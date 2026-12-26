@@ -23,7 +23,9 @@ Next.js will start on `http://localhost:3000`.
 - `/collection/necklaces`, `/collection/rings`, `/collection/earrings`, `/collection/bracelets` — category pages
 - `/product/[slug]` — demo product detail pages
 - `/journal/choosing-gold-jewelry-as-a-gift` — SEO editorial gift guide
-- `/customize` — static bespoke atelier landing page
+- `/customize` — atelier landing page with links to both designers
+- `/customize/bracelet` — interactive bracelet designer with live SVG preview
+- `/customize/name-necklace` — interactive name necklace designer with live SVG preview
 
 ## Project structure
 
@@ -38,7 +40,7 @@ Next.js will start on `http://localhost:3000`.
 
 ## Demo scope
 
-Product names, prices, and editorial copy are realistic demo content. Customization interactions, checkout, accounts, and backend ordering are not implemented. The local images are demo assets and should be replaced with owned or appropriately licensed imagery before a public launch.
+Product names, prices, and editorial copy are realistic demo content. Customization is frontend-only with live SVG previews and demo pricing; checkout, accounts, and backend ordering are not implemented. The local images are demo assets and should be replaced with owned or appropriately licensed imagery before a public launch.
 
 ## Available checks
 

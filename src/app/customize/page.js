@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import ArrowLink from "@/components/ArrowLink";
 import CollectionHero from "@/components/CollectionHero";
+import { ArrowUpRight } from "@/components/Icons";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata = {
@@ -47,6 +49,48 @@ export default function CustomizePage() {
       >
         <ArrowLink href="/customize#process">Discover the process</ArrowLink>
       </CollectionHero>
+
+      <section aria-label="Interactive jewelry designers" className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
+        <SectionHeading
+          eyebrow="Interactive designers"
+          title="Make it yours, visually."
+          description="Explore two live 2D designers. Choose your details, see the piece take shape, and reset whenever you want a fresh start."
+        />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <Link
+            href="/customize/bracelet"
+            className="group border border-line bg-cream/50 p-8 transition-colors hover:border-champagne sm:p-10"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne">01 · Bracelets</p>
+              <ArrowUpRight className="h-5 w-5 text-champagne transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </div>
+            <h2 className="mt-6 font-serif text-4xl text-ink sm:text-5xl">Bracelet Designer</h2>
+            <p className="mt-4 max-w-md text-sm leading-7 text-muted">
+              Choose a chain, add hearts, stars, flowers, letters, and more. Reorder your charms and watch the preview update live.
+            </p>
+            <span className="mt-7 inline-block border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne">
+              Open the bracelet designer
+            </span>
+          </Link>
+          <Link
+            href="/customize/name-necklace"
+            className="group border border-line bg-cream/50 p-8 transition-colors hover:border-champagne sm:p-10"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne">02 · Name necklaces</p>
+              <ArrowUpRight className="h-5 w-5 text-champagne transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </div>
+            <h2 className="mt-6 font-serif text-4xl text-ink sm:text-5xl">Name Necklace Designer</h2>
+            <p className="mt-4 max-w-md text-sm leading-7 text-muted">
+              Personalize a name pendant with your choice of plate, font, and gold finish. See every detail in a live 2D preview.
+            </p>
+            <span className="mt-7 inline-block border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne">
+              Open the name necklace designer
+            </span>
+          </Link>
+        </div>
+      </section>
 
       <section id="process" className="scroll-mt-8 mx-auto max-w-[1440px] px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
         <SectionHeading
