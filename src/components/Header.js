@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { ArrowUpRight, CloseIcon, MenuIcon } from "./Icons";
 
@@ -24,6 +24,21 @@ function isCurrentPath(pathname, href) {
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="relative z-50 border-b border-line/80 bg-ivory">
@@ -51,8 +66,8 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`text-[0.66rem] uppercase tracking-[0.18em] transition-colors hover:text-champagne ${
-                  current ? "text-champagne" : "text-ink"
+                className={`inline-flex min-h-11 items-center text-[0.66rem] uppercase tracking-[0.18em] transition-colors hover:text-champagne-dark ${
+                  current ? "text-champagne-dark" : "text-ink"
                 }`}
               >
                 {item.label}
@@ -63,19 +78,20 @@ export default function Header() {
 
         <Link
           href="/collection"
-          className="hidden items-center gap-3 border-b border-champagne/60 pb-2 text-[0.62rem] uppercase tracking-[0.18em] transition-colors hover:text-champagne lg:inline-flex"
+          className="hidden items-center gap-3 border-b border-champagne/60 pb-2 text-[0.62rem] uppercase tracking-[0.18em] transition-colors hover:text-champagne-dark lg:inline-flex"
         >
           Shop the edit
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-champagne hover:text-champagne lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark lg:hidden"
         >
           {menuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -84,7 +100,7 @@ export default function Header() {
       {menuOpen ? (
         <div
           id="mobile-navigation"
-          className="border-t border-line bg-ivory px-6 pb-8 pt-2 sm:px-10 lg:hidden"
+          className="max-h-[75vh] overflow-y-auto border-t border-line bg-ivory px-6 pb-8 pt-2 sm:px-10 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {navigation.map((item) => (
@@ -93,7 +109,9 @@ export default function Header() {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-                className="border-b border-line/70 py-4 font-serif text-2xl text-ink transition-colors hover:text-champagne"
+                className={`flex min-h-12 items-center border-b border-line/70 font-serif text-2xl transition-colors hover:text-champagne-dark ${
+                  isCurrentPath(pathname, item.href) ? "text-champagne-dark" : "text-ink"
+                }`}
               >
                 {item.label}
               </Link>
@@ -102,7 +120,7 @@ export default function Header() {
           <Link
             href="/customize#process"
             onClick={() => setMenuOpen(false)}
-            className="mt-6 inline-flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.18em] text-champagne"
+            className="mt-6 inline-flex min-h-11 items-center gap-3 text-[0.65rem] uppercase tracking-[0.18em] text-champagne-dark"
           >
             Discover the bespoke process
             <ArrowUpRight className="h-4 w-4" />

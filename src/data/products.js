@@ -40,6 +40,7 @@ export const products = [
     category: "necklaces",
     price: 890,
     image: "/images/necklace-aurelia.webp",
+    imageAlt: "Aurelia sculptural flower pendant necklace in yellow gold",
     shortDescription: "A sculptural flower pendant with a quiet, light-catching glow.",
     description:
       "Aurelia is a study in restraint and radiance. Its finely textured pendant is set with subtle diamond accents, suspended from a delicate chain that moves naturally with the wearer.",
@@ -54,6 +55,7 @@ export const products = [
     category: "rings",
     price: 1240,
     image: "/images/ring-solstice.webp",
+    imageAlt: "Solstice sculptural yellow gold ring with a round center stone",
     shortDescription: "A fluid gold band framing a brilliant center stone.",
     description:
       "Solstice brings two silhouettes into one continuous line. The polished gold band curves around a round center stone, creating a ring that feels both architectural and weightless.",
@@ -68,6 +70,7 @@ export const products = [
     category: "earrings",
     price: 760,
     image: "/images/earrings-lumiere.webp",
+    imageAlt: "Lumière petal-shaped drop earrings in yellow gold",
     shortDescription: "Petal-shaped stones meet a graceful gold drop.",
     description:
       "Lumière pairs a soft, petal-like silhouette with a delicate gold frame. Each earring is finished by hand for a gentle movement that catches the light without overwhelming the look.",
@@ -82,6 +85,7 @@ export const products = [
     category: "necklaces",
     price: 640,
     image: "/images/necklace-sora.webp",
+    imageAlt: "Sora fine textured gold chain necklace",
     shortDescription: "An easy gold chain with a soft, organic rhythm.",
     description:
       "Sora is the piece you reach for without thinking. A fine, flexible chain with an organic texture sits close to the collarbone and layers beautifully with a pendant.",
@@ -96,6 +100,7 @@ export const products = [
     category: "necklaces",
     price: 720,
     image: "/images/necklace-rosewater.webp",
+    imageAlt: "Rosewater floral pendant necklace in warm yellow gold",
     shortDescription: "A romantic floral pendant with a softly warm finish.",
     description:
       "Inspired by a flower held against the skin, Rosewater combines a fine chain with a detailed floral pendant. Its warm finish makes it an easy gift for someone who loves the familiar with a twist.",
@@ -110,6 +115,7 @@ export const products = [
     category: "rings",
     price: 540,
     image: "/images/ring-noor.webp",
+    imageAlt: "Noor set of three slender stacking rings in mixed gold finishes",
     shortDescription: "A trio of fluid bands for an effortless stacked look.",
     description:
       "Noor turns stacking into a personal composition. Three slender bands move from polished gold to a softly textured finish, ready to be worn together or apart.",
@@ -124,6 +130,7 @@ export const products = [
     category: "earrings",
     price: 430,
     image: "/images/earrings-noor.webp",
+    imageAlt: "Noor sculptural hoop earrings in yellow gold",
     shortDescription: "Sculptural hoops with a modern, minimal silhouette.",
     description:
       "Noor is a clean-lined hoop with a softly sculpted profile. The lightweight design makes an easy everyday pair, while the gold finish gives it a quietly elevated presence.",
@@ -138,6 +145,7 @@ export const products = [
     category: "bracelets",
     price: 980,
     image: "/images/bracelet-celeste.webp",
+    imageAlt: "Céleste open sculptural cuff in polished yellow gold",
     shortDescription: "An open cuff with a soft, sculptural twist.",
     description:
       "Céleste is an open cuff shaped like a continuous ribbon. Its generous curve makes a statement on its own, while the polished edges keep the silhouette refined.",
@@ -152,6 +160,7 @@ export const products = [
     category: "bracelets",
     price: 580,
     image: "/images/bracelet-serene.webp",
+    imageAlt: "Serene fine woven mesh bracelet in satin gold",
     shortDescription: "A fine woven chain with an understated finish.",
     description:
       "Serene has the quiet flexibility of a favorite chain. Its finely woven texture catches light softly and sits comfortably against the wrist, alone or alongside a cuff.",

@@ -20,7 +20,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
       aria-label={`Live gift package preview with ${jewelryLabel}, ${gift.boxStyle.name} in ${gift.boxColor.name}${engraving ? `, engraved ${engraving}` : ""}${gift.includeCard ? `, and ${gift.cardStyle.name} gift card` : ", without a gift card"}`}
     >
       <rect width="800" height="600" fill="#f1eadf" />
-      <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
+      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
         GIFT PACKAGE · LIVE 2D PREVIEW
       </text>
 
@@ -43,7 +43,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
             stroke="#b8ad9d"
             strokeDasharray="5 7"
           />
-          <text x="665" y="380" textAnchor="middle" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="11">
+          <text x="665" y="380" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
             No gift card
           </text>
         </g>
@@ -98,7 +98,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
         textAnchor="middle"
         dominantBaseline="middle"
         fill={gift.boxColor.textValue}
-        opacity={engraving ? 1 : 0.4}
+        opacity={engraving ? 1 : 0.75}
         fontFamily={gift.engravingFont.family}
         fontSize={engravingSize}
         letterSpacing="1"
@@ -108,7 +108,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
         {engravingText}
       </text>
 
-      <text x="400" y="565" textAnchor="middle" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="11">
+      <text x="400" y="565" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
         {gift.boxStyle.name} · {gift.boxColor.name} · {gift.includeCard ? gift.cardStyle.name : "No gift card"}
       </text>
     </svg>

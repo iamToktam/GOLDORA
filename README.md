@@ -16,6 +16,10 @@ npm run dev
 
 Next.js will start on `http://localhost:3000`.
 
+### Canonical site URL
+
+Canonical links, Open Graph/Twitter metadata, `sitemap.xml`, `robots.txt`, and structured data use `NEXT_PUBLIC_SITE_URL`. The local fallback is `http://localhost:3000` for preview validation. Before public deployment, set it to the site's full public HTTPS origin (without a path); see `.env.example`.
+
 ## Routes
 
 - `/` — campaign homepage with categories, featured pieces, gift editing, brand story, and atelier CTA

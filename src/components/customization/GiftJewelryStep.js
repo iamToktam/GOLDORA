@@ -45,8 +45,8 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
         >
           <BraceletIcon />
           <span className="mt-3 block font-serif text-2xl text-ink">Bracelet</span>
-          <span className="mt-1 block text-xs text-muted">Your customized bracelet · {formatPrice(getBraceletPrice(bracelet))}</span>
-          {!isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne">Selected</span> : null}
+          <span className="mt-1 block text-xs text-muted-dark">Your customized bracelet · {formatPrice(getBraceletPrice(bracelet))}</span>
+          {!isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne-dark">Selected</span> : null}
         </button>
         <button
           type="button"
@@ -56,26 +56,26 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
         >
           <NecklaceIcon />
           <span className="mt-3 block font-serif text-2xl text-ink">Name necklace</span>
-          <span className="mt-1 block text-xs text-muted">Your customized necklace · {formatPrice(getNecklacePrice(necklace))}</span>
-          {isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne">Selected</span> : null}
+          <span className="mt-1 block text-xs text-muted-dark">Your customized necklace · {formatPrice(getNecklacePrice(necklace))}</span>
+          {isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne-dark">Selected</span> : null}
         </button>
       </div>
 
       <div className="mt-6 border border-line bg-cream/40 p-5">
-        <p className="text-[0.62rem] uppercase tracking-[0.2em] text-champagne">Current design</p>
+        <p className="text-[0.62rem] uppercase tracking-[0.2em] text-champagne-dark">Current design</p>
         <p className="mt-3 font-serif text-2xl text-ink">{isNecklace ? "Name Necklace" : "Bracelet"}</p>
-        <p className="mt-2 text-sm leading-6 text-muted">{jewelryDetails}</p>
+        <p className="mt-2 text-sm leading-6 text-muted-dark">{jewelryDetails}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-          <span className="text-xs text-muted">Jewelry subtotal <strong className="ml-2 font-normal text-ink">{formatPrice(jewelryPrice)}</strong></span>
+          <span className="text-xs text-muted-dark">Jewelry subtotal <strong className="ml-2 font-normal text-ink">{formatPrice(jewelryPrice)}</strong></span>
           <Link
             href={isNecklace ? "/customize/name-necklace" : "/customize/bracelet"}
-            className="border-b border-champagne/60 pb-1 text-[0.62rem] uppercase tracking-[0.16em] text-ink transition-colors hover:text-champagne"
+            className="inline-flex min-h-11 items-center border-b border-champagne/60 pb-1 text-[0.62rem] uppercase tracking-[0.16em] text-ink transition-colors hover:text-champagne-dark"
           >
             Edit {isNecklace ? "name necklace" : "bracelet"} design
           </Link>
         </div>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted">
+      <p className="mt-4 text-xs leading-5 text-muted-dark">
         Your existing customization carries into this gift flow. Use the edit link to change its chain, charms, or pendant details.
       </p>
     </div>

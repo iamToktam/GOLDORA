@@ -98,10 +98,10 @@ export default function NameNecklacePreview({
         gold={gold}
         idPrefix={idPrefix}
       />
-      <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
+      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
         LIVE 2D PREVIEW
       </text>
-      <text x="320" y="480" textAnchor="middle" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="11">
+      <text x="320" y="480" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
         {plate.name} · {font.name} · {gold.name}
       </text>
     </svg>

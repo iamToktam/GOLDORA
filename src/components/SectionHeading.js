@@ -11,7 +11,7 @@ export default function SectionHeading({
     >
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-champagne">
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-champagne-dark">
             {eyebrow}
           </p>
         ) : null}
@@ -19,7 +19,7 @@ export default function SectionHeading({
           {title}
         </h2>
         {description ? (
-          <p className="mt-5 max-w-xl text-sm leading-7 text-muted">{description}</p>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-muted-dark">{description}</p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

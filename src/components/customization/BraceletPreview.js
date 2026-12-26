@@ -69,10 +69,10 @@ export default function BraceletPreview({ chain, charms, idPrefix = "bracelet" }
     >
       <rect width="640" height="360" fill="#f1eadf" />
       <BraceletArtwork chain={chain} charms={charms} idPrefix={idPrefix} />
-      <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
+      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
         LIVE 2D PREVIEW
       </text>
-      <text x="320" y="340" textAnchor="middle" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="11">
+      <text x="320" y="340" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
         {charms.length === 0 ? "Your chain, ready for charms" : `${charms.length} charms · reorder with arrows`}
       </text>
     </svg>

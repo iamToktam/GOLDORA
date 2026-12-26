@@ -28,6 +28,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
   const recipientText = hasRecipient ? recipient.trim() : "For you";
   const messageLines = wrapMessage(hasMessage ? message.trim() : "Your message");
   const recipientSize = recipientText.length > 18 ? 14 : 18;
+  const smallTextColor = cardStyle.textValue;
 
   return (
     <g>
@@ -52,7 +53,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         x="100"
         y="35"
         textAnchor="middle"
-        fill={cardStyle.accentValue}
+        fill={smallTextColor}
         fontFamily="Arial, sans-serif"
         fontSize="9"
         letterSpacing="2"
@@ -65,7 +66,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         y="82"
         textAnchor="middle"
         fill={cardStyle.textValue}
-        opacity={hasRecipient ? 1 : 0.45}
+        opacity={hasRecipient ? 1 : 0.75}
         fontFamily="Georgia, serif"
         fontSize={recipientSize}
         textLength={recipientText.length > 18 ? 160 : undefined}
@@ -77,7 +78,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         x="100"
         y="105"
         textAnchor="middle"
-        fill={cardStyle.accentValue}
+        fill={smallTextColor}
         fontFamily="Arial, sans-serif"
         fontSize="8"
         letterSpacing="1.5"
@@ -88,7 +89,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         x="24"
         y="140"
         fill={cardStyle.textValue}
-        opacity={hasMessage ? 1 : 0.45}
+        opacity={hasMessage ? 1 : 0.75}
         fontFamily="Georgia, serif"
         fontSize="11"
       >
@@ -102,7 +103,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         x="100"
         y="225"
         textAnchor="middle"
-        fill={cardStyle.accentValue}
+        fill={smallTextColor}
         fontFamily="Arial, sans-serif"
         fontSize="8"
         letterSpacing="1.5"
@@ -122,7 +123,7 @@ export default function GiftCardPreview({ cardStyle, recipient, message }) {
       aria-label={`Live gift card preview${recipient.trim() ? ` for ${recipient.trim()}` : ""}`}
     >
       <rect width="240" height="300" fill="#f1eadf" />
-      <text x="20" y="20" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="9" letterSpacing="2">
+      <text x="20" y="20" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="9" letterSpacing="2">
         LIVE GIFT CARD
       </text>
       <g transform="translate(20 35)">

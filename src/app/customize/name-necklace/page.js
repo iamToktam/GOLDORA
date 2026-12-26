@@ -1,11 +1,15 @@
 import DesignerShell from "@/components/customization/DesignerShell";
 import NameNecklaceDesigner from "@/components/customization/NameNecklaceDesigner";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Name Necklace Designer",
   description:
-    "Create a personalized GOLDORA name necklace: select a chain, plate, font, and gold finish with a live 2D preview and demo pricing.",
-};
+    "Create a personalized GOLDORA name necklace with a choice of chain, pendant plate, font, and gold finish, plus a live 2D preview.",
+  path: "/customize/name-necklace",
+  image: "/images/necklace-aurelia.webp",
+  imageAlt: "Gold pendant necklace inspired by the GOLDORA name necklace designer",
+});
 
 export default function NameNecklaceDesignerPage() {
   return (

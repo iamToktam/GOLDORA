@@ -41,7 +41,7 @@ export default function Footer() {
             <p className="mt-7 max-w-xs font-serif text-3xl leading-tight text-ivory/90">
               Gold with a memory of its own.
             </p>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-ivory/55">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-ivory/80">
               Considered fine jewelry for everyday rituals, meaningful gifts, and the pieces you make your own.
             </p>
           </div>
@@ -57,7 +57,7 @@ export default function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-xs leading-5 text-ivory/65 transition-colors hover:text-ivory"
+                        className="inline-flex min-h-11 items-center text-xs leading-5 text-ivory/85 transition-colors hover:text-ivory"
                       >
                         {link.label}
                       </Link>
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-7 text-[0.62rem] uppercase tracking-[0.16em] text-ivory/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-7 text-[0.62rem] uppercase tracking-[0.16em] text-ivory/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 GOLDORA. All rights reserved.</p>
           <p>Designed for the moments that matter.</p>
         </div>

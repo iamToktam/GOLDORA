@@ -42,12 +42,12 @@ export default function BraceletDesigner() {
         <section aria-labelledby="charm-palette-title">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne">2 · Add charms</p>
+              <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">2 · Add charms</p>
               <h2 id="charm-palette-title" className="mt-3 font-serif text-3xl text-ink">Make it yours</h2>
             </div>
-            <span className="text-xs text-muted">{state.charms.length} charms</span>
+            <span className="text-xs text-muted-dark">{state.charms.length} charms</span>
           </div>
-          <p className="mt-3 text-sm leading-6 text-muted">
+          <p className="mt-3 text-sm leading-6 text-muted-dark">
             Add a charm to see it move onto your live bracelet preview.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -67,9 +67,9 @@ export default function BraceletDesigner() {
                     <CharmShape shape={option.shape} letter={letter} color="#b28e52" />
                   </svg>
                   <span className="mt-3 block font-serif text-xl text-ink">{option.name}</span>
-                  <span className="mt-1 block text-[0.62rem] text-muted">+ {formatPrice(option.price)}</span>
+                  <span className="mt-1 block text-[0.62rem] text-muted-dark">+ {formatPrice(option.price)}</span>
                   {count > 0 ? (
-                    <span className="mt-2 block text-[0.58rem] uppercase tracking-[0.14em] text-champagne">
+                    <span className="mt-2 block text-[0.58rem] uppercase tracking-[0.14em] text-champagne-dark">
                       Added ×{count}
                     </span>
                   ) : null}
@@ -85,19 +85,20 @@ export default function BraceletDesigner() {
               onChange={(event) => setLetter(event.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 1))}
               maxLength={1}
               autoComplete="off"
-              className="h-11 w-20 border border-line bg-ivory text-center font-serif text-2xl uppercase text-ink outline-none focus:border-champagne"
+              aria-describedby="charm-letter-help"
+              className="h-11 w-20 border border-line bg-ivory text-center font-serif text-2xl uppercase text-ink focus:border-champagne"
             />
-            <span className="text-xs leading-5 text-muted">Choose A–Z, then select Letter above.</span>
+            <span id="charm-letter-help" className="text-xs leading-5 text-muted-dark">Choose A–Z, then select Letter above.</span>
           </div>
         </section>
 
         <section aria-labelledby="added-charms-title" className="border-t border-line pt-8">
           <div className="flex items-end justify-between gap-4">
             <h2 id="added-charms-title" className="font-serif text-3xl text-ink">Your charms</h2>
-            <span className="text-xs text-muted">{state.charms.length} selected</span>
+            <span className="text-xs text-muted-dark">{state.charms.length} selected</span>
           </div>
           {state.charms.length === 0 ? (
-            <p className="mt-5 text-sm leading-6 text-muted">No charms yet. Your chain is ready for a first detail.</p>
+            <p className="mt-5 text-sm leading-6 text-muted-dark">No charms yet. Your chain is ready for a first detail.</p>
           ) : (
             <ol className="mt-5 space-y-3">
               {state.charms.map((charm, index) => {
@@ -110,7 +111,7 @@ export default function BraceletDesigner() {
                       </svg>
                       <div>
                         <p className="font-serif text-xl text-ink">{label}</p>
-                        <p className="mt-1 text-xs text-muted">{formatPrice(charm.price)}</p>
+                        <p className="mt-1 text-xs text-muted-dark">{formatPrice(charm.price)}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
@@ -119,7 +120,7 @@ export default function BraceletDesigner() {
                         aria-label={`Move ${label} left`}
                         disabled={index === 0}
                         onClick={() => dispatch({ type: "moveCharm", id: charm.id, direction: -1 })}
-                        className="h-9 w-9 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne disabled:cursor-not-allowed disabled:opacity-30"
+                        className="h-11 w-11 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
                       >
                         ←
                       </button>
@@ -128,7 +129,7 @@ export default function BraceletDesigner() {
                         aria-label={`Move ${label} right`}
                         disabled={index === state.charms.length - 1}
                         onClick={() => dispatch({ type: "moveCharm", id: charm.id, direction: 1 })}
-                        className="h-9 w-9 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne disabled:cursor-not-allowed disabled:opacity-30"
+                        className="h-11 w-11 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
                       >
                         →
                       </button>
@@ -136,7 +137,7 @@ export default function BraceletDesigner() {
                         type="button"
                         aria-label={`Remove ${label}`}
                         onClick={() => dispatch({ type: "removeCharm", id: charm.id })}
-                        className="border border-line px-3 py-2 text-[0.62rem] uppercase tracking-[0.14em] text-muted transition-colors hover:border-champagne hover:text-champagne"
+                        className="min-h-11 border border-line px-3 py-3 text-[0.62rem] uppercase tracking-[0.14em] text-muted-dark transition-colors hover:border-champagne hover:text-champagne-dark"
                       >
                         Remove
                       </button>
@@ -154,17 +155,17 @@ export default function BraceletDesigner() {
         <PriceSummary price={price} onReset={resetDesign}>
           <dl className="space-y-3 text-xs">
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Chain</dt>
+              <dt className="text-muted-dark">Chain</dt>
               <dd className="text-right text-ink">{state.chain.name}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Charms</dt>
+              <dt className="text-muted-dark">Charms</dt>
               <dd className="max-w-[65%] text-right leading-5 text-ink">
                 {state.charms.length ? state.charms.map((charm) => getCharmName(charm)).join(" · ") : "None yet"}
               </dd>
             </div>
           </dl>
-          <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-muted">
+          <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-muted-dark">
             Chain {formatPrice(state.chain.price)} + charms {formatPrice(price - state.chain.price)}
           </p>
         </PriceSummary>

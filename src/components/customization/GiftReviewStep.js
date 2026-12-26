@@ -41,13 +41,13 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
       <dl className="divide-y divide-line border-y border-line">
         {rows.map((row) => (
           <div key={row.label} className="grid gap-2 py-4 sm:grid-cols-[130px_1fr_auto] sm:items-start sm:gap-4">
-            <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-champagne">{row.label}</dt>
+            <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-champagne-dark">{row.label}</dt>
             <dd className="whitespace-pre-wrap text-sm leading-6 text-ink">{row.value}</dd>
             <button
               type="button"
               onClick={() => onEdit(row.step)}
               aria-label={`Edit ${row.label.toLowerCase()}`}
-              className="w-fit text-[0.6rem] uppercase tracking-[0.14em] text-muted underline decoration-line underline-offset-4 transition-colors hover:text-champagne"
+              className="inline-flex min-h-11 w-fit items-center text-[0.6rem] uppercase tracking-[0.14em] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-champagne-dark"
             >
               Edit
             </button>
@@ -60,17 +60,17 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
         <dl className="mt-4 space-y-3 text-xs">
           {breakdown.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4">
-              <dt className="text-muted">{label}</dt>
+              <dt className="text-muted-dark">{label}</dt>
               <dd className="text-ink">{formatPrice(value)}</dd>
             </div>
           ))}
           <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
-            <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-champagne">Estimated total demo price</dt>
+            <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-champagne-dark">Estimated total demo price</dt>
             <dd aria-live="polite" className="font-serif text-3xl text-ink">{formatPrice(pricing.total)}</dd>
           </div>
         </dl>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted">This is a frontend preview only. No checkout, payment, or order processing is connected.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-dark">This is a frontend preview only. No checkout, payment, or order processing is connected.</p>
     </div>
   );
 }

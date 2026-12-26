@@ -5,9 +5,11 @@
   --color-cream: #f1eadf;
   --color-sand: #e4dacb;
   --color-champagne: #b28e52;
+  --color-champagne-dark: #785a2e;
   --color-gold: #c5a46a;
   --color-ink: #20221f;
   --color-muted: #6e7069;
+  --color-muted-dark: #62655e;
   --color-line: #ded5c7;
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -17,9 +19,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
+    max-width: 100%;
+    overflow-x: clip;
     background: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -31,8 +36,40 @@
     font-family: var(--font-serif);
   }
 
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
   ::selection {
     background: #dbc59e;
     color: #20221f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

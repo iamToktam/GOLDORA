@@ -8,11 +8,11 @@ export default function ProductCard({ product, priority = false }) {
 
   return (
     <article className="group min-w-0">
-      <Link href={`/product/${product.slug}`} className="block">
+      <Link href={`/product/${product.slug}`} className="block min-w-0">
         <div className="relative aspect-[4/5] overflow-hidden bg-cream">
           <Image
             src={product.image}
-            alt={product.name}
+            alt={product.imageAlt || product.name}
             fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -21,7 +21,7 @@ export default function ProductCard({ product, priority = false }) {
         </div>
         <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0">
-            <p className="text-[0.58rem] uppercase tracking-[0.2em] text-champagne">
+            <p className="text-[0.58rem] uppercase tracking-[0.2em] text-champagne-dark">
               {category?.name}
             </p>
             <h3 className="mt-2 font-serif text-xl leading-tight text-ink sm:text-2xl">
