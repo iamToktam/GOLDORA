@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducer } from "react";
 import {
   fontStyles,
   goldColors,
@@ -8,15 +7,17 @@ import {
   necklaceChains,
   plateShapes,
 } from "@/data/customization";
-import { createNecklaceState, getNecklacePrice, necklaceReducer } from "@/lib/customization";
+import { getNecklacePrice } from "@/lib/customization";
 import { formatPrice } from "@/lib/format";
 import ChainSelector from "./ChainSelector";
 import NameNecklacePreview from "./NameNecklacePreview";
+import PackageGiftButton from "./PackageGiftButton";
 import PendantShape from "./PendantShape";
 import PriceSummary from "./PriceSummary";
+import { useCustomization } from "./CustomizationProvider";
 
 export default function NameNecklaceDesigner() {
-  const [state, dispatch] = useReducer(necklaceReducer, undefined, createNecklaceState);
+  const { necklace: state, necklaceDispatch: dispatch } = useCustomization();
   const price = getNecklacePrice(state);
 
   return (
@@ -152,6 +153,7 @@ export default function NameNecklaceDesigner() {
             {state.gold.priceModifier > 0 ? <p>Gold finish: + {formatPrice(state.gold.priceModifier)}</p> : null}
           </div>
         </PriceSummary>
+        <PackageGiftButton jewelryType="name-necklace" />
       </div>
     </div>
   );

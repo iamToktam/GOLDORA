@@ -11,30 +11,25 @@ function pointOnCharmArc(t) {
   };
 }
 
-export default function BraceletPreview({ chain, charms }) {
+export function BraceletArtwork({ chain, charms, idPrefix = "bracelet" }) {
   const chainStyle = getChainStyle(chain);
+  const gradientId = `${idPrefix}-chain-gold`;
   const charmScale =
     charms.length > 8 ? 0.55 : charms.length > 6 ? 0.72 : charms.length > 4 ? 0.85 : 1;
 
   return (
-    <svg
-      viewBox="0 0 640 360"
-      className="h-auto w-full"
-      role="img"
-      aria-label={`Live bracelet preview with ${charms.length} charms`}
-    >
+    <g>
       <defs>
-        <linearGradient id="bracelet-chain-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#e2c98f" />
           <stop offset="50%" stopColor="#b28e52" />
           <stop offset="100%" stopColor="#d5b576" />
         </linearGradient>
       </defs>
-      <rect width="640" height="360" fill="#f1eadf" />
       <path
         d={CHAIN_PATH}
         fill="none"
-        stroke="url(#bracelet-chain-gold)"
+        stroke={`url(#${gradientId})`}
         strokeWidth={chainStyle.strokeWidth}
         strokeDasharray={chainStyle.dashArray}
         strokeLinecap="round"
@@ -60,6 +55,20 @@ export default function BraceletPreview({ chain, charms }) {
           </g>
         );
       })}
+    </g>
+  );
+}
+
+export default function BraceletPreview({ chain, charms, idPrefix = "bracelet" }) {
+  return (
+    <svg
+      viewBox="0 0 640 360"
+      className="h-auto w-full"
+      role="img"
+      aria-label={`Live bracelet preview with ${charms.length} charms`}
+    >
+      <rect width="640" height="360" fill="#f1eadf" />
+      <BraceletArtwork chain={chain} charms={charms} idPrefix={idPrefix} />
       <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
         LIVE 2D PREVIEW
       </text>

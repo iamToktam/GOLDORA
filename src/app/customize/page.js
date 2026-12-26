@@ -89,6 +89,22 @@ export default function CustomizePage() {
               Open the name necklace designer
             </span>
           </Link>
+          <Link
+            href="/customize/gift"
+            className="group mt-2 flex flex-col gap-6 border border-ink bg-ink p-8 text-ivory transition-colors hover:bg-champagne sm:flex-row sm:items-center sm:justify-between md:col-span-2"
+          >
+            <div>
+              <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne">03 · Gift packaging</p>
+              <h2 className="mt-4 font-serif text-4xl text-ivory sm:text-5xl">A gift, made personal.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-ivory/65">
+                Carry your customized jewelry into an elegant box with lid engraving and a personal gift card. Follow each step and review the complete package.
+              </p>
+            </div>
+            <span className="flex shrink-0 items-center gap-3 border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ivory transition-colors group-hover:text-ink">
+              Open gift packaging
+              <ArrowUpRight className="h-5 w-5 text-champagne transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </span>
+          </Link>
         </div>
       </section>
 

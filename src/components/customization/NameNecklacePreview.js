@@ -3,8 +3,16 @@ import PendantShape from "./PendantShape";
 
 const NECKLACE_PATH = "M110 55C110 270 240 315 320 340C400 315 530 270 530 55";
 
-export default function NameNecklacePreview({ chain, plate, name, font, gold }) {
+export function NameNecklaceArtwork({
+  chain,
+  plate,
+  name,
+  font,
+  gold,
+  idPrefix = "necklace",
+}) {
   const chainStyle = getChainStyle(chain);
+  const gradientId = `${idPrefix}-chain-gold`;
   const hasName = Boolean(name.trim());
   const displayName = (hasName ? name.trim() : "YOUR NAME").toUpperCase();
   const fontSize = !hasName
@@ -17,24 +25,18 @@ export default function NameNecklacePreview({ chain, plate, name, font, gold }) 
   const textLength = hasName && displayName.length > 6 ? plate.maxTextWidth : undefined;
 
   return (
-    <svg
-      viewBox="0 0 640 500"
-      className="h-auto w-full"
-      role="img"
-      aria-label={`Live name necklace preview${hasName ? ` for ${name.trim()}` : ""}`}
-    >
+    <g>
       <defs>
-        <linearGradient id="necklace-chain-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor={gold.value} stopOpacity="0.75" />
           <stop offset="50%" stopColor={gold.value} />
           <stop offset="100%" stopColor={gold.value} stopOpacity="0.8" />
         </linearGradient>
       </defs>
-      <rect width="640" height="500" fill="#f1eadf" />
       <path
         d={NECKLACE_PATH}
         fill="none"
-        stroke="url(#necklace-chain-gold)"
+        stroke={`url(#${gradientId})`}
         strokeWidth={chainStyle.strokeWidth}
         strokeDasharray={chainStyle.dashArray}
         strokeLinecap="round"
@@ -68,6 +70,34 @@ export default function NameNecklacePreview({ chain, plate, name, font, gold }) 
           {displayName}
         </text>
       </g>
+    </g>
+  );
+}
+
+export default function NameNecklacePreview({
+  chain,
+  plate,
+  name,
+  font,
+  gold,
+  idPrefix = "necklace",
+}) {
+  return (
+    <svg
+      viewBox="0 0 640 500"
+      className="h-auto w-full"
+      role="img"
+      aria-label={`Live name necklace preview${name.trim() ? ` for ${name.trim()}` : ""}`}
+    >
+      <rect width="640" height="500" fill="#f1eadf" />
+      <NameNecklaceArtwork
+        chain={chain}
+        plate={plate}
+        name={name}
+        font={font}
+        gold={gold}
+        idPrefix={idPrefix}
+      />
       <text x="32" y="34" fill="#6e7069" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
         LIVE 2D PREVIEW
       </text>

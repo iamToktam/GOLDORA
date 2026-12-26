@@ -1,42 +1,32 @@
 "use client";
 
-import { useReducer, useRef, useState } from "react";
+import { useState } from "react";
 import { braceletChains, charmOptions } from "@/data/customization";
-import {
-  braceletReducer,
-  createBraceletState,
-  getBraceletPrice,
-  getCharmName,
-} from "@/lib/customization";
+import { getBraceletPrice, getCharmName } from "@/lib/customization";
 import { formatPrice } from "@/lib/format";
 import BraceletPreview from "./BraceletPreview";
 import ChainSelector from "./ChainSelector";
 import CharmShape from "./CharmShape";
+import PackageGiftButton from "./PackageGiftButton";
 import PriceSummary from "./PriceSummary";
+import { useCustomization } from "./CustomizationProvider";
 
 export default function BraceletDesigner() {
-  const [state, dispatch] = useReducer(braceletReducer, undefined, createBraceletState);
+  const {
+    bracelet: state,
+    braceletDispatch: dispatch,
+    addBraceletCharm,
+  } = useCustomization();
   const [letter, setLetter] = useState("A");
-  const nextCharmId = useRef(0);
   const price = getBraceletPrice(state);
 
   function addCharm(option) {
-    if (option.id === "letter" && !letter) return;
-    const id = `charm-${nextCharmId.current++}`;
-    dispatch({
-      type: "addCharm",
-      charm: {
-        ...option,
-        id,
-        ...(option.id === "letter" ? { letter } : {}),
-      },
-    });
+    addBraceletCharm(option, letter);
   }
 
   function resetDesign() {
     dispatch({ type: "reset" });
     setLetter("A");
-    nextCharmId.current = 0;
   }
 
   return (
@@ -178,6 +168,7 @@ export default function BraceletDesigner() {
             Chain {formatPrice(state.chain.price)} + charms {formatPrice(price - state.chain.price)}
           </p>
         </PriceSummary>
+        <PackageGiftButton jewelryType="bracelet" />
       </div>
     </div>
   );
