@@ -1,35 +1,47 @@
 # GOLDORA
 
-A luxury jewelry and custom jewelry design project.
+A premium, responsive jewelry storefront built with Next.js, React, JavaScript, and Tailwind CSS.
 
-## Frontend setup
-
-This repository currently contains only the Next.js frontend foundation. No website pages or UI have been added yet.
+## Run locally
 
 ### Requirements
 
 - Node.js 20.9 or newer
 - npm 10 or newer
 
-### Run locally
-
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Next.js will start on `http://localhost:3000`. The root page is intentionally not implemented yet.
+Next.js will start on `http://localhost:3000`.
 
-### Available checks
+## Routes
+
+- `/` — campaign homepage with categories, featured pieces, gift editing, brand story, and atelier CTA
+- `/collection` — full jewelry collection
+- `/collection/necklaces`, `/collection/rings`, `/collection/earrings`, `/collection/bracelets` — category pages
+- `/product/[slug]` — demo product detail pages
+- `/journal/choosing-gold-jewelry-as-a-gift` — SEO editorial gift guide
+- `/customize` — static bespoke atelier landing page
+
+## Project structure
+
+- `src/app` — App Router pages and shared layout
+- `src/components` — reusable navigation, footer, cards, grids, and editorial components
+- `src/data/products.js` — demo catalog and category data
+- `src/lib/format.js` — price formatting
+- `public/images` — local demo imagery
+- `next.config.mjs` — Next.js configuration
+- `postcss.config.mjs` — Tailwind CSS/PostCSS configuration
+- `jsconfig.json` — JavaScript path aliases
+
+## Demo scope
+
+Product names, prices, and editorial copy are realistic demo content. Customization interactions, checkout, accounts, and backend ordering are not implemented. The local images are demo assets and should be replaced with owned or appropriately licensed imagery before a public launch.
+
+## Available checks
 
 ```bash
 npm run build
 ```
-
-## Project structure
-
-- `src/app/layout.js` — root application layout
-- `src/app/globals.css` — Tailwind CSS entry point
-- `next.config.mjs` — Next.js configuration
-- `postcss.config.mjs` — Tailwind CSS/PostCSS configuration
-- `jsconfig.json` — JavaScript path aliases
