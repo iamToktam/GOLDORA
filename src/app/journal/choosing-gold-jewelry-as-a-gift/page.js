@@ -31,10 +31,12 @@ const articleData = articleStructuredData({
 
 export default function GiftGuidePage() {
   return (
-    <main>
+    <main className="bg-ivory">
       <StructuredData data={articleData} />
       <StructuredData data={breadcrumbStructuredData(breadcrumbItems)} />
-      <Breadcrumb items={breadcrumbItems} />
+      <div className="shell pt-4">
+        <Breadcrumb items={breadcrumbItems} />
+      </div>
       <CollectionHero
         eyebrow="The GOLDORA journal · Gift guide"
         title={
@@ -55,11 +57,14 @@ export default function GiftGuidePage() {
         </div>
       </CollectionHero>
 
-      <article id="gift-guide" className="scroll-mt-8 mx-auto max-w-[1240px] px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+      <article id="gift-guide" className="shell section-space scroll-mt-24">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
           <div className="max-w-3xl">
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-champagne-dark">The art of giving</p>
-            <h2 className="mt-5 font-serif text-4xl leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
+              <p className="eyebrow text-champagne-dark">The art of giving</p>
+            </div>
+            <h2 className="mt-5 font-serif text-4xl leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl">
               Start with the person, not the price tag.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
@@ -69,7 +74,7 @@ export default function GiftGuidePage() {
               Begin with a few observations. Do they prefer fine, quiet pieces or something with a little more presence? Do they wear gold every day, or save it for special moments? The answer will lead you further than any trend list.
             </p>
 
-            <h2 id="gold-guide" className="mt-14 scroll-mt-8 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+            <h2 id="gold-guide" className="mt-14 scroll-mt-24 font-serif text-4xl leading-tight tracking-[-0.025em] text-ink sm:text-5xl">
               Gold is a language of its own.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
@@ -77,13 +82,13 @@ export default function GiftGuidePage() {
             </p>
 
             <div className="my-10 border-y border-line py-8">
-              <blockquote className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
+              <blockquote className="font-serif text-3xl leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
                 “A meaningful gift is not about having the most. It is about choosing the right something.”
               </blockquote>
               <p className="mt-4 text-[0.62rem] uppercase tracking-[0.18em] text-champagne-dark">The GOLDORA perspective</p>
             </div>
 
-            <h2 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">A little gold guide.</h2>
+            <h2 className="font-serif text-4xl leading-tight tracking-[-0.025em] text-ink sm:text-5xl">A little gold guide.</h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
               Karat refers to the purity of the gold. For fine jewelry, 18k is a rich, luxurious choice, while 14k offers a durable option for everyday wear. If you are unsure, a classic gold chain necklace or a simple pair of gold earrings is an approachable place to begin.
             </p>
@@ -101,7 +106,7 @@ export default function GiftGuidePage() {
               ))}
             </div>
 
-            <h2 className="mt-14 font-serif text-4xl leading-tight text-ink sm:text-5xl">Choose a feeling.</h2>
+            <h2 className="mt-14 font-serif text-4xl leading-tight tracking-[-0.025em] text-ink sm:text-5xl">Choose a feeling.</h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
               A gold ring can feel like a promise. A pendant can feel like a keepsake. Earrings can be the quiet confidence someone wears every day. Think about the moment you want the piece to accompany, then look for a shape that complements it.
             </p>
@@ -115,7 +120,7 @@ export default function GiftGuidePage() {
               <ArrowLink href="/collection/earrings">Explore earrings</ArrowLink>
             </div>
 
-            <h2 id="care" className="mt-14 scroll-mt-8 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+            <h2 id="care" className="mt-14 scroll-mt-24 font-serif text-4xl leading-tight tracking-[-0.025em] text-ink sm:text-5xl">
               Keep it close, keep it glowing.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
@@ -125,18 +130,18 @@ export default function GiftGuidePage() {
               If a piece is meant to be worn every day, choose a comfortable clasp and a proportion that feels natural to them. The most beautiful gift is one they will not want to take off.
             </p>
 
-            <h2 className="mt-14 font-serif text-4xl leading-tight text-ink sm:text-5xl">The GOLDORA edit.</h2>
+            <h2 className="mt-14 font-serif text-4xl leading-tight tracking-[-0.025em] text-ink sm:text-5xl">The GOLDORA edit.</h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
               For a gift with a little more story, discover the <Link href="/product/aurelia-pendant-necklace" className="text-ink underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-champagne-dark">Aurelia Pendant Necklace</Link>, or explore the full collection to find a piece that feels like them.
             </p>
             <div className="mt-8 flex flex-wrap gap-6">
-              <ArrowLink href="/collection">Shop the collection</ArrowLink>
+              <ArrowLink href="/collection" variant="primary">Shop the collection</ArrowLink>
               <ArrowLink href="/customize">Create something personal</ArrowLink>
             </div>
           </div>
 
-          <aside className="h-fit border border-line bg-cream p-6 lg:sticky lg:top-8">
-            <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">The short version</p>
+          <aside className="h-fit border border-line bg-cream/55 p-6 lg:sticky lg:top-8">
+            <p className="eyebrow text-champagne-dark">The short version</p>
             <ul className="mt-5 space-y-4 text-xs leading-6 text-muted-dark">
               <li>Choose a style that matches their everyday wardrobe.</li>
               <li>Consider 18k for richness, or 14k for daily wear.</li>

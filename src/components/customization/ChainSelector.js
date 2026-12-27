@@ -15,7 +15,7 @@ export default function ChainSelector({ options, selected, onChange, legend = "C
               type="button"
               aria-pressed={isSelected}
               onClick={() => onChange(option)}
-              className={`border p-5 text-left transition-colors ${
+              className={`border p-5 text-left ${
                 isSelected
                   ? "border-champagne bg-champagne/10"
                   : "border-line bg-transparent hover:border-champagne/60"

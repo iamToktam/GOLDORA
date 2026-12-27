@@ -7,9 +7,9 @@ import PendantShape from "./PendantShape";
 function BraceletIcon() {
   return (
     <svg viewBox="-40 -40 80 80" aria-hidden="true" className="mx-auto h-16 w-16">
-      <path d="M-28-5C-28 25 28 25 28-5" fill="none" stroke="#b28e52" strokeWidth="3" strokeLinecap="round" />
+      <path d="M-28-5C-28 25 28 25 28-5" fill="none" stroke="#a78657" strokeWidth="3" strokeLinecap="round" />
       <g transform="translate(0 19) scale(0.5)">
-        <CharmShape shape="heart" color="#b28e52" />
+        <CharmShape shape="heart" color="#a78657" />
       </g>
     </svg>
   );
@@ -18,10 +18,10 @@ function BraceletIcon() {
 function NecklaceIcon() {
   return (
     <svg viewBox="-40 -40 80 80" aria-hidden="true" className="mx-auto h-16 w-16">
-      <path d="M-27-25C-27 18 27 18 27-25" fill="none" stroke="#b28e52" strokeWidth="3" strokeLinecap="round" />
+      <path d="M-27-25C-27 18 27 18 27-25" fill="none" stroke="#a78657" strokeWidth="3" strokeLinecap="round" />
       <g transform="translate(0 20) scale(0.28)">
-        <PendantShape shape="rectangle" color="#c5a46a" />
-        <text x="0" y="7" textAnchor="middle" fill="#20221f" fontFamily="Georgia, serif" fontSize="22">NAME</text>
+        <PendantShape shape="rectangle" color="#c3a36d" />
+        <text x="0" y="7" textAnchor="middle" fill="#1f211d" fontFamily="Georgia, serif" fontSize="22">NAME</text>
       </g>
     </svg>
   );
@@ -41,7 +41,7 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
           type="button"
           aria-pressed={!isNecklace}
           onClick={() => dispatch({ type: "selectJewelry", jewelryType: "bracelet" })}
-          className={`border p-5 text-center transition-colors ${!isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+          className={`border bg-ivory p-5 text-center ${!isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
         >
           <BraceletIcon />
           <span className="mt-3 block font-serif text-2xl text-ink">Bracelet</span>
@@ -52,7 +52,7 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
           type="button"
           aria-pressed={isNecklace}
           onClick={() => dispatch({ type: "selectJewelry", jewelryType: "name-necklace" })}
-          className={`border p-5 text-center transition-colors ${isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+          className={`border bg-ivory p-5 text-center ${isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
         >
           <NecklaceIcon />
           <span className="mt-3 block font-serif text-2xl text-ink">Name necklace</span>
@@ -61,8 +61,8 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
         </button>
       </div>
 
-      <div className="mt-6 border border-line bg-cream/40 p-5">
-        <p className="text-[0.62rem] uppercase tracking-[0.2em] text-champagne-dark">Current design</p>
+      <div className="soft-panel mt-6 p-5">
+        <p className="eyebrow text-champagne-dark">Current design</p>
         <p className="mt-3 font-serif text-2xl text-ink">{isNecklace ? "Name Necklace" : "Bracelet"}</p>
         <p className="mt-2 text-sm leading-6 text-muted-dark">{jewelryDetails}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">

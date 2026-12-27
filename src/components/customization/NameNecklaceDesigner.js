@@ -21,7 +21,7 @@ export default function NameNecklaceDesigner() {
   const price = getNecklacePrice(state);
 
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <div className="mt-10 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
       <div className="order-2 space-y-10 lg:order-1">
         <ChainSelector
           options={necklaceChains}
@@ -43,12 +43,10 @@ export default function NameNecklaceDesigner() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => dispatch({ type: "selectPlate", plate })}
-                  className={`border p-3 text-center transition-colors ${
-                    isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"
-                  }`}
+                  className={`border bg-ivory p-3 text-center ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                 >
                   <svg viewBox="-100 -70 200 140" aria-hidden="true" className="mx-auto h-14 w-24">
-                    <PendantShape shape={plate.id} color={isSelected ? "#b28e52" : "#c5a46a"} />
+                    <PendantShape shape={plate.id} color={isSelected ? "#a78657" : "#c3a36d"} />
                   </svg>
                   <span className="mt-2 block font-serif text-xl text-ink">{plate.name}</span>
                   <span className="mt-1 block text-[0.62rem] text-muted-dark">{formatPrice(plate.price)}</span>
@@ -71,7 +69,7 @@ export default function NameNecklaceDesigner() {
             autoComplete="off"
             placeholder="e.g. Amara"
             aria-describedby="necklace-name-help"
-            className="mt-5 min-h-11 w-full border border-line bg-transparent px-4 py-4 font-serif text-2xl text-ink placeholder:text-muted-dark focus:border-champagne"
+            className="mt-5 min-h-12 w-full border border-line bg-ivory px-4 py-4 font-serif text-2xl text-ink placeholder:text-muted-dark focus:border-champagne"
           />
           <div className="mt-2 flex justify-between gap-4 text-xs text-muted-dark">
             <span id="necklace-name-help">Up to 12 characters</span>
@@ -90,9 +88,7 @@ export default function NameNecklaceDesigner() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => dispatch({ type: "selectFont", font })}
-                  className={`border p-4 text-left transition-colors ${
-                    isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"
-                  }`}
+                  className={`border bg-ivory p-4 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                 >
                   <span className="block font-serif text-3xl text-ink" style={{ fontFamily: font.family }}>Aa</span>
                   <span className="mt-2 block text-xs text-ink">{font.name}</span>
@@ -114,9 +110,7 @@ export default function NameNecklaceDesigner() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => dispatch({ type: "selectGold", gold })}
-                  className={`flex items-center gap-3 border p-4 text-left transition-colors ${
-                    isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"
-                  }`}
+                  className={`flex items-center gap-3 border bg-ivory p-4 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                 >
                   <span className="h-8 w-8 shrink-0 rounded-full border border-ink/15" style={{ backgroundColor: gold.value }} />
                   <span>
@@ -133,13 +127,15 @@ export default function NameNecklaceDesigner() {
       </div>
 
       <div className="order-1 lg:order-2 lg:sticky lg:top-6">
-        <NameNecklacePreview
-          chain={state.chain}
-          plate={state.plate}
-          name={state.name}
-          font={state.font}
-          gold={state.gold}
-        />
+        <div className="preview-frame">
+          <NameNecklacePreview
+            chain={state.chain}
+            plate={state.plate}
+            name={state.name}
+            font={state.font}
+            gold={state.gold}
+          />
+        </div>
         <PriceSummary price={price} onReset={() => dispatch({ type: "reset" })}>
           <dl className="space-y-3 text-xs">
             <div className="flex justify-between gap-4"><dt className="text-muted-dark">Chain</dt><dd className="text-right text-ink">{state.chain.name}</dd></div>

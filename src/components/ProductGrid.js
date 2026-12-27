@@ -8,7 +8,7 @@ const columnStyles = {
 export default function ProductGrid({ products, columns = 4, priority = false }) {
   return (
     <div
-      className={`grid grid-cols-1 gap-x-4 gap-y-10 min-[420px]:grid-cols-2 sm:gap-x-6 sm:gap-y-12 ${
+      className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 ${
         columnStyles[columns] || columnStyles[4]
       }`}
     >

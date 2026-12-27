@@ -16,7 +16,7 @@ export const metadata = createPageMetadata({
 
 export default function CollectionPage() {
   return (
-    <main>
+    <main className="bg-ivory">
       <CollectionHero
         eyebrow="The GOLDORA edit"
         title={
@@ -30,19 +30,16 @@ export default function CollectionPage() {
         image="/images/campaign-portrait.webp"
         imageAlt="Portrait of a model wearing elegant gold necklaces on a soft neutral background"
       >
-        <ArrowLink href="/collection#all-pieces">Explore all pieces</ArrowLink>
+        <ArrowLink href="/collection#all-pieces" variant="primary">Explore all pieces</ArrowLink>
       </CollectionHero>
 
-      <nav
-        aria-label="Collection categories"
-        className="border-b border-line bg-ivory"
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap gap-x-7 gap-y-3 px-6 py-5 text-[0.62rem] uppercase tracking-[0.18em] sm:px-10">
+      <nav aria-label="Collection categories" className="border-b border-line bg-ivory">
+        <div className="shell flex gap-x-7 gap-y-3 overflow-x-auto py-3 text-[0.62rem] uppercase tracking-[0.18em] sm:flex-wrap sm:py-4">
           {categories.map((category) => (
             <Link
               key={category.slug}
               href={`/collection/${category.slug}`}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-champagne-dark"
+              className="inline-flex min-h-11 shrink-0 items-center border-b border-transparent transition-colors hover:border-champagne hover:text-champagne-dark"
             >
               {category.name}
             </Link>
@@ -50,26 +47,29 @@ export default function CollectionPage() {
         </div>
       </nav>
 
-      <section id="all-pieces" className="scroll-mt-8 mx-auto max-w-[1440px] px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
-        <div className="flex items-end justify-between gap-4 border-b border-line pb-6">
+      <section id="all-pieces" className="shell section-space scroll-mt-24">
+        <div className="flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">The full edit</p>
-            <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">All pieces</h2>
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
+              <p className="eyebrow text-champagne-dark">The full edit</p>
+            </div>
+            <h2 className="mt-4 font-serif text-4xl tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">All pieces</h2>
           </div>
-          <p className="text-xs text-muted-dark">{products.length} pieces</p>
+          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-muted-dark">{products.length} pieces</p>
         </div>
-        <div className="mt-10">
+        <div className="reveal mt-10 sm:mt-12">
           <ProductGrid products={products} />
         </div>
       </section>
 
-      <section className="border-t border-line bg-cream">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-12 sm:px-10 md:flex-row md:items-center md:justify-between lg:py-16">
+      <section className="bg-ink text-ivory">
+        <div className="shell flex flex-col gap-8 py-14 sm:py-16 md:flex-row md:items-center md:justify-between lg:py-20">
           <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">Not sure where to begin?</p>
-            <h2 className="mt-3 font-serif text-3xl text-ink sm:text-4xl">Let the atelier help you find your piece.</h2>
+            <p className="eyebrow text-champagne">Not sure where to begin?</p>
+            <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl">Let the atelier help you find your piece.</h2>
           </div>
-          <ArrowLink href="/customize">Discover customization</ArrowLink>
+          <ArrowLink href="/customize" variant="inverted" className="shrink-0">Discover customization</ArrowLink>
         </div>
       </section>
     </main>

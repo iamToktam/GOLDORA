@@ -5,6 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import CollectionHero from "@/components/CollectionHero";
 import ProductGrid from "@/components/ProductGrid";
 import StructuredData from "@/components/StructuredData";
+import { ArrowUpRight } from "@/components/Icons";
 import { categories, getCategory, getProductsByCategory } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 import { breadcrumbStructuredData } from "@/lib/structured-data";
@@ -51,9 +52,9 @@ export default async function CategoryPage({ params }) {
   ];
 
   return (
-    <main>
+    <main className="bg-ivory">
       <StructuredData data={breadcrumbStructuredData(breadcrumbItems)} />
-      <div className="mx-auto max-w-[1440px] px-6 pt-4 sm:px-10">
+      <div className="shell pt-4">
         <Breadcrumb items={breadcrumbItems} />
       </div>
       <CollectionHero
@@ -72,8 +73,8 @@ export default async function CategoryPage({ params }) {
         <ArrowLink href="/collection">View the full collection</ArrowLink>
       </CollectionHero>
 
-      <section className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
-        <div className="flex flex-col items-start gap-3 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+      <section className="shell section-space">
+        <div className="flex flex-col gap-4 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <Link
               href="/collection"
@@ -81,26 +82,27 @@ export default async function CategoryPage({ params }) {
             >
               ← All pieces
             </Link>
-            <h2 className="mt-1 font-serif text-4xl text-ink sm:text-5xl">{category.name}</h2>
+            <h2 className="mt-2 font-serif text-4xl tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">{category.name}</h2>
           </div>
-          <p className="shrink-0 text-xs text-muted-dark">{categoryProducts.length} pieces</p>
+          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-muted-dark">{categoryProducts.length} pieces</p>
         </div>
-        <div className="mt-10">
+        <div className="reveal mt-10 sm:mt-12">
           <ProductGrid products={categoryProducts} columns={3} />
         </div>
       </section>
 
-      <section className="border-t border-line bg-cream">
-        <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:py-16">
-          <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">Continue exploring</p>
-          <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+      <section className="border-t border-line bg-cream/45">
+        <div className="shell py-14 sm:py-16 lg:py-20">
+          <p className="eyebrow text-champagne-dark">Continue exploring</p>
+          <div className="mt-7 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {otherCategories.map((item) => (
               <Link
                 key={item.slug}
                 href={`/collection/${item.slug}`}
-                className="inline-flex min-h-11 items-center font-serif text-2xl text-ink transition-colors hover:text-champagne-dark"
+                className="group flex min-h-16 items-center justify-between border-b border-line font-serif text-3xl text-ink transition-colors hover:text-champagne-dark"
               >
                 {item.name}
+                <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </Link>
             ))}
           </div>

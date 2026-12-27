@@ -30,7 +30,7 @@ export default function BraceletDesigner() {
   }
 
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <div className="mt-10 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
       <div className="order-2 space-y-10 lg:order-1">
         <ChainSelector
           options={braceletChains}
@@ -42,10 +42,10 @@ export default function BraceletDesigner() {
         <section aria-labelledby="charm-palette-title">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">2 · Add charms</p>
+              <p className="eyebrow text-champagne-dark">2 · Add charms</p>
               <h2 id="charm-palette-title" className="mt-3 font-serif text-3xl text-ink">Make it yours</h2>
             </div>
-            <span className="text-xs text-muted-dark">{state.charms.length} charms</span>
+            <span className="shrink-0 text-xs text-muted-dark">{state.charms.length} charms</span>
           </div>
           <p className="mt-3 text-sm leading-6 text-muted-dark">
             Add a charm to see it move onto your live bracelet preview.
@@ -61,10 +61,10 @@ export default function BraceletDesigner() {
                   aria-label={`Add ${option.name.toLowerCase()} charm`}
                   disabled={disabled}
                   onClick={() => addCharm(option)}
-                  className="border border-line p-4 text-center transition-colors hover:border-champagne hover:bg-champagne/5 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="border border-line bg-ivory p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-champagne hover:bg-champagne/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                 >
                   <svg viewBox="-32 -32 64 64" aria-hidden="true" className="mx-auto h-12 w-12">
-                    <CharmShape shape={option.shape} letter={letter} color="#b28e52" />
+                    <CharmShape shape={option.shape} letter={letter} color="#a78657" />
                   </svg>
                   <span className="mt-3 block font-serif text-xl text-ink">{option.name}</span>
                   <span className="mt-1 block text-[0.62rem] text-muted-dark">+ {formatPrice(option.price)}</span>
@@ -77,7 +77,7 @@ export default function BraceletDesigner() {
               );
             })}
           </div>
-          <div className="mt-4 flex flex-col gap-3 border border-line p-4 sm:flex-row sm:items-center">
+          <div className="soft-panel mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
             <label htmlFor="charm-letter" className="text-xs text-ink">Letter for next charm</label>
             <input
               id="charm-letter"
@@ -98,7 +98,7 @@ export default function BraceletDesigner() {
             <span className="text-xs text-muted-dark">{state.charms.length} selected</span>
           </div>
           {state.charms.length === 0 ? (
-            <p className="mt-5 text-sm leading-6 text-muted-dark">No charms yet. Your chain is ready for a first detail.</p>
+            <p className="empty-state mt-5 p-5 text-sm leading-6 text-muted-dark">No charms yet. Your chain is ready for a first detail.</p>
           ) : (
             <ol className="mt-5 space-y-3">
               {state.charms.map((charm, index) => {
@@ -107,7 +107,7 @@ export default function BraceletDesigner() {
                   <li key={charm.id} className="flex flex-col gap-4 border border-line bg-cream/40 p-4 sm:flex-row sm:items-center">
                     <div className="flex min-w-0 items-center gap-3">
                       <svg viewBox="-32 -32 64 64" aria-hidden="true" className="h-10 w-10 shrink-0">
-                        <CharmShape shape={charm.shape} letter={charm.letter} color="#b28e52" />
+                        <CharmShape shape={charm.shape} letter={charm.letter} color="#a78657" />
                       </svg>
                       <div>
                         <p className="font-serif text-xl text-ink">{label}</p>
@@ -151,7 +151,9 @@ export default function BraceletDesigner() {
       </div>
 
       <div className="order-1 lg:order-2 lg:sticky lg:top-6">
-        <BraceletPreview chain={state.chain} charms={state.charms} />
+        <div className="preview-frame">
+          <BraceletPreview chain={state.chain} charms={state.charms} />
+        </div>
         <PriceSummary price={price} onReset={resetDesign}>
           <dl className="space-y-3 text-xs">
             <div className="flex justify-between gap-4">

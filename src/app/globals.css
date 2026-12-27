@@ -1,44 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #faf8f3;
-  --color-cream: #f1eadf;
-  --color-sand: #e4dacb;
-  --color-champagne: #b28e52;
-  --color-champagne-dark: #785a2e;
-  --color-gold: #c5a46a;
-  --color-ink: #20221f;
-  --color-muted: #6e7069;
-  --color-muted-dark: #62655e;
-  --color-line: #ded5c7;
+  --color-ivory: #f8f5ef;
+  --color-cream: #eee7dc;
+  --color-sand: #ded3c2;
+  --color-travertine: #e9e1d5;
+  --color-champagne: #a78657;
+  --color-champagne-dark: #72532d;
+  --color-gold: #c3a36d;
+  --color-ink: #1f211d;
+  --color-soft-black: #292b26;
+  --color-muted: #6e6a61;
+  --color-muted-dark: #5f5d55;
+  --color-line: #d9d0c2;
+  --color-error: #8c3f35;
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --font-sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
     overflow-x: clip;
+    background: var(--color-ivory);
   }
 
   body {
     max-width: 100%;
+    min-width: 320px;
     overflow-x: clip;
     background: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+    outline: 2px solid var(--color-champagne-dark);
+    outline-offset: 4px;
   }
 
   button,
@@ -49,13 +66,203 @@
     touch-action: manipulation;
   }
 
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: var(--color-error) !important;
+    background: #fff9f6;
+  }
+
   #main-content:focus {
     outline: none;
   }
 
   ::selection {
-    background: #dbc59e;
-    color: #20221f;
+    background: #dcc8a5;
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .section-space {
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .display-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    padding: 0.8rem 1.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  .btn-primary:hover {
+    border-color: var(--color-champagne-dark);
+    background: var(--color-champagne-dark);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-line);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-champagne);
+    background: var(--color-cream);
+  }
+
+  .btn-inverted {
+    border-color: var(--color-champagne);
+    background: transparent;
+    color: var(--color-ivory);
+  }
+
+  .btn-inverted:hover {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-champagne) 65%, transparent);
+    padding-bottom: 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    transition: color 220ms ease, border-color 220ms ease;
+  }
+
+  .link-arrow:hover {
+    border-color: var(--color-champagne-dark);
+    color: var(--color-champagne-dark);
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  .image-frame {
+    background: var(--color-cream);
+  }
+
+  .soft-panel {
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-cream) 55%, transparent);
+  }
+
+  .preview-frame {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background: var(--color-cream);
+    box-shadow: 0 18px 45px rgba(31, 33, 29, 0.06);
+  }
+
+  .empty-state {
+    border: 1px dashed var(--color-line);
+    background: color-mix(in srgb, var(--color-cream) 35%, transparent);
+  }
+
+  button[aria-pressed] {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+  }
+
+  button[aria-pressed="true"] {
+    border-color: var(--color-champagne) !important;
+    background: color-mix(in srgb, var(--color-champagne) 10%, transparent) !important;
+  }
+
+  button[aria-pressed="false"]:hover {
+    border-color: color-mix(in srgb, var(--color-champagne) 70%, transparent);
+  }
+}
+
+/* Scroll-driven reveals are progressive enhancement: unsupported browsers
+   keep the fully visible default, and reduced-motion users see no movement. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: goldora-reveal both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@keyframes goldora-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

@@ -8,7 +8,7 @@ export default function Breadcrumb({ items, className = "" }) {
           const isCurrent = index === items.length - 1;
           return (
             <li key={`${item.name}-${index}`} className="flex items-center gap-2">
-              {index > 0 ? <span aria-hidden="true">/</span> : null}
+              {index > 0 ? <span aria-hidden="true" className="text-line">/</span> : null}
               {item.href && !isCurrent ? (
                 <Link
                   href={item.href}

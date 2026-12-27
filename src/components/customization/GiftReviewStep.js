@@ -1,5 +1,6 @@
 import { getJewelryDescription } from "@/lib/gift";
 import { formatPrice } from "@/lib/format";
+import { CheckIcon } from "@/components/Icons";
 
 export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEdit }) {
   const rows = [
@@ -38,6 +39,13 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
 
   return (
     <div>
+      <div role="status" className="mb-6 flex items-start gap-3 border border-champagne/50 bg-champagne/10 p-4 text-champagne-dark">
+        <CheckIcon className="mt-0.5 h-5 w-5 shrink-0" />
+        <div>
+          <p className="font-serif text-2xl text-ink">Your gift, complete.</p>
+          <p className="mt-1 text-xs leading-5">Review the details below. This is a frontend preview only; no order will be placed.</p>
+        </div>
+      </div>
       <dl className="divide-y divide-line border-y border-line">
         {rows.map((row) => (
           <div key={row.label} className="grid gap-2 py-4 sm:grid-cols-[130px_1fr_auto] sm:items-start sm:gap-4">
@@ -55,7 +63,7 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
         ))}
       </dl>
 
-      <div className="mt-6 border border-line bg-cream/40 p-5">
+      <div className="soft-panel mt-6 p-5">
         <h3 className="font-serif text-2xl text-ink">Demo price breakdown</h3>
         <dl className="mt-4 space-y-3 text-xs">
           {breakdown.map(([label, value]) => (

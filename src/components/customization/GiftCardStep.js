@@ -14,7 +14,7 @@ export default function GiftCardStep({ gift, dispatch }) {
 
   return (
     <div>
-      <label htmlFor="include-gift-card" className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
+      <label htmlFor="include-gift-card" className="flex min-h-12 cursor-pointer items-center gap-3 text-sm text-ink">
         <input
           id="include-gift-card"
           type="checkbox"
@@ -41,13 +41,13 @@ export default function GiftCardStep({ gift, dispatch }) {
               placeholder="e.g. Amara"
               aria-invalid={Boolean(recipientError)}
               aria-describedby={`gift-recipient-help${recipientError ? " gift-recipient-error" : ""}`}
-              className="mt-4 min-h-11 w-full border border-line bg-transparent px-4 py-3 text-sm text-ink placeholder:text-muted-dark focus:border-champagne"
+              className="mt-4 min-h-12 w-full border border-line bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted-dark focus:border-champagne"
             />
             <div className="mt-2 flex justify-between gap-4 text-xs">
               <span id="gift-recipient-help" className="text-muted-dark">Up to {GIFT_RECIPIENT_MAX} characters</span>
-              <span className={recipientError ? "text-red-700" : "text-muted-dark"}>{gift.recipient.length}/{GIFT_RECIPIENT_MAX}</span>
+              <span className={recipientError ? "text-error" : "text-muted-dark"}>{gift.recipient.length}/{GIFT_RECIPIENT_MAX}</span>
             </div>
-            {recipientError ? <p id="gift-recipient-error" role="alert" className="mt-2 text-xs text-red-700">{recipientError}</p> : null}
+            {recipientError ? <p id="gift-recipient-error" role="alert" className="mt-2 text-xs text-error">{recipientError}</p> : null}
           </div>
 
           <div>
@@ -64,13 +64,13 @@ export default function GiftCardStep({ gift, dispatch }) {
               placeholder="Write a note to keep..."
               aria-invalid={Boolean(messageError)}
               aria-describedby={`gift-message-help${messageError ? " gift-message-error" : ""}`}
-              className="mt-4 w-full resize-y border border-line bg-transparent px-4 py-3 text-sm leading-6 text-ink placeholder:text-muted-dark focus:border-champagne"
+              className="mt-4 w-full resize-y border border-line bg-ivory px-4 py-3 text-sm leading-6 text-ink placeholder:text-muted-dark focus:border-champagne"
             />
             <div className="mt-2 flex justify-between gap-4 text-xs">
               <span id="gift-message-help" className="text-muted-dark">Up to {GIFT_MESSAGE_MAX} characters</span>
-              <span className={messageError ? "text-red-700" : "text-muted-dark"}>{gift.message.length}/{GIFT_MESSAGE_MAX}</span>
+              <span className={messageError ? "text-error" : "text-muted-dark"}>{gift.message.length}/{GIFT_MESSAGE_MAX}</span>
             </div>
-            {messageError ? <p id="gift-message-error" role="alert" className="mt-2 text-xs text-red-700">{messageError}</p> : null}
+            {messageError ? <p id="gift-message-error" role="alert" className="mt-2 text-xs text-error">{messageError}</p> : null}
           </div>
 
           <fieldset>
@@ -84,7 +84,7 @@ export default function GiftCardStep({ gift, dispatch }) {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => dispatch({ type: "selectCardStyle", cardStyle: style })}
-                    className={`flex items-center gap-3 border p-3 text-left transition-colors ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+                    className={`flex items-center gap-3 border bg-ivory p-3 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                   >
                     <span className="h-9 w-9 shrink-0 rounded-sm border border-ink/15" style={{ backgroundColor: style.value }} />
                     <span>
@@ -97,13 +97,13 @@ export default function GiftCardStep({ gift, dispatch }) {
             </div>
           </fieldset>
 
-          <div className="max-w-[240px]">
+          <div className="preview-frame max-w-[240px]">
             <GiftCardPreview cardStyle={gift.cardStyle} recipient={gift.recipient} message={gift.message} />
           </div>
           <p className="text-xs leading-5 text-muted-dark">Personalizing the recipient or message adds {formatPrice(GIFT_CARD_PERSONALIZATION_FEE)}. Both fields are optional.</p>
         </div>
       ) : (
-        <p className="mt-6 border border-line bg-cream/40 p-5 text-sm leading-6 text-muted-dark">No gift card will be included. You can turn it back on at any time.</p>
+        <p className="empty-state mt-6 p-5 text-sm leading-6 text-muted-dark">No gift card will be included. You can turn it back on at any time.</p>
       )}
     </div>
   );

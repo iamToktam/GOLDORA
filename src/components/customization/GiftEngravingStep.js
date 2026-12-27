@@ -27,14 +27,14 @@ export default function GiftEngravingStep({ gift, dispatch }) {
           placeholder="e.g. For Amara"
           aria-invalid={Boolean(error)}
           aria-describedby={`box-engraving-help${error ? " box-engraving-error" : ""}`}
-          className="mt-5 min-h-11 w-full border border-line bg-transparent px-4 py-4 font-serif text-2xl text-ink placeholder:text-muted-dark focus:border-champagne"
+          className="mt-5 min-h-12 w-full border border-line bg-ivory px-4 py-4 font-serif text-2xl text-ink placeholder:text-muted-dark focus:border-champagne"
         />
         <div className="mt-2 flex justify-between gap-4 text-xs">
           <span id="box-engraving-help" className="text-muted-dark">Up to {GIFT_ENGRAVING_MAX} characters</span>
-          <span className={error ? "text-red-700" : "text-muted-dark"}>{gift.engraving.length}/{GIFT_ENGRAVING_MAX}</span>
+          <span className={error ? "text-error" : "text-muted-dark"}>{gift.engraving.length}/{GIFT_ENGRAVING_MAX}</span>
         </div>
         {error ? (
-          <p id="box-engraving-error" role="alert" className="mt-3 text-xs leading-5 text-red-700">{error}</p>
+          <p id="box-engraving-error" role="alert" className="mt-3 text-xs leading-5 text-error">{error}</p>
         ) : (
           <p className="mt-3 text-xs leading-5 text-muted-dark">Leave this blank if you would prefer an unmarked lid.</p>
         )}
@@ -51,7 +51,7 @@ export default function GiftEngravingStep({ gift, dispatch }) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => dispatch({ type: "selectEngravingFont", font })}
-                className={`border p-4 text-left transition-colors ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+                className={`border bg-ivory p-4 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
               >
                 <span className="block font-serif text-3xl text-ink" style={{ fontFamily: font.family }}>Aa</span>
                 <span className="mt-2 block text-xs text-ink">{font.name}</span>
