@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@/components/Icons";
 import ProductCard from "@/components/ProductCard";
+import CategoryCard from "@/components/CategoryCard";
 import { categories, products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -136,40 +137,63 @@ export default function HomePage() {
       </section>
 
       {/* 3. Categories Section ("OUR PRODUCTS") */}
-      <section aria-labelledby="our-products-heading" className="bg-ivory">
-        <div className="shell pb-6 pt-4 sm:pb-8">
-          <h2
-            id="our-products-heading"
-            className="editorial-display text-center text-[11.8vw] leading-[0.86] lg:text-[9.2rem] xl:text-[10.8rem]"
-          >
-            Our Products
-          </h2>
-        </div>
+      <section
+        aria-labelledby="our-products-heading"
+        className="w-full bg-[#FAF7F2] px-6 py-10 text-[#1E1A17]"
+      >
+        <div className="mx-auto w-full max-w-[1520px]">
+          <div className="mb-7 flex flex-col gap-3">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2
+                id="our-products-heading"
+                className="font-serif text-[32px] font-normal uppercase leading-[0.95] tracking-[0.03em] text-[#1E1A17] sm:text-[38px]"
+              >
+                Our Products
+              </h2>
+              <Link
+                href="/collection"
+                className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#1E1A17]/20 bg-[#FAF7F2] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#1E1A17] transition-colors duration-300 hover:bg-[#1E1A17] hover:text-[#FAF7F2]"
+              >
+                <span>View All</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+            <p className="max-w-[38ch] text-[13px] leading-relaxed text-[#786958]">
+              Sculpted in 18k solid gold for daily rituals—explore each signature silhouette.
+            </p>
+          </div>
 
-        {/* Seamless 2x2 Edge-to-Edge Category Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2">
-          {categories.map((category) => (
-            <Link
-              key={category.slug}
-              href={`/collection/${category.slug}`}
-              className="group relative block aspect-[4/3.6] overflow-hidden bg-sand focus-visible:outline-offset-[-4px]"
-            >
-              <Image
-                src={category.image}
-                alt={category.imageAlt}
-                fill
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/15 transition-opacity duration-300 group-hover:opacity-90" />
-              <div className="absolute left-6 top-6 flex items-center gap-3 text-ivory sm:left-10 sm:top-8">
-                <h3 className="font-serif text-2xl uppercase tracking-[0.04em] sm:text-3xl">
-                  {category.name}
-                </h3>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-              </div>
-            </Link>
-          ))}
+          <div className="grid grid-cols-2 gap-3.5">
+            {categories.map((category, index) => {
+              const count = products.filter(
+                (product) => product.category === category.slug,
+              ).length;
+              const descriptor =
+                category.slug === "necklaces"
+                  ? "Pendants & Chains"
+                  : category.slug === "bracelets"
+                    ? "Cuffs & Links"
+                    : "";
+              const subtitle = `${count} ${count === 1 ? "Piece" : "Pieces"}${
+                descriptor ? ` · ${descriptor}` : ""
+              }`;
+
+              return (
+                <CategoryCard
+                  key={category.slug}
+                  category={{ ...category, subtitle }}
+                  index={index}
+                  variant={
+                    index === 0
+                      ? "featured"
+                      : index === categories.length - 1
+                        ? "wide"
+                        : "paired"
+                  }
+                />
+              );
+            })}
+          </div>
         </div>
       </section>
 
