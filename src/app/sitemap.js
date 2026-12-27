@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { categories, products } from "@/data/products";
 import { absoluteUrl } from "@/lib/seo";
 

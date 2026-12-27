@@ -1,7 +1,9 @@
 export const siteName = "GOLDORA";
-// Local fallback for preview validation; set a public HTTPS origin before deployment.
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-export const metadataBase = new URL(siteUrl);
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const metadataBase = new URL(
+  siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`,
+);
 export const defaultDescription =
   "GOLDORA creates considered fine jewelry for everyday rituals, meaningful gifts, and pieces made personal.";
 export const defaultSocialImage = "/images/og-goldora.jpg";
@@ -9,7 +11,7 @@ export const defaultSocialImageAlt = "GOLDORA fine jewelry editorial campaign";
 
 export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return new URL(normalizedPath, metadataBase).toString();
+  return new URL(normalizedPath.replace(/^\/+/, ""), metadataBase).toString();
 }
 
 export function createPageMetadata({
@@ -20,22 +22,24 @@ export function createPageMetadata({
   imageAlt = defaultSocialImageAlt,
 }) {
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  const canonicalUrl = absoluteUrl(path);
+  const socialImageUrl = absoluteUrl(image);
 
   return {
     title: { absolute: fullTitle },
     description,
     alternates: {
-      canonical: path,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url: canonicalUrl,
       siteName,
       type: "website",
       images: [
         {
-          url: image,
+          url: socialImageUrl,
           alt: imageAlt,
         },
       ],
@@ -44,7 +48,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image],
+      images: [socialImageUrl],
     },
   };
 }

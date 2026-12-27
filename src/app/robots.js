@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { absoluteUrl } from "@/lib/seo";
 
 export default function robots() {
