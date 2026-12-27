@@ -4,6 +4,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import CollectionHero from "@/components/CollectionHero";
 import { ArrowRight } from "@/components/Icons";
 import StructuredData from "@/components/StructuredData";
+import { products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 import {
   articleStructuredData,
@@ -11,6 +12,8 @@ import {
 } from "@/lib/structured-data";
 
 const giftGuidePath = "/journal/choosing-gold-jewelry-as-a-gift";
+const featuredGiftProduct =
+  products.find((product) => product.category === "necklaces") || products[0];
 const giftGuideDescription =
   "A considered GOLDORA guide to choosing gold jewelry as a gift, from gold karats and meaningful styles to simple care tips.";
 const breadcrumbItems = [
@@ -164,7 +167,7 @@ export default function GiftGuidePage() {
                   <strong className="font-medium text-ink">
                     For everyday ease:
                   </strong>{" "}
-                  a fine Sora Chain Necklace or a pair of Noor Hoop Earrings.
+                  a fine Serein Bar Necklace or a pair of Nœud Knot Earrings.
                 </span>
               </li>
               <li className="flex gap-4">
@@ -173,8 +176,7 @@ export default function GiftGuidePage() {
                   <strong className="font-medium text-ink">
                     For a special occasion:
                   </strong>{" "}
-                  the sculptural Aurelia Pendant Necklace or Lumière Drop
-                  Earrings.
+                  the sculptural Verdant Oval Pendant or Perle Drop Earrings.
                 </span>
               </li>
               <li className="flex gap-4">
@@ -220,10 +222,10 @@ export default function GiftGuidePage() {
             <p className="mt-6 text-base leading-8 text-muted-dark">
               For a gift with a little more story, discover the{" "}
               <Link
-                href="/product/aurelia-pendant-necklace"
+                href={`/product/${featuredGiftProduct.slug}`}
                 className="text-ink underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-champagne-dark"
               >
-                Aurelia Pendant Necklace
+                {featuredGiftProduct.name}
               </Link>
               , or explore the full collection to find a piece that feels like
               them.

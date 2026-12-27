@@ -16,7 +16,11 @@ export const metadata = createPageMetadata({
 });
 
 export default function HomePage() {
-  const featuredProducts = products.slice(0, 8);
+  const featuredProducts = categories.flatMap((category) =>
+    products
+      .filter((product) => product.category === category.slug)
+      .slice(0, 2),
+  );
 
   return (
     <main className="overflow-hidden bg-ivory">

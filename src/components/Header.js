@@ -32,8 +32,10 @@ function isCurrentPath(pathname, href) {
 }
 
 function getDefaultSampleCart() {
-  const sampleOne = products[0];
-  const sampleTwo = products[1];
+  const sampleOne = products.find(
+    (product) => product.category === "necklaces",
+  );
+  const sampleTwo = products.find((product) => product.category === "rings");
   const seeded = [];
 
   if (sampleOne) {
