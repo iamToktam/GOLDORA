@@ -1,8 +1,7 @@
 import Image from "next/image";
-import ArrowLink from "@/components/ArrowLink";
-import CategoryCard from "@/components/CategoryCard";
-import ProductGrid from "@/components/ProductGrid";
-import SectionHeading from "@/components/SectionHeading";
+import Link from "next/link";
+import { ArrowRight } from "@/components/Icons";
+import ProductCard from "@/components/ProductCard";
 import { categories, products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -15,213 +14,197 @@ export const metadata = createPageMetadata({
   imageAlt: "Editorial GOLDORA portrait styled with layered gold jewelry",
 });
 
-const principles = [
-  { number: "01", title: "Gold, considered", text: "Warm tones and fine details, chosen with intention." },
-  { number: "02", title: "Made personal", text: "Pieces with room for your story and your style." },
-  { number: "03", title: "Kept close", text: "Quiet craftsmanship for jewelry that stays with you." },
-];
-
 export default function HomePage() {
-  const featuredProducts = products.slice(0, 4);
+  const featuredProducts = products.slice(0, 8);
 
   return (
-    <main className="overflow-hidden">
-      <section className="border-b border-line bg-ivory">
-        <div className="mx-auto grid max-w-[1520px] lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-28 xl:px-24">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-9 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">The GOLDORA campaign · 2026</p>
-            </div>
-            <h1 className="display-title mt-7 text-[3.8rem] text-ink sm:text-7xl lg:text-[6.8rem] xl:text-[8.5rem]">
-              Gold, made
-              <br />
-              <em className="font-normal text-champagne-dark">personal.</em>
-            </h1>
-            <p className="mt-7 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
-              Fine jewelry for the way you live, the people you love, and the moments worth keeping.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <ArrowLink href="/collection" variant="primary">Explore the collection</ArrowLink>
-              <ArrowLink href="/customize">Discover the atelier</ArrowLink>
-            </div>
-            <div className="mt-12 flex max-w-md items-center gap-5 border-t border-line pt-5 text-[0.58rem] uppercase tracking-[0.18em] text-muted-dark">
-              <span>18k fine gold</span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-champagne" />
-              <span>Made to be personal</span>
-            </div>
-          </div>
+    <main className="overflow-hidden bg-ivory">
+      {/* 1. Editorial Hero Section */}
+      <section className="relative bg-stone text-ink">
+        <div className="shell pb-12 pt-4 sm:pb-16 lg:pb-20">
+          {/* Massive Full-Width Display Wordmark */}
+          <h1
+            aria-label="GOLDORA"
+            className="relative z-20 select-none text-center font-serif text-[19vw] font-normal uppercase leading-[0.82] tracking-[-0.03em] text-ink lg:text-[17vw] 2xl:text-[16rem]"
+          >
+            GOLDORA
+          </h1>
 
-          <div className="relative min-h-[540px] overflow-hidden bg-sand sm:min-h-[650px] lg:min-h-[760px]">
+          {/* Wide 16:9 Editorial Hero Banner */}
+          <div className="relative z-10 mt-6 aspect-[16/9] w-full overflow-hidden bg-stone-dark sm:mt-8">
             <Image
-              src="/images/hero-campaign.webp"
-              alt="Editorial portrait of a model wearing layered gold jewelry"
+              src="/images/hero-campaign.jpeg"
+              alt="GOLDORA fine gold jewelry collection arranged on warm beige suede stands and travertine marble"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 54vw"
+              sizes="(max-width: 1520px) 96vw, 1400px"
               className="object-cover object-center"
             />
-            <div className="absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] border-l border-champagne bg-ivory/90 px-5 py-4 text-ink backdrop-blur-sm sm:bottom-8 sm:left-8 sm:px-6 sm:py-5">
-              <p className="text-[0.56rem] uppercase tracking-[0.22em] text-champagne-dark">The Aurelia edit</p>
-              <p className="mt-1 font-serif text-xl sm:text-2xl">18k gold · light & form</p>
-              <ArrowLink href="/product/aurelia-pendant-necklace" className="mt-3 min-h-8 text-[0.56rem]">Discover the piece</ArrowLink>
+          </div>
+
+          {/* Editorial Hero Footer Strip */}
+          <div className="mt-8 grid items-end gap-10 border-t border-ink/20 pt-8 sm:mt-10 sm:pt-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            {/* Left: Editorial Intro + Pill CTA */}
+            <div className="flex flex-col items-start">
+              <p className="font-serif text-3xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-4xl">
+                Collection 2026
+              </p>
+              <p className="mt-3 max-w-md text-xs leading-relaxed text-ink/80 sm:text-sm">
+                Fine jewelry for the way you live, the people you love, and the moments worth keeping.
+              </p>
+              <Link href="/collection" className="btn btn-primary mt-6">
+                <span>Discover</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Right: Tagline + Category Stack */}
+            <div className="flex flex-col gap-6">
+              <p className="text-left font-serif text-lg uppercase leading-[1.18] tracking-[0.02em] text-ink sm:text-xl lg:text-right">
+                Gold, made personal for timeless moments
+              </p>
+
+              <nav aria-label="Collection categories" className="w-full">
+                <ul className="grid grid-cols-1 divide-y divide-ink/20 border-y border-ink/20 sm:grid-cols-2 sm:gap-x-8">
+                  {categories.map((category) => (
+                    <li key={category.slug}>
+                      <Link
+                        href={`/collection/${category.slug}`}
+                        className="group flex min-h-12 items-center justify-between py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70"
+                      >
+                        <span>{category.name}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="GOLDORA principles" className="border-b border-line bg-cream/45">
-        <div className="mx-auto grid max-w-[1520px] grid-cols-1 sm:grid-cols-3">
-          {principles.map((principle, index) => (
-            <div
-              key={principle.number}
-              className={`px-6 py-8 sm:px-8 lg:px-12 lg:py-10 ${
-                index < principles.length - 1 ? "border-b border-line sm:border-b-0 sm:border-r" : ""
-              }`}
+      {/* 2. Editorial Story / About Section */}
+      <section id="story" className="scroll-mt-20 bg-ivory py-20 sm:py-28 lg:py-32">
+        <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          {/* Left Column: Giant Muted Serif Heading + Story Copy + Pill CTA */}
+          <div className="flex flex-col justify-between">
+            <div>
+              <h2 className="editorial-display text-6xl sm:text-7xl lg:text-[6.2rem] xl:text-[7.2rem]">
+                Our
+                <br />
+                Story
+              </h2>
+              <div className="mt-10 max-w-md space-y-5 text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
+                <p>
+                  GOLDORA began with a simple idea: jewelry should hold more than a trend. We bring together warm 18k gold, considered proportion, and the human touch of the atelier to make pieces that feel personal from the first wear.
+                </p>
+                <p>
+                  Every piece is shaped with restraint and radiance—designed to move naturally with you through everyday rituals and the occasions worth keeping.
+                </p>
+                <p>
+                  Whether you are marking a milestone, choosing a meaningful gift, or designing a one-of-a-kind keepsake in our atelier, we invite you to make gold unmistakably yours.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 lg:mt-12">
+              <Link href="/customize" className="btn btn-primary">
+                <span>Step into the atelier</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Lead Editorial Paragraph + Rounded-Top-Left Framed Image */}
+          <div className="flex flex-col justify-between gap-10">
+            <p className="max-w-lg text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
+              At GOLDORA, we believe jewelry is more than an accessory; it is an expression of warmth, memory, and quiet craftsmanship. Each silhouette balances timeless form with room for your own story.
+            </p>
+
+            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-tl-[110px] bg-cream sm:rounded-tl-[170px] lg:rounded-tl-[210px]">
+              <Image
+                src="/images/atelier-wide.png"
+                alt="Artisan carefully crafting a piece of gold jewelry by hand"
+                fill
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Categories Section ("OUR PRODUCTS") */}
+      <section aria-labelledby="our-products-heading" className="bg-ivory">
+        <div className="shell pb-6 pt-4 sm:pb-8">
+          <h2
+            id="our-products-heading"
+            className="editorial-display text-center text-[11.8vw] leading-[0.86] lg:text-[9.2rem] xl:text-[10.8rem]"
+          >
+            Our Products
+          </h2>
+        </div>
+
+        {/* Seamless 2x2 Edge-to-Edge Category Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2">
+          {categories.map((category) => (
+            <Link
+              key={category.slug}
+              href={`/collection/${category.slug}`}
+              className="group relative block aspect-[4/3.6] overflow-hidden bg-sand focus-visible:outline-offset-[-4px]"
             >
-              <div className="flex items-baseline gap-4">
-                <p className="text-[0.58rem] uppercase tracking-[0.22em] text-champagne-dark">{principle.number}</p>
-                <h2 className="font-serif text-2xl text-ink sm:text-3xl">{principle.title}</h2>
+              <Image
+                src={category.image}
+                alt={category.imageAlt}
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/15 transition-opacity duration-300 group-hover:opacity-90" />
+              <div className="absolute left-6 top-6 flex items-center gap-3 text-ivory sm:left-10 sm:top-8">
+                <h3 className="font-serif text-2xl uppercase tracking-[0.04em] sm:text-3xl">
+                  {category.name}
+                </h3>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
               </div>
-              <p className="mt-3 text-xs leading-6 text-muted-dark sm:ml-10">{principle.text}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="shell section-space">
-        <div className="reveal">
-          <SectionHeading
-            eyebrow="Find your piece"
-            title="The language of gold"
-            description="Four ways to wear it. Each collection is an invitation to find the silhouette that feels most like you."
-            action={<ArrowLink href="/collection">View all pieces</ArrowLink>}
-          />
-        </div>
-        <div className="reveal mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-          {categories.map((category, index) => (
-            <CategoryCard key={category.slug} category={category} index={index} />
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-line bg-cream/45">
-        <div className="shell section-space">
-          <div className="reveal">
-            <SectionHeading
-              eyebrow="The GOLDORA edit"
-              title="The pieces we return to"
-              description="A concise selection of forms, finishes, and details we love wearing on repeat."
-              action={<ArrowLink href="/collection">Shop the full edit</ArrowLink>}
-            />
-          </div>
-          <div className="reveal mt-12">
-            <ProductGrid products={featuredProducts} />
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-line bg-travertine">
-        <div className="mx-auto grid max-w-[1520px] lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative min-h-[520px] overflow-hidden bg-sand sm:min-h-[650px]">
-            <Image
-              src="/images/gift-editorial.webp"
-              alt="Close-up of gold earrings, rings, and a chain necklace"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
-            <span className="absolute left-5 top-5 bg-ivory/90 px-3 py-2 text-[0.54rem] uppercase tracking-[0.2em] text-champagne-dark backdrop-blur-sm sm:left-8 sm:top-8">The art of giving</span>
-          </div>
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 lg:py-24 xl:px-24">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">The art of giving</p>
-            </div>
-            <h2 className="mt-6 max-w-lg font-serif text-5xl leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl lg:text-7xl">
-              A gift that says it better than words.
-            </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
-              Choose a piece with a story already in it—or one that leaves room for a story of your own. Our gift guide helps you find the gesture, not just the glitter.
-            </p>
-            <div className="mt-8">
-              <ArrowLink href="/journal/choosing-gold-jewelry-as-a-gift" variant="primary">Read the gift guide</ArrowLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="story" className="scroll-mt-24 bg-ink text-ivory">
-        <div className="mx-auto grid max-w-[1520px] lg:grid-cols-2">
-          <div className="relative min-h-[520px] overflow-hidden bg-soft-black sm:min-h-[650px]">
-            <Image
-              src="/images/atelier-craft.webp"
-              alt="Artisan carefully crafting a piece of gold jewelry by hand"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center opacity-90"
-            />
-            <span className="absolute bottom-6 left-6 text-[0.54rem] uppercase tracking-[0.22em] text-ivory/75 sm:bottom-8 sm:left-8">The atelier · In practice</span>
-          </div>
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 lg:py-24 xl:px-24">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne">Our story</p>
-            </div>
-            <h2 className="mt-6 font-serif text-5xl leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-              Made slowly.
+      {/* 4. Featured Products ("OUR MOST LOVED CREATIONS") */}
+      <section
+        aria-labelledby="most-loved-heading"
+        className="bg-ivory py-20 sm:py-28 lg:py-32"
+      >
+        <div className="shell">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <h2
+              id="most-loved-heading"
+              className="editorial-display max-w-4xl text-5xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]"
+            >
+              Our Most
               <br />
-              <em className="font-normal text-champagne">Worn forever.</em>
+              Loved
+              <br />
+              Creations
             </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-ivory/75 sm:text-base sm:leading-8">
-              GOLDORA began with a simple idea: jewelry should hold more than a trend. We bring together warm gold, considered proportion, and the human touch of the atelier to make pieces that feel personal from the first wear.
-            </p>
-            <div className="mt-9 grid max-w-md grid-cols-3 gap-4 border-y border-ivory/15 py-6">
-              <div>
-                <p className="font-serif text-3xl text-champagne sm:text-4xl">18k</p>
-                <p className="mt-1 text-[0.54rem] uppercase tracking-[0.16em] text-ivory/70">Fine gold</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-champagne sm:text-4xl">01</p>
-                <p className="mt-1 text-[0.54rem] uppercase tracking-[0.16em] text-ivory/70">Of a kind</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-champagne sm:text-4xl">∞</p>
-                <p className="mt-1 text-[0.54rem] uppercase tracking-[0.16em] text-ivory/70">By design</p>
-              </div>
-            </div>
-            <div className="mt-8">
-              <ArrowLink href="/customize" variant="inverted">Step into the atelier</ArrowLink>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-travertine/75">
-        <div className="mx-auto grid max-w-[1520px] lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="relative min-h-[480px] overflow-hidden bg-sand sm:min-h-[600px]">
-            <Image
-              src="/images/customization-portrait.webp"
-              alt="Portrait styled with layered gold necklaces"
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover object-center"
-            />
+            <Link href="/collection" className="btn btn-secondary w-fit shrink-0">
+              <span>View all pieces</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 lg:py-24 xl:px-24">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">The bespoke atelier</p>
-            </div>
-            <h2 className="mt-6 max-w-lg font-serif text-5xl leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl lg:text-7xl">
-              Make it unmistakably yours.
-            </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
-              An initial, a stone, a shape that means something. Bespoke jewelry begins with a conversation and ends with a piece that could only belong to you.
-            </p>
-            <div className="mt-8">
-              <ArrowLink href="/customize" variant="primary">Explore customization</ArrowLink>
-            </div>
+
+          <div className="reveal mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+            {featuredProducts.map((product, index) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                priority={index < 4}
+              />
+            ))}
           </div>
         </div>
       </section>

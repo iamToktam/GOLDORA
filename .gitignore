@@ -28,3 +28,10 @@ yarn-error.log*
 
 # Image search working files
 image-search/
+
+# Next.js & dependencies
+node_modules/
+.next/
+out/
+.env*.local
+*.pem

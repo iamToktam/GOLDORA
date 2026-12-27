@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ArrowLink from "@/components/ArrowLink";
 import Breadcrumb from "@/components/Breadcrumb";
 import CollectionHero from "@/components/CollectionHero";
 import ProductGrid from "@/components/ProductGrid";
 import StructuredData from "@/components/StructuredData";
-import { ArrowUpRight } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import { categories, getCategory, getProductsByCategory } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 import { breadcrumbStructuredData } from "@/lib/structured-data";
@@ -57,24 +56,30 @@ export default async function CategoryPage({ params }) {
       <div className="shell pt-4">
         <Breadcrumb items={breadcrumbItems} />
       </div>
+
       <CollectionHero
         eyebrow="The GOLDORA collection"
         title={
           <>
             {category.name}
             <br />
-            <em className="font-normal text-champagne-dark">with intention.</em>
+            <em className="font-normal text-champagne-dark">
+              with intention.
+            </em>
           </>
         }
         description={category.description}
         image={category.image}
         imageAlt={category.imageAlt}
       >
-        <ArrowLink href="/collection">View the full collection</ArrowLink>
+        <Link href="/collection" className="btn btn-secondary">
+          <span>View full collection</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </CollectionHero>
 
       <section className="shell section-space">
-        <div className="flex flex-col gap-4 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <Link
               href="/collection"
@@ -82,12 +87,16 @@ export default async function CategoryPage({ params }) {
             >
               ← All pieces
             </Link>
-            <h2 className="mt-2 font-serif text-4xl tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">{category.name}</h2>
+            <h2 className="editorial-display mt-2 text-5xl sm:text-7xl lg:text-[5.5rem]">
+              {category.name}
+            </h2>
           </div>
-          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-muted-dark">{categoryProducts.length} pieces</p>
+          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark">
+            {categoryProducts.length} pieces
+          </p>
         </div>
-        <div className="reveal mt-10 sm:mt-12">
-          <ProductGrid products={categoryProducts} columns={3} />
+        <div className="reveal mt-12">
+          <ProductGrid products={categoryProducts} columns={3} priority />
         </div>
       </section>
 
@@ -99,9 +108,9 @@ export default async function CategoryPage({ params }) {
               <Link
                 key={item.slug}
                 href={`/collection/${item.slug}`}
-                className="group flex min-h-16 items-center justify-between border-b border-line font-serif text-3xl text-ink transition-colors hover:text-champagne-dark"
+                className="group flex min-h-16 items-center justify-between border-b border-line font-serif text-3xl uppercase tracking-[0.02em] text-ink transition-colors hover:text-champagne-dark"
               >
-                {item.name}
+                <span>{item.name}</span>
                 <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </Link>
             ))}

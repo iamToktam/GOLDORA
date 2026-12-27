@@ -4,7 +4,7 @@ export const categories = [
     name: "Necklaces",
     description:
       "Fine chains and sculptural pendants, composed for everyday ease and evening emphasis.",
-    image: "/images/necklace-sora.webp",
+    image: "/images/necklace-main.jpeg",
     imageAlt: "Delicate gold chain necklace arranged on a warm cream background",
   },
   {
@@ -12,7 +12,7 @@ export const categories = [
     name: "Rings",
     description:
       "Sculptural bands and quiet stacking pieces, made to be worn your way.",
-    image: "/images/ring-solstice.webp",
+    image: "/images/ring-main.webp",
     imageAlt: "Sculptural gold ring with a bright center stone",
   },
   {
@@ -20,7 +20,7 @@ export const categories = [
     name: "Earrings",
     description:
       "Light-catching drops and hoops with an effortless sense of drama.",
-    image: "/images/earrings-lumiere.webp",
+    image: "/images/earrings-main.webp",
     imageAlt: "Gold drop earrings with pale stone details on a beige background",
   },
   {
@@ -28,7 +28,7 @@ export const categories = [
     name: "Bracelets",
     description:
       "Fluid cuffs and delicate chains that frame the wrist and finish the look.",
-    image: "/images/bracelet-celeste.webp",
+    image: "/images/bracelet-main.jpeg",
     imageAlt: "Sculptural gold cuff and ring styled on ivory fabric",
   },
 ];

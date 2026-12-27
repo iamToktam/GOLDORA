@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ArrowLink from "@/components/ArrowLink";
 import CollectionHero from "@/components/CollectionHero";
-import { ArrowUpRight } from "@/components/Icons";
-import SectionHeading from "@/components/SectionHeading";
+import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import CharmShape from "@/components/customization/CharmShape";
 import PendantShape from "@/components/customization/PendantShape";
 import { createPageMetadata } from "@/lib/seo";
@@ -35,7 +34,12 @@ const steps = [
   },
 ];
 
-const materials = ["18k yellow gold", "Fine gemstones", "Freshwater pearls", "Hand engraving"];
+const materials = [
+  "18k yellow gold",
+  "Fine gemstones",
+  "Freshwater pearls",
+  "Hand engraving",
+];
 
 export default function CustomizePage() {
   return (
@@ -53,18 +57,31 @@ export default function CustomizePage() {
         image="/images/customization-portrait.webp"
         imageAlt="Editorial portrait styled with layered gold necklaces"
       >
-        <ArrowLink href="/customize#process" variant="primary">Discover the process</ArrowLink>
+        <Link href="/customize#process" className="btn btn-primary">
+          <span>Discover the process</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </CollectionHero>
 
-      <section aria-label="Interactive jewelry designers" className="shell section-space">
-        <div className="reveal">
-          <SectionHeading
-            eyebrow="Interactive designers"
-            title="Make it yours, visually."
-            description="Explore two live 2D designers. Choose your details, see the piece take shape, and reset whenever you want a fresh start."
-          />
+      <section
+        aria-label="Interactive jewelry designers"
+        className="shell section-space"
+      >
+        <div className="reveal max-w-3xl">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-8 bg-champagne" />
+            <p className="eyebrow text-champagne-dark">Interactive designers</p>
+          </div>
+          <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5.5rem]">
+            Make It Yours
+          </h2>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
+            Explore two live 2D designers. Choose your details, see the piece
+            take shape, and reset whenever you want a fresh start.
+          </p>
         </div>
-        <div className="reveal mt-10 grid gap-5 md:grid-cols-2">
+
+        <div className="reveal mt-12 grid gap-5 md:grid-cols-2">
           <Link
             href="/customize/bracelet"
             className="group relative overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
@@ -75,20 +92,36 @@ export default function CustomizePage() {
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h2 className="font-serif text-4xl leading-none text-ink sm:text-5xl">Bracelet Designer</h2>
+                <h3 className="font-serif text-3xl uppercase leading-none text-ink sm:text-4xl">
+                  Bracelet Designer
+                </h3>
                 <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
-                  Choose a chain, add hearts, stars, flowers, letters, and more. Reorder your charms and watch the preview update live.
+                  Choose a chain, add hearts, stars, flowers, letters, and more.
+                  Reorder your charms and watch the preview update live.
                 </p>
               </div>
-              <svg viewBox="-40 -40 80 80" aria-hidden="true" className="h-20 w-20 shrink-0 opacity-70 transition-transform duration-500 group-hover:rotate-6 sm:h-24 sm:w-24">
-                <path d="M-28-5C-28 25 28 25 28-5" fill="none" stroke="#a78657" strokeWidth="2" strokeLinecap="round" />
-                <g transform="translate(0 19) scale(0.55)"><CharmShape shape="heart" color="#a78657" /></g>
+              <svg
+                viewBox="-40 -40 80 80"
+                aria-hidden="true"
+                className="h-20 w-20 shrink-0 opacity-75 transition-transform duration-500 group-hover:rotate-6 sm:h-24 sm:w-24"
+              >
+                <path
+                  d="M-28-5C-28 25 28 25 28-5"
+                  fill="none"
+                  stroke="#a78657"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <g transform="translate(0 19) scale(0.55)">
+                  <CharmShape shape="heart" color="#a78657" />
+                </g>
               </svg>
             </div>
             <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne-dark">
               Open the bracelet designer
             </span>
           </Link>
+
           <Link
             href="/customize/name-necklace"
             className="group relative overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
@@ -99,34 +132,54 @@ export default function CustomizePage() {
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h2 className="font-serif text-4xl leading-none text-ink sm:text-5xl">Name Necklace Designer</h2>
+                <h3 className="font-serif text-3xl uppercase leading-none text-ink sm:text-4xl">
+                  Name Necklace Designer
+                </h3>
                 <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
-                  Personalize a name pendant with your choice of plate, font, and gold finish. See every detail in a live 2D preview.
+                  Personalize a name pendant with your choice of plate, font,
+                  and gold finish. See every detail in a live 2D preview.
                 </p>
               </div>
-              <svg viewBox="-45 -45 90 90" aria-hidden="true" className="h-20 w-20 shrink-0 opacity-70 transition-transform duration-500 group-hover:rotate-6 sm:h-24 sm:w-24">
-                <path d="M-28-25C-28 18 28 18 28-25" fill="none" stroke="#a78657" strokeWidth="2" strokeLinecap="round" />
-                <g transform="translate(0 20) scale(0.3)"><PendantShape shape="rectangle" color="#c3a36d" /></g>
+              <svg
+                viewBox="-45 -45 90 90"
+                aria-hidden="true"
+                className="h-20 w-20 shrink-0 opacity-75 transition-transform duration-500 group-hover:rotate-6 sm:h-24 sm:w-24"
+              >
+                <path
+                  d="M-28-25C-28 18 28 18 28-25"
+                  fill="none"
+                  stroke="#a78657"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <g transform="translate(0 20) scale(0.3)">
+                  <PendantShape shape="rectangle" color="#c3a36d" />
+                </g>
               </svg>
             </div>
             <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne-dark">
               Open the name necklace designer
             </span>
           </Link>
+
           <Link
             href="/customize/gift"
-            className="group flex flex-col gap-7 border border-ink bg-ink p-7 text-ivory transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-soft-black sm:flex-row sm:items-center sm:justify-between sm:p-10 md:col-span-2"
+            className="group flex flex-col gap-7 bg-stone p-7 text-ink transition-all duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between sm:p-10 md:col-span-2"
           >
             <div>
-              <p className="eyebrow text-champagne">03 · Gift packaging</p>
-              <h2 className="mt-4 font-serif text-4xl text-ivory sm:text-5xl">A gift, made personal.</h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-ivory/75">
-                Carry your customized jewelry into an elegant box with lid engraving and a personal gift card. Follow each step and review the complete package.
+              <p className="eyebrow text-champagne-dark">03 · Gift packaging</p>
+              <h3 className="mt-4 font-serif text-4xl uppercase tracking-[-0.02em] text-ink sm:text-5xl">
+                A gift, made personal.
+              </h3>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/80">
+                Carry your customized jewelry into an elegant box with lid
+                engraving and a personal gift card. Follow each step and review
+                the complete package.
               </p>
             </div>
-            <span className="flex shrink-0 items-center gap-3 border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ivory">
-              Open gift packaging
-              <ArrowUpRight className="h-5 w-5 text-champagne transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            <span className="btn btn-primary shrink-0">
+              <span>Open gift packaging</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </Link>
         </div>
@@ -134,17 +187,32 @@ export default function CustomizePage() {
 
       <section id="process" className="scroll-mt-24 border-y border-line bg-cream/40">
         <div className="shell section-space">
-          <SectionHeading
-            eyebrow="A personal process"
-            title="From a feeling to a keepsake."
-            description="Our bespoke approach is unhurried and collaborative. There is no single right way to begin—only the details that matter to you."
-          />
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-champagne" />
+              <p className="eyebrow text-champagne-dark">A personal process</p>
+            </div>
+            <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5rem]">
+              From a Feeling to a Keepsake
+            </h2>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
+              Our bespoke approach is unhurried and collaborative. There is no
+              single right way to begin—only the details that matter to you.
+            </p>
+          </div>
+
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map((step) => (
               <div key={step.number} className="border-t border-champagne/60 pt-6">
-                <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">{step.number}</p>
-                <h2 className="mt-4 font-serif text-3xl text-ink">{step.title}</h2>
-                <p className="mt-4 text-sm leading-7 text-muted-dark">{step.text}</p>
+                <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">
+                  {step.number}
+                </p>
+                <h3 className="mt-4 font-serif text-3xl text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-4 text-sm leading-7 text-muted-dark">
+                  {step.text}
+                </p>
               </div>
             ))}
           </div>
@@ -158,11 +226,13 @@ export default function CustomizePage() {
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
               <p className="eyebrow text-champagne">The palette</p>
             </div>
-            <h2 className="mt-6 max-w-md font-serif text-5xl leading-[0.98] tracking-[-0.04em] text-ivory sm:text-6xl">
+            <h2 className="mt-6 max-w-md font-serif text-5xl uppercase leading-[0.98] tracking-[-0.025em] text-ivory sm:text-6xl">
               A few ways to make it personal.
             </h2>
             <p className="mt-6 max-w-md text-sm leading-7 text-ivory/75">
-              The atelier is a place for possibilities, not prescriptions. These are the starting points we return to when shaping a one-of-a-kind piece.
+              The atelier is a place for possibilities, not prescriptions. These
+              are the starting points we return to when shaping a one-of-a-kind
+              piece.
             </p>
             <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-5 gap-y-4 border-y border-ivory/15 py-6 text-xs leading-5 text-ivory/85">
               {materials.map((material) => (
@@ -173,12 +243,15 @@ export default function CustomizePage() {
               ))}
             </ul>
             <div className="mt-8">
-              <ArrowLink href="/collection" variant="inverted">Explore ready-to-wear pieces</ArrowLink>
+              <Link href="/collection" className="btn btn-inverted">
+                <span>Explore ready-to-wear</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
           <div className="relative min-h-[460px] overflow-hidden bg-sand sm:min-h-[600px]">
             <Image
-              src="/images/atelier-wide.webp"
+              src="/images/atelier-craft.png"
               alt="Jeweler working carefully at a gold workshop bench"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -192,14 +265,20 @@ export default function CustomizePage() {
         <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
             <p className="eyebrow text-champagne-dark">By appointment</p>
-            <h2 className="mt-4 max-w-lg font-serif text-4xl leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">A consultation, not a transaction.</h2>
+            <h2 className="mt-4 max-w-lg font-serif text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl">
+              A consultation, not a transaction.
+            </h2>
           </div>
           <div>
             <p className="max-w-md text-sm leading-7 text-muted-dark">
-              The bespoke experience is designed around a personal conversation. In the meantime, explore the ready-to-wear edit or read our guide to choosing a meaningful gold jewelry gift.
+              The bespoke experience is designed around a personal conversation.
+              In the meantime, explore the ready-to-wear edit or read our guide
+              to choosing a meaningful gold jewelry gift.
             </p>
-            <div className="mt-6 flex flex-wrap gap-6">
-              <ArrowLink href="/journal/choosing-gold-jewelry-as-a-gift">Read the gift guide</ArrowLink>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <ArrowLink href="/journal/choosing-gold-jewelry-as-a-gift">
+                Read the gift guide
+              </ArrowLink>
               <ArrowLink href="/collection">View the collection</ArrowLink>
             </div>
           </div>
