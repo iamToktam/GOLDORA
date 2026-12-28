@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Breadcrumb({ items, className = "" }) {
   return (
-    <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.62rem] uppercase tracking-[0.16em] text-muted-dark">
+    <nav aria-label="مسیر صفحه" className={className}>
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.62rem] text-muted-dark">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (

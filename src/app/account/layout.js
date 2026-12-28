@@ -1,12 +1,12 @@
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Private Client Account",
+  title: "حساب خصوصی مشتری",
   description:
-    "Access the GOLDORA private client preview for saved details, bespoke commissions, and atelier preferences.",
+    "پیش‌نمایش خصوصی مشتریان GOLDORA را برای جزئیات ذخیره‌شده، سفارش‌های اختصاصی و ترجیحات آتلیه ببینید.",
   path: "/account",
   image: "/images/account-atelier.webp",
-  imageAlt: "GOLDORA sunlit showroom with arched travertine display niches",
+  imageAlt: "سالن آفتابی GOLDORA با طاق‌های نمایش تراورتن",
 });
 
 export default function AccountLayout({ children }) {

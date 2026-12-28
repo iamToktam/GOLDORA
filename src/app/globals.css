@@ -21,8 +21,8 @@
   --color-line: #e4d8ca;
   --color-error: #8c3f35;
 
-  --font-serif: var(--font-bodoni), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-vazir), "Vazirmatn", Tahoma, sans-serif;
+  --font-sans: var(--font-vazir), "Vazirmatn", Tahoma, sans-serif;
 }
 
 @layer base {
@@ -41,7 +41,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -51,12 +51,20 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: normal;
     text-wrap: balance;
   }
 
   p {
+    line-height: 1.8;
     text-wrap: pretty;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 
   :focus-visible {
@@ -125,26 +133,26 @@
 
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.66rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.22em;
-    line-height: 1.5;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    line-height: 1.7;
+    text-transform: none;
   }
 
   .display-title {
     font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.25;
   }
 
   .editorial-display {
     font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 0.88;
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.2;
+    text-transform: none;
     color: var(--color-stone-display);
   }
 
@@ -158,13 +166,13 @@
     border: 1px solid transparent;
     padding: 0.75rem 1.75rem;
     font-family: var(--font-sans);
-    font-size: 0.65rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    line-height: 1.4;
+    letter-spacing: normal;
+    line-height: 1.7;
     text-align: center;
     text-decoration: none;
-    text-transform: uppercase;
+    text-transform: none;
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
   }
 
@@ -212,11 +220,11 @@
     gap: 0.75rem;
     border-bottom: 1px solid color-mix(in srgb, var(--color-champagne) 65%, transparent);
     padding-bottom: 0.45rem;
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
-    line-height: 1.4;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    line-height: 1.7;
+    text-transform: none;
     transition: color 220ms ease, border-color 220ms ease;
   }
 

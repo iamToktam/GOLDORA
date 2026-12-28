@@ -1,3 +1,4 @@
+import { formatNumber } from "@/lib/format";
 import { getChainStyle } from "@/lib/customization";
 import CharmShape from "./CharmShape";
 
@@ -65,15 +66,15 @@ export default function BraceletPreview({ chain, charms, idPrefix = "bracelet" }
       viewBox="0 0 640 360"
       className="h-auto w-full"
       role="img"
-      aria-label={`Live bracelet preview with ${charms.length} charms`}
+      aria-label={`پیش‌نمایش تعاملی دستبند با ${formatNumber(charms.length)} آویز`}
     >
       <rect width="640" height="360" fill="#f1eadf" />
       <BraceletArtwork chain={chain} charms={charms} idPrefix={idPrefix} />
-      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
-        LIVE 2D PREVIEW
+      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+        پیش‌نمایش تعاملی دوبعدی
       </text>
       <text x="320" y="340" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
-        {charms.length === 0 ? "Your chain, ready for charms" : `${charms.length} charms · reorder with arrows`}
+        {charms.length === 0 ? "زنجیر شما، آماده آویز" : `${formatNumber(charms.length)} آویز · جابه‌جایی با فلش‌ها`}
       </text>
     </svg>
   );

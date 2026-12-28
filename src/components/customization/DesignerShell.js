@@ -8,11 +8,11 @@ export default function DesignerShell({ eyebrow, title, description, children })
         <div className="flex flex-col gap-4 border-b border-line pb-7 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/customize"
-            className="inline-flex min-h-11 w-fit items-center gap-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark transition-colors hover:text-champagne-dark"
+            className="inline-flex min-h-11 w-fit items-center gap-2 text-[0.62rem] text-muted-dark transition-colors hover:text-champagne-dark"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to the atelier
+            <ArrowLeft className="h-4 w-4" /> بازگشت به آتلیه
           </Link>
-          <span className="w-fit border border-line px-3 py-2 text-[0.56rem] uppercase tracking-[0.16em] text-champagne-dark">Live 2D preview · Demo only</span>
+          <span className="w-fit border border-line px-3 py-2 text-[0.56rem] text-champagne-dark">پیش‌نمایش تعاملی دوبعدی · فقط نمایشی</span>
         </div>
         <div className="mt-10 max-w-4xl border-b border-line pb-10 sm:mt-12">
           <div className="flex items-center gap-3">

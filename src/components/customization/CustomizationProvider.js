@@ -92,7 +92,7 @@ export function CustomizationProvider({ children }) {
 export function useCustomization() {
   const context = useContext(CustomizationContext);
   if (!context) {
-    throw new Error("useCustomization must be used within CustomizationProvider");
+    throw new Error("useCustomization باید داخل CustomizationProvider استفاده شود");
   }
   return context;
 }

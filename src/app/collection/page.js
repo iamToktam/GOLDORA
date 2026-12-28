@@ -4,45 +4,46 @@ import CollectionHero from "@/components/CollectionHero";
 import ProductGrid from "@/components/ProductGrid";
 import { categories, products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
+import { formatNumber } from "@/lib/format";
 
 export const metadata = createPageMetadata({
-  title: "Fine Gold Jewelry Collection",
+  title: "کلکسیون زیور طلای ظریف",
   description:
-    "Explore GOLDORA necklaces, rings, earrings, and bracelets in warm yellow gold, with considered forms for every occasion.",
+    "گردنبندها، انگشترها، گوشواره‌ها و دستبندهای GOLDORA را در طلای زرد گرم، با فرم‌هایی برای هر مناسبت کاوش کنید.",
   path: "/collection",
   image: "/images/collection-still-life.webp",
-  imageAlt: "GOLDORA gold necklaces, bracelets, and rings on travertine stone and linen",
+  imageAlt: "گردنبندها، دستبندها و انگشترهای طلای GOLDORA روی سنگ تراورتن و کتان",
 });
 
 export default function CollectionPage() {
   return (
     <main className="bg-ivory">
       <CollectionHero
-        eyebrow="The GOLDORA edit"
+        eyebrow="برگزیده GOLDORA"
         title={
           <>
-            Jewelry with
+            زیور با
             <br />
             <em className="font-normal text-champagne-dark">
-              a point of view.
+              نگاهی متمایز.
             </em>
           </>
         }
-        description="A considered collection of fine gold pieces, made for the everyday and the occasions that ask for a little more."
+        description="کلکسیونی سنجیده از قطعات طلای ظریف، برای روزمره و مناسبت‌هایی که به کمی درخشش بیشتر نیاز دارند."
         image="/images/collection-still-life.webp"
-        imageAlt="Gold necklaces, bracelets, and rings arranged on travertine stone and linen"
+        imageAlt="گردنبندها، دستبندها و انگشترهای طلا روی سنگ تراورتن و کتان"
       >
         <Link href="/collection#all-pieces" className="btn btn-primary">
-          <span>Explore all pieces</span>
+          <span>دیدن همه قطعات</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </CollectionHero>
 
       <nav
-        aria-label="Collection categories"
+        aria-label="دسته‌بندی مجموعه"
         className="border-b border-line bg-ivory"
       >
-        <div className="shell flex flex-wrap gap-x-6 gap-y-1 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] sm:gap-x-8 sm:py-3">
+        <div className="shell flex flex-wrap gap-x-6 gap-y-1 py-2 text-[0.65rem] font-medium sm:gap-x-8 sm:py-3">
           {categories.map((category) => (
             <Link
               key={category.slug}
@@ -60,14 +61,14 @@ export default function CollectionPage() {
           <div>
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">The full edit</p>
+              <p className="eyebrow text-champagne-dark">برگزیده کامل</p>
             </div>
             <h2 className="editorial-display mt-4 text-5xl sm:text-7xl lg:text-[5.5rem]">
-              All Pieces
+              همه قطعات
             </h2>
           </div>
-          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark">
-            {products.length} pieces
+          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] text-muted-dark">
+            {formatNumber(products.length)} قطعه
           </p>
         </div>
 
@@ -79,13 +80,13 @@ export default function CollectionPage() {
       <section className="bg-stone text-ink">
         <div className="shell flex flex-col gap-8 py-16 sm:py-20 md:flex-row md:items-center md:justify-between lg:py-24">
           <div>
-            <p className="eyebrow text-champagne-dark">Not sure where to begin?</p>
-            <h2 className="mt-4 max-w-2xl font-serif text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl">
-              Let the atelier help you find your piece.
+            <p className="eyebrow text-champagne-dark">نمی‌دانید از کجا شروع کنید؟</p>
+            <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              بگذارید آتلیه قطعه مناسب شما را بیابد.
             </h2>
           </div>
           <Link href="/customize" className="btn btn-primary w-fit shrink-0">
-            <span>Discover customization</span>
+            <span>کشف شخصی‌سازی</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

@@ -7,21 +7,21 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
   const isVelvet = gift.boxStyle.id === "velvet";
   const hasRibbon = gift.boxStyle.id === "ribbon";
   const engraving = gift.engraving.trim();
-  const engravingText = engraving || "YOUR ENGRAVING";
+  const engravingText = engraving || "حکاکی شما";
   const engravingSize = engravingText.length > 18 ? 17 : engravingText.length > 12 ? 22 : 28;
   const ribbonColor = gift.boxColor.id === "ink" ? "#c5a46a" : "#faf8f3";
-  const jewelryLabel = isNecklace ? "name necklace" : "bracelet";
+  const jewelryLabel = isNecklace ? "گردنبند اسمی" : "دستبند";
 
   return (
     <svg
       viewBox="0 0 800 600"
       className="h-auto w-full"
       role="img"
-      aria-label={`Live gift package preview with ${jewelryLabel}, ${gift.boxStyle.name} in ${gift.boxColor.name}${engraving ? `, engraved ${engraving}` : ""}${gift.includeCard ? `, and ${gift.cardStyle.name} gift card` : ", without a gift card"}`}
+      aria-label={`پیش‌نمایش تعاملی بسته هدیه با ${jewelryLabel}، ${gift.boxStyle.name} به رنگ ${gift.boxColor.name}${engraving ? `، حکاکی‌شده ${engraving}` : ""}${gift.includeCard ? `، و ${gift.cardStyle.name} کارت هدیه` : "، بدون کارت هدیه"}`}
     >
       <rect width="800" height="600" fill="#f1eadf" />
-      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
-        GIFT PACKAGE · LIVE 2D PREVIEW
+      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+        بسته هدیه · پیش‌نمایش تعاملی دوبعدی
       </text>
 
       {gift.includeCard ? (
@@ -44,7 +44,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
             strokeDasharray="5 7"
           />
           <text x="665" y="380" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
-            No gift card
+            بدون کارت هدیه
           </text>
         </g>
       )}
@@ -101,7 +101,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
         opacity={engraving ? 1 : 0.75}
         fontFamily={gift.engravingFont.family}
         fontSize={engravingSize}
-        letterSpacing="1"
+        letterSpacing="0"
         textLength={engravingText.length > 16 ? 280 : undefined}
         lengthAdjust="spacingAndGlyphs"
       >
@@ -109,7 +109,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
       </text>
 
       <text x="400" y="565" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
-        {gift.boxStyle.name} · {gift.boxColor.name} · {gift.includeCard ? gift.cardStyle.name : "No gift card"}
+        {gift.boxStyle.name} · {gift.boxColor.name} · {gift.includeCard ? gift.cardStyle.name : "بدون کارت هدیه"}
       </text>
     </svg>
   );

@@ -99,5 +99,5 @@ export function getChainStyle(chain) {
 }
 
 export function getCharmName(charm) {
-  return charm.shape === "letter" ? `Letter ${charm.letter}` : charm.name;
+  return charm.shape === "letter" ? `حرف ${charm.letter}` : charm.name;
 }

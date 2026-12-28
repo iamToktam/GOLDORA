@@ -2,7 +2,7 @@ export function ArrowUpRight({ className = "h-4 w-4" }) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
+      className={`${className} rtl:-scale-x-100`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -17,7 +17,7 @@ export function ArrowRight({ className = "h-4 w-4" }) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
+      className={`${className} rtl:rotate-180`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -32,7 +32,7 @@ export function ArrowLeft({ className = "h-4 w-4" }) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
+      className={`${className} rtl:rotate-180`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"

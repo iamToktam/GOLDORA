@@ -24,7 +24,7 @@ export default function ArrowLink({
       className={`group ${variantClass} ${className}`}
     >
       <span>{children}</span>
-      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-translate-x-0.5" />
     </Link>
   );
 }

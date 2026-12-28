@@ -1,4 +1,4 @@
-import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -8,23 +8,15 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const bodoniModa = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jakarta",
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-vazir",
   display: "swap",
 });
 
 const defaultMetadata = createPageMetadata({
-  title: "Fine Jewelry, Made Personal",
+  title: "زیورآلات ظریف، شخصی‌سازی‌شده",
   description: defaultDescription,
   path: "/",
 });
@@ -32,7 +24,7 @@ const defaultMetadata = createPageMetadata({
 export const metadata = {
   metadataBase,
   title: {
-    default: "GOLDORA | Fine jewelry, made personal",
+    default: "GOLDORA | زیورآلات ظریف، شخصی‌سازی‌شده",
     template: "%s | GOLDORA",
   },
   description: defaultMetadata.description,
@@ -46,17 +38,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${bodoniModa.variable} ${plusJakartaSans.variable}`}
-    >
+    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
       <body className="bg-ivory text-ink antialiased">
         <div id="top" className="absolute inset-x-0 top-0 h-px" aria-hidden="true" />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:border focus:border-ivory/40 focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:uppercase focus:tracking-[0.16em] focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:border focus:border-ivory/40 focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:text-ivory"
         >
-          Skip to content
+          رفتن به محتوا
         </a>
         <Header />
         <div id="main-content" tabIndex={-1}>

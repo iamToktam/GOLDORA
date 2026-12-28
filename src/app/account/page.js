@@ -14,7 +14,7 @@ import {
 } from "@/components/Icons";
 
 const labelClassName =
-  "block text-[0.65rem] font-medium uppercase tracking-[0.18em] text-champagne-dark";
+  "block text-[0.65rem] font-medium text-champagne-dark";
 const inputClassName =
   "min-h-12 w-full rounded border border-line bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted-dark focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark";
 
@@ -54,9 +54,9 @@ function TextField({
 function EmailField({ id, value, onChange, autoComplete = "email" }) {
   return (
     <div>
-      <FieldLabel htmlFor={id}>Email address</FieldLabel>
+      <FieldLabel htmlFor={id}>نشانی ایمیل</FieldLabel>
       <div className="relative mt-2.5 flex items-center">
-        <MailIcon className="pointer-events-none absolute left-4 h-4 w-4 text-muted-dark" />
+        <MailIcon className="pointer-events-none absolute start-4 h-4 w-4 text-muted-dark" />
         <input
           id={id}
           type="email"
@@ -65,8 +65,8 @@ function EmailField({ id, value, onChange, autoComplete = "email" }) {
           inputMode="email"
           value={value}
           onChange={onChange}
-          placeholder="you@example.com"
-          className={`${inputClassName} pl-11 pr-4`}
+          placeholder="you@example.com" dir="ltr"
+          className={`${inputClassName} ps-11 pe-4`}
         />
       </div>
     </div>
@@ -75,7 +75,7 @@ function EmailField({ id, value, onChange, autoComplete = "email" }) {
 
 function PasswordField({
   id,
-  label = "Password",
+  label = "رمز عبور",
   value,
   onChange,
   placeholder,
@@ -88,7 +88,7 @@ function PasswordField({
     <div>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="relative mt-2.5 flex items-center">
-        <LockIcon className="pointer-events-none absolute left-4 h-4 w-4 text-muted-dark" />
+        <LockIcon className="pointer-events-none absolute start-4 h-4 w-4 text-muted-dark" />
         <input
           id={id}
           type={visible ? "text" : "password"}
@@ -98,14 +98,14 @@ function PasswordField({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`${inputClassName} pl-11 pr-12`}
+          className={`${inputClassName} ps-11 pe-12`}
         />
         <button
           type="button"
-          aria-label={visible ? "Hide password" : "Show password"}
+          aria-label={visible ? "پنهان کردن رمز" : "نمایش رمز"}
           aria-pressed={visible}
           onClick={onToggle}
-          className="absolute right-1 inline-flex h-11 w-11 items-center justify-center text-muted-dark transition-colors hover:text-ink"
+          className="absolute end-1 inline-flex h-11 w-11 items-center justify-center text-muted-dark transition-colors hover:text-ink"
         >
           {visible ? <EyeOffIcon /> : <EyeIcon />}
         </button>
@@ -170,7 +170,7 @@ export default function AccountPage() {
   function handleSignIn(event) {
     event.preventDefault();
     setNotice("");
-    const displayName = signInEmail.split("@")[0] || "Guest";
+    const displayName = signInEmail.split("@")[0] || "مهمان";
     setSignedInUser({
       name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
       email: signInEmail,
@@ -185,7 +185,7 @@ export default function AccountPage() {
       .filter(Boolean)
       .join(" ");
     setSignedInUser({
-      name: fullName || "Member",
+      name: fullName || "عضو",
       email: registerEmail,
       mode: "register",
     });
@@ -201,7 +201,7 @@ export default function AccountPage() {
 
   function handleForgotPassword() {
     setNotice(
-      "Demo only — no password reset email is sent from this preview.",
+      "فقط آزمایشی — ایمیل بازنشانی رمز از این پیش‌نمایش ارسال نمی‌شود.",
     );
   }
 
@@ -211,30 +211,29 @@ export default function AccountPage() {
         <div className="mx-auto mb-6 flex max-w-5xl justify-end">
           <Link
             href="/collection"
-            className="inline-flex min-h-11 items-center gap-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-muted-dark transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-2 text-[0.68rem] font-medium text-muted-dark transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to Collection</span>
+            <span>بازگشت به مجموعه</span>
           </Link>
         </div>
 
         <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-lg border border-line bg-cream/40 lg:grid-cols-12">
-          <aside className="flex flex-col gap-8 border-b border-line bg-travertine p-8 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
+          <aside className="flex flex-col gap-8 border-b border-line bg-travertine p-8 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-e lg:p-12">
             <div>
-              <p className="eyebrow text-champagne-dark">Client Sanctuary</p>
-              <h1 className="mt-4 max-w-sm font-serif text-3xl uppercase leading-[1.05] tracking-[-0.025em] text-ink sm:text-4xl">
-                Your personal atelier
+              <p className="eyebrow text-champagne-dark">پنل مشتری</p>
+              <h1 className="mt-4 max-w-sm font-serif text-3xl leading-[1.35] text-ink sm:text-4xl">
+                آتلیه شخصی شما
               </h1>
               <p className="mt-4 max-w-md text-sm leading-6 text-muted-dark">
-                Access your saved wishlist, track bespoke commissions, and
-                manage your ring sizes and chain preferences.
+                لیست علاقه‌مندی‌های ذخیره‌شده را ببینید، سفارش‌های اختصاصی را پیگیری کنید و سایز انگشتر و ترجیحات زنجیر را مدیریت کنید.
               </p>
             </div>
 
             <figure className="relative aspect-[4/3] overflow-hidden rounded border border-line bg-cream">
               <Image
                 src="/images/account-atelier.webp"
-                alt="GOLDORA sunlit showroom with arched travertine display niches"
+                alt="سالن آفتابی GOLDORA با طاق‌های نمایش تراورتن"
                 fill
                 priority
                 sizes="(max-width: 1023px) 100vw, 42vw"
@@ -244,9 +243,9 @@ export default function AccountPage() {
 
             <ul className="space-y-3 text-sm leading-6 text-ink">
               {[
-                "Atelier crafting & courier updates",
-                "Saved custom engravings & sizing notes",
-                "Priority invitations to private viewings",
+                "به‌روزرسانی ساخت آتلیه و پیک",
+                "حکاکی‌های سفارشی و یادداشت‌های سایز ذخیره‌شده",
+                "دعوت‌های اولویت‌دار برای بازدید خصوصی",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-champagne-dark" />
@@ -268,47 +267,47 @@ export default function AccountPage() {
                   <CheckIcon className="h-5 w-5" />
                   <p className="eyebrow">
                     {signedInUser.mode === "register"
-                      ? "Account preview created"
-                      : "Signed in · Demo preview"}
+                      ? "پیش‌نمایش حساب ایجاد شد"
+                      : "وارد شده · پیش‌نمایش آزمایشی"}
                   </p>
                 </div>
 
                 <h2
                   id="account-welcome-title"
-                  className="mt-5 font-serif text-4xl leading-tight text-ink"
+                  className="mt-5 font-serif text-4xl leading-[1.35] text-ink"
                 >
-                  Welcome, {signedInUser.name}.
+                  خوش آمدید، {signedInUser.name}.
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-muted-dark">
-                  You are viewing the GOLDORA private client experience for{" "}
+                  شما در حال مشاهده تجربه خصوصی مشتریان GOLDORA برای{" "}
                   <span className="text-ink">{signedInUser.email}</span>.
                 </p>
 
                 <div className="mt-8 space-y-3 border-t border-line pt-6">
                   <Link href="/collection" className="btn btn-primary w-full">
-                    <span>Explore the Collection</span>
+                    <span>دیدن مجموعه</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link href="/customize" className="btn btn-secondary w-full">
-                    <span>Visit the Atelier</span>
+                    <span>بازدید از آتلیه</span>
                   </Link>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="mt-6 min-h-11 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+                  className="mt-6 min-h-11 text-[0.62rem] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
                 >
-                  Sign out of preview
+                  خروج از پیش‌نمایش
                 </button>
               </div>
             ) : (
               <>
-                <p className="eyebrow text-champagne-dark">Client access</p>
+                <p className="eyebrow text-champagne-dark">دسترسی مشتری</p>
 
                 <div
                   role="tablist"
-                  aria-label="Account access"
+                  aria-label="دسترسی حساب"
                   onKeyDown={handleTabKeyDown}
                   className="mt-6 grid grid-cols-2 border-b border-line"
                 >
@@ -323,13 +322,13 @@ export default function AccountPage() {
                     aria-controls="panel-signin"
                     tabIndex={activeTab === "signin" ? 0 : -1}
                     onClick={() => switchTab("signin")}
-                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      activeTab === "signin"
-                        ? "border-ink text-ink"
-                        : "border-transparent text-muted-dark hover:text-ink"
-                    }`}
+                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium transition-colors ${
+ activeTab === "signin"
+ ? "border-ink text-ink"
+ : "border-transparent text-muted-dark hover:text-ink"
+ }`}
                   >
-                    Sign In
+                    ورود
                   </button>
                   <button
                     ref={(node) => {
@@ -342,13 +341,13 @@ export default function AccountPage() {
                     aria-controls="panel-register"
                     tabIndex={activeTab === "register" ? 0 : -1}
                     onClick={() => switchTab("register")}
-                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      activeTab === "register"
-                        ? "border-ink text-ink"
-                        : "border-transparent text-muted-dark hover:text-ink"
-                    }`}
+                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium transition-colors ${
+ activeTab === "register"
+ ? "border-ink text-ink"
+ : "border-transparent text-muted-dark hover:text-ink"
+ }`}
                   >
-                    Create Account
+                    ساخت حساب
                   </button>
                 </div>
 
@@ -360,11 +359,11 @@ export default function AccountPage() {
                   className="mt-8"
                 >
                   <div className="mb-6">
-                    <h2 className="font-serif text-2xl uppercase text-ink">
-                      Welcome back
+                    <h2 className="font-serif text-2xl text-ink">
+                      خوش برگشتید
                     </h2>
                     <p className="mt-1 text-sm leading-6 text-muted-dark">
-                      Sign in with your email address and password.
+                      با نشانی ایمیل و رمز عبور خود وارد شوید.
                     </p>
                   </div>
 
@@ -381,7 +380,7 @@ export default function AccountPage() {
                       onChange={(event) =>
                         setSignInPassword(event.target.value)
                       }
-                      placeholder="Enter your password"
+                      placeholder="رمز عبور خود را وارد کنید"
                       autoComplete="current-password"
                       visible={showSignInPassword}
                       onToggle={() =>
@@ -395,19 +394,19 @@ export default function AccountPage() {
                           type="checkbox"
                           className="h-4 w-4 rounded border-line accent-champagne-dark"
                         />
-                        <span>Remember me</span>
+                        <span>مرا به خاطر بسپار</span>
                       </label>
                       <button
                         type="button"
                         onClick={handleForgotPassword}
                         className="min-h-11 text-sm text-champagne-dark underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-ink"
                       >
-                        Forgot password?
+                        رمز عبور را فراموش کرده‌اید؟
                       </button>
                     </div>
 
                     <button type="submit" className="btn btn-primary w-full">
-                      <span>Sign In</span>
+                      <span>ورود</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
 
@@ -421,19 +420,19 @@ export default function AccountPage() {
                     ) : null}
 
                     <p className="text-center text-[0.68rem] leading-5 text-muted-dark">
-                      Frontend preview only — enter any email to explore.
+                      فقط پیش‌نمایش در مرورگر — هر ایمیلی برای کاوش وارد کنید.
                     </p>
                   </form>
 
                   <div className="mt-8 border-t border-line pt-6 text-center">
                     <p className="text-sm text-muted-dark">
-                      New to GOLDORA?{" "}
+                      اولین بار است که به GOLDORA می‌آیید؟{" "}
                       <button
                         type="button"
                         onClick={() => switchTab("register", true)}
                         className="min-h-11 font-semibold text-champagne-dark underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-ink"
                       >
-                        Create an account
+                        ساخت حساب کاربری
                       </button>
                     </p>
                   </div>
@@ -447,12 +446,11 @@ export default function AccountPage() {
                   className="mt-8"
                 >
                   <div className="mb-6">
-                    <h2 className="font-serif text-2xl uppercase text-ink">
-                      Join GOLDORA
+                    <h2 className="font-serif text-2xl text-ink">
+                      به GOLDORA بپیوندید
                     </h2>
                     <p className="mt-1 text-sm leading-6 text-muted-dark">
-                      Create your personal profile for seamless orders and
-                      bespoke sizing.
+                      برای پیگیری سفارش‌ها و ذخیره سایزهای خود، حساب کاربری بسازید.
                     </p>
                   </div>
 
@@ -460,18 +458,18 @@ export default function AccountPage() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <TextField
                         id="register-first"
-                        label="First name"
+                        label="نام"
                         value={firstName}
                         onChange={(event) => setFirstName(event.target.value)}
-                        placeholder="Amara"
+                        placeholder="آمارا"
                         autoComplete="given-name"
                       />
                       <TextField
                         id="register-last"
-                        label="Last name"
+                        label="نام خانوادگی"
                         value={lastName}
                         onChange={(event) => setLastName(event.target.value)}
-                        placeholder="Laurent"
+                        placeholder="لوران"
                         autoComplete="family-name"
                       />
                     </div>
@@ -487,12 +485,12 @@ export default function AccountPage() {
 
                     <PasswordField
                       id="register-password"
-                      label="Create password"
+                      label="ساخت رمز عبور"
                       value={registerPassword}
                       onChange={(event) =>
                         setRegisterPassword(event.target.value)
                       }
-                      placeholder="Minimum 6 characters"
+                      placeholder="حداقل ۶ کاراکتر"
                       autoComplete="new-password"
                       visible={showRegisterPassword}
                       onToggle={() =>
@@ -508,31 +506,29 @@ export default function AccountPage() {
                         className="mt-1 h-4 w-4 shrink-0 rounded border-line accent-champagne-dark"
                       />
                       <span>
-                        Receive <em>The Goldora Letter</em>—new collections,
-                        atelier stories, and private invitations.
+                        دریافت <em>نامه GOLDORA</em>—کلکسیون‌های تازه، داستان‌های آتلیه و دعوت‌های خصوصی.
                       </span>
                     </label>
 
                     <button type="submit" className="btn btn-primary w-full">
-                      <span>Create Account</span>
+                      <span>ساخت حساب</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
 
                     <p className="text-center text-[0.68rem] leading-5 text-muted-dark">
-                      Frontend preview only — no personal data is stored
-                      externally.
+                      فقط پیش‌نمایش در مرورگر — هیچ اطلاعات شخصی به‌صورت خارجی ذخیره نمی‌شود.
                     </p>
                   </form>
 
                   <div className="mt-8 border-t border-line pt-6 text-center">
                     <p className="text-sm text-muted-dark">
-                      Already have an account?{" "}
+                      حساب کاربری دارید؟{" "}
                       <button
                         type="button"
                         onClick={() => switchTab("signin", true)}
                         className="min-h-11 font-semibold text-champagne-dark underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-ink"
                       >
-                        Sign in
+                        ورود
                       </button>
                     </p>
                   </div>

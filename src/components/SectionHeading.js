@@ -16,7 +16,7 @@ export default function SectionHeading({
             <p className="eyebrow text-champagne-dark">{eyebrow}</p>
           </div>
         ) : null}
-        <h2 className="mt-5 font-serif text-4xl leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl">
+        <h2 className="mt-5 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl lg:text-6xl">
           {title}
         </h2>
         {description ? (

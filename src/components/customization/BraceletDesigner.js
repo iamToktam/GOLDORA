@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { braceletChains, charmOptions } from "@/data/customization";
 import { getBraceletPrice, getCharmName } from "@/lib/customization";
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice } from "@/lib/format";
 import BraceletPreview from "./BraceletPreview";
 import ChainSelector from "./ChainSelector";
 import CharmShape from "./CharmShape";
@@ -36,19 +36,19 @@ export default function BraceletDesigner() {
           options={braceletChains}
           selected={state.chain}
           onChange={(chain) => dispatch({ type: "selectChain", chain })}
-          legend="1 · Choose your bracelet chain"
+          legend="۱ · زنجیر دستبند خود را انتخاب کنید"
         />
 
         <section aria-labelledby="charm-palette-title">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="eyebrow text-champagne-dark">2 · Add charms</p>
-              <h2 id="charm-palette-title" className="mt-3 font-serif text-3xl text-ink">Make it yours</h2>
+              <p className="eyebrow text-champagne-dark">۲ · آویز بیفزایید</p>
+              <h2 id="charm-palette-title" className="mt-3 font-serif text-3xl text-ink">آن را مال خود کنید</h2>
             </div>
-            <span className="shrink-0 text-xs text-muted-dark">{state.charms.length} charms</span>
+            <span className="shrink-0 text-xs text-muted-dark">{formatNumber(state.charms.length)} آویز</span>
           </div>
           <p className="mt-3 text-sm leading-6 text-muted-dark">
-            Add a charm to see it move onto your live bracelet preview.
+            یک آویز بیفزایید تا حرکت آن را در پیش‌نمایش تعاملی دستبند ببینید.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {charmOptions.map((option) => {
@@ -58,7 +58,7 @@ export default function BraceletDesigner() {
                 <button
                   key={option.id}
                   type="button"
-                  aria-label={`Add ${option.name.toLowerCase()} charm`}
+                  aria-label={`افزودن ${option.name} آویز`}
                   disabled={disabled}
                   onClick={() => addCharm(option)}
                   className="border border-line bg-ivory p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-champagne hover:bg-champagne/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
@@ -69,8 +69,8 @@ export default function BraceletDesigner() {
                   <span className="mt-3 block font-serif text-xl text-ink">{option.name}</span>
                   <span className="mt-1 block text-[0.62rem] text-muted-dark">+ {formatPrice(option.price)}</span>
                   {count > 0 ? (
-                    <span className="mt-2 block text-[0.58rem] uppercase tracking-[0.14em] text-champagne-dark">
-                      Added ×{count}
+                    <span className="mt-2 block text-[0.58rem] text-champagne-dark">
+                      انتخاب‌شده ×{formatNumber(count)}
                     </span>
                   ) : null}
                 </button>
@@ -78,27 +78,28 @@ export default function BraceletDesigner() {
             })}
           </div>
           <div className="soft-panel mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-            <label htmlFor="charm-letter" className="text-xs text-ink">Letter for next charm</label>
+            <label htmlFor="charm-letter" className="text-xs text-ink">حرف برای آویز بعدی</label>
             <input
               id="charm-letter"
               value={letter}
               onChange={(event) => setLetter(event.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 1))}
               maxLength={1}
               autoComplete="off"
+              dir="ltr"
               aria-describedby="charm-letter-help"
-              className="h-11 w-20 border border-line bg-ivory text-center font-serif text-2xl uppercase text-ink focus:border-champagne"
+              className="h-11 w-20 border border-line bg-ivory text-center font-serif text-2xl text-ink focus:border-champagne"
             />
-            <span id="charm-letter-help" className="text-xs leading-5 text-muted-dark">Choose A–Z, then select Letter above.</span>
+            <span id="charm-letter-help" className="text-xs leading-5 text-muted-dark">حروف انگلیسی را انتخاب کنید، سپس حرف دلخواه را از بخش بالا برگزینید.</span>
           </div>
         </section>
 
         <section aria-labelledby="added-charms-title" className="border-t border-line pt-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 id="added-charms-title" className="font-serif text-3xl text-ink">Your charms</h2>
-            <span className="text-xs text-muted-dark">{state.charms.length} selected</span>
+            <h2 id="added-charms-title" className="font-serif text-3xl text-ink">آویزهای شما</h2>
+            <span className="text-xs text-muted-dark">{formatNumber(state.charms.length)} انتخاب‌شده</span>
           </div>
           {state.charms.length === 0 ? (
-            <p className="empty-state mt-5 p-5 text-sm leading-6 text-muted-dark">No charms yet. Your chain is ready for a first detail.</p>
+            <p className="empty-state mt-5 p-5 text-sm leading-6 text-muted-dark">هنوز آویزی انتخاب نشده است. زنجیر شما آماده است؛ نخستین آویز را اضافه کنید.</p>
           ) : (
             <ol className="mt-5 space-y-3">
               {state.charms.map((charm, index) => {
@@ -114,32 +115,32 @@ export default function BraceletDesigner() {
                         <p className="mt-1 text-xs text-muted-dark">{formatPrice(charm.price)}</p>
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+                    <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
                       <button
                         type="button"
-                        aria-label={`Move ${label} left`}
+                        aria-label={`جابه‌جایی ${label} به قبل`}
                         disabled={index === 0}
                         onClick={() => dispatch({ type: "moveCharm", id: charm.id, direction: -1 })}
-                        className="h-11 w-11 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
-                      >
-                        ←
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Move ${label} right`}
-                        disabled={index === state.charms.length - 1}
-                        onClick={() => dispatch({ type: "moveCharm", id: charm.id, direction: 1 })}
                         className="h-11 w-11 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
                       >
                         →
                       </button>
                       <button
                         type="button"
-                        aria-label={`Remove ${label}`}
-                        onClick={() => dispatch({ type: "removeCharm", id: charm.id })}
-                        className="min-h-11 border border-line px-3 py-3 text-[0.62rem] uppercase tracking-[0.14em] text-muted-dark transition-colors hover:border-champagne hover:text-champagne-dark"
+                        aria-label={`جابه‌جایی ${label} به بعد`}
+                        disabled={index === state.charms.length - 1}
+                        onClick={() => dispatch({ type: "moveCharm", id: charm.id, direction: 1 })}
+                        className="h-11 w-11 border border-line text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
                       >
-                        Remove
+                        ←
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`حذف ${label}`}
+                        onClick={() => dispatch({ type: "removeCharm", id: charm.id })}
+                        className="min-h-11 border border-line px-3 py-3 text-[0.62rem] text-muted-dark transition-colors hover:border-champagne hover:text-champagne-dark"
+                      >
+                        حذف
                       </button>
                     </div>
                   </li>
@@ -157,18 +158,18 @@ export default function BraceletDesigner() {
         <PriceSummary price={price} onReset={resetDesign}>
           <dl className="space-y-3 text-xs">
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-dark">Chain</dt>
-              <dd className="text-right text-ink">{state.chain.name}</dd>
+              <dt className="text-muted-dark">زنجیر</dt>
+              <dd className="text-end text-ink">{state.chain.name}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-dark">Charms</dt>
-              <dd className="max-w-[65%] text-right leading-5 text-ink">
-                {state.charms.length ? state.charms.map((charm) => getCharmName(charm)).join(" · ") : "None yet"}
+              <dt className="text-muted-dark">آویزها</dt>
+              <dd className="max-w-[65%] text-end leading-5 text-ink">
+                {state.charms.length ? state.charms.map((charm) => getCharmName(charm)).join(" · ") : "هنوز نیست"}
               </dd>
             </div>
           </dl>
           <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-muted-dark">
-            Chain {formatPrice(state.chain.price)} + charms {formatPrice(price - state.chain.price)}
+            زنجیر {formatPrice(state.chain.price)} + آویز {formatPrice(price - state.chain.price)}
           </p>
         </PriceSummary>
         <PackageGiftButton jewelryType="bracelet" />

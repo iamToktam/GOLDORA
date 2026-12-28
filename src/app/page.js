@@ -5,14 +5,15 @@ import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
 import { categories, products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
+import { toPersianDigits } from "@/lib/format";
 
 export const metadata = createPageMetadata({
-  title: "Fine Jewelry, Made Personal",
+  title: "زیورآلات ظریف، شخصی‌سازی‌شده",
   description:
-    "Discover GOLDORA fine gold jewelry, considered collections, and personalized pieces made for meaningful everyday moments.",
+    "زیور طلای ظریف GOLDORA، کلکسیون‌های سنجیده و قطعات شخصی‌سازی‌شده برای لحظات معنادار روزمره را کشف کنید.",
   path: "/",
   image: "/images/og-goldora.jpg",
-  imageAlt: "Editorial GOLDORA portrait styled with layered gold jewelry",
+  imageAlt: "پرتره هنری GOLDORA با زیور طلای لایه‌لایه",
 });
 
 export default function HomePage() {
@@ -30,7 +31,8 @@ export default function HomePage() {
           {/* Massive Full-Width Display Wordmark */}
           <h1
             aria-label="GOLDORA"
-            className="relative z-20 select-none text-center font-serif text-[17vw] font-normal uppercase leading-[0.82] tracking-[-0.03em] text-ink lg:text-[16vw] 2xl:text-[16rem]"
+            dir="ltr"
+            className="relative z-20 select-none text-center font-serif text-[17vw] font-normal leading-[0.95] text-ink lg:text-[16vw] 2xl:text-[16rem]"
           >
             GOLDORA
           </h1>
@@ -39,7 +41,7 @@ export default function HomePage() {
           <div className="relative z-10 mt-6 aspect-[16/9] w-full overflow-hidden bg-stone-dark sm:mt-8">
             <Image
               src="/images/hero-campaign.jpeg"
-              alt="GOLDORA fine gold jewelry collection arranged on warm beige suede stands and travertine marble"
+              alt="کلکسیون زیور طلای GOLDORA روی پایه‌های سوئد بژ گرم و مرمر تراورتن"
               fill
               priority
               sizes="(max-width: 1520px) 96vw, 1400px"
@@ -51,34 +53,34 @@ export default function HomePage() {
           <div className="mt-8 grid items-end gap-10 border-t border-ink/20 pt-8 sm:mt-10 sm:pt-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             {/* Left: Editorial Intro + Pill CTA */}
             <div className="flex flex-col items-start">
-              <p className="font-serif text-3xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-4xl">
-                Collection 2026
+              <p className="font-serif text-3xl leading-[1.35] text-ink sm:text-4xl">
+                کلکسیون ۲۰۲۶
               </p>
               <p className="mt-3 max-w-md text-xs leading-relaxed text-ink/80 sm:text-sm">
-                Fine jewelry for the way you live, the people you love, and the moments worth keeping.
+                زیور ظریف برای سبک زندگی، عزیزان و لحظاتی که ارزش نگه داشتن دارند.
               </p>
               <Link href="/collection" className="btn btn-primary mt-6">
-                <span>Discover</span>
+                <span>کاوش</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             {/* Right: Tagline + Category Stack */}
             <div className="flex flex-col gap-6">
-              <p className="text-left font-serif text-lg uppercase leading-[1.18] tracking-[0.02em] text-ink sm:text-xl lg:text-right">
-                Gold, made personal for timeless moments
+              <p className="text-start font-serif text-lg leading-[1.35] text-ink sm:text-xl lg:text-end">
+                طلای شخصی‌سازی‌شده برای لحظات ماندگار
               </p>
 
-              <nav aria-label="Collection categories" className="w-full">
+              <nav aria-label="دسته‌بندی مجموعه" className="w-full">
                 <ul className="grid grid-cols-1 divide-y divide-ink/20 border-y border-ink/20 sm:grid-cols-2 sm:gap-x-8">
                   {categories.map((category) => (
                     <li key={category.slug}>
                       <Link
                         href={`/collection/${category.slug}`}
-                        className="group flex min-h-12 items-center justify-between py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70"
+                        className="group flex min-h-12 items-center justify-between py-2.5 text-[0.68rem] font-medium text-ink transition-opacity hover:opacity-70"
                       >
                         <span>{category.name}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
                       </Link>
                     </li>
                   ))}
@@ -96,26 +98,26 @@ export default function HomePage() {
           <div className="flex flex-col justify-between">
             <div>
               <h2 className="editorial-display text-6xl sm:text-7xl lg:text-[6.2rem] xl:text-[7.2rem]">
-                Our
+                داستان
                 <br />
-                Story
+                ما
               </h2>
               <div className="mt-10 max-w-md space-y-5 text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
                 <p>
-                  GOLDORA began with a simple idea: jewelry should hold more than a trend. We bring together warm 18k gold, considered proportion, and the human touch of the atelier to make pieces that feel personal from the first wear.
+                  GOLDORA با ایده‌ای ساده آغاز شد: زیور باید فراتر از یک ترند باشد. ما طلای گرم ۱۸ عیار، تناسبات سنجیده و لمس انسانی آتلیه را گرد هم می‌آوریم تا قطعاتی بسازیم که از نخستین استفاده، حس شخصی داشته باشند.
                 </p>
                 <p>
-                  Every piece is shaped with restraint and radiance—designed to move naturally with you through everyday rituals and the occasions worth keeping.
+                  هر قطعه با ظرافت و درخشش شکل می‌گیرد—برای همراهی طبیعی شما در لحظات روزمره و مناسبت‌های ارزشمند طراحی شده است.
                 </p>
                 <p>
-                  Whether you are marking a milestone, choosing a meaningful gift, or designing a one-of-a-kind keepsake in our atelier, we invite you to make gold unmistakably yours.
+                  چه برای مناسبت‌های مهم هدیه می‌خرید، چه هدیه‌ای معنادار انتخاب می‌کنید یا یادبود بی‌همتا در آتلیه طراحی می‌کنید، ما شما را به ساخت قطعه‌ای طلایی کاملاً متعلق به خود دعوت می‌کنیم.
                 </p>
               </div>
             </div>
 
             <div className="mt-8 lg:mt-12">
               <Link href="/our-story" className="btn btn-primary">
-                <span>Step into the atelier</span>
+                <span>وارد آتلیه شوید</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -124,13 +126,13 @@ export default function HomePage() {
           {/* Right Column: Lead Editorial Paragraph + Rounded-Top-Left Framed Image */}
           <div className="flex flex-col justify-between gap-10">
             <p className="max-w-lg text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
-              At GOLDORA, we believe jewelry is more than an accessory; it is an expression of warmth, memory, and quiet craftsmanship. Each silhouette balances timeless form with room for your own story.
+              در GOLDORA باور داریم زیور چیزی فراتر از اکسسوری است؛ بیانگر گرما، خاطره و هنر آرام است. هر فرم، شکل ماندگار را با جایی برای داستان شما متعادل می‌کند.
             </p>
 
-            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-tl-[110px] bg-cream sm:rounded-tl-[170px] lg:rounded-tl-[210px]">
+            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-ss-[110px] bg-cream sm:rounded-ss-[170px] lg:rounded-ss-[210px]">
               <Image
                 src="/images/atelier-wide.png"
-                alt="Artisan carefully crafting a piece of gold jewelry by hand"
+                alt="صنعتگر در حال ساخت دقیق یک قطعه زیور طلای دستی"
                 fill
                 sizes="(max-width: 1023px) 100vw, 48vw"
                 className="object-cover object-center"
@@ -150,20 +152,20 @@ export default function HomePage() {
             <div>
               <h2
                 id="our-products-heading"
-                className="font-serif text-[28px] font-normal uppercase leading-[34px] tracking-wide text-ink sm:text-[36px] sm:leading-[44px]"
+                className="font-serif text-[28px] font-normal leading-[1.4] text-ink sm:text-[36px] sm:leading-[1.4]"
               >
-                Our Products
+                قطعات ما
               </h2>
               <p className="mt-1 max-w-md text-sm leading-[22px] text-muted-dark">
-                Sculpted in 18k solid gold for daily rituals—explore each signature silhouette.
+                تراش‌خورده از طلای توپر ۱۸ عیار برای لحظات روزمره—هر فرم امضادار را کاوش کنید.
               </p>
             </div>
             <Link
               href="/collection"
-              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-ivory px-6 py-2 text-[12px] font-medium uppercase tracking-[0.14em] text-ink transition-colors duration-150 hover:bg-cream sm:self-auto"
+              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-ivory px-6 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:bg-cream sm:self-auto"
             >
-              <span>View All</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              <span>دیدن همه</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
             </Link>
           </div>
 
@@ -174,11 +176,11 @@ export default function HomePage() {
               ).length;
               const descriptor =
                 category.slug === "necklaces"
-                  ? "Pendants & Chains"
+                  ? "آویزها و زنجیرها"
                   : category.slug === "bracelets"
-                    ? "Cuffs & Links"
+                    ? "دستبندها و حلقه‌ها"
                     : "";
-              const subtitle = `${count} ${count === 1 ? "Piece" : "Pieces"}${
+              const subtitle = `${toPersianDigits(count)} ${count === 1 ? "قطعه" : "قطعه‌ها"}${
                 descriptor ? ` · ${descriptor}` : ""
               }`;
 
@@ -205,15 +207,13 @@ export default function HomePage() {
               id="most-loved-heading"
               className="editorial-display max-w-4xl text-5xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]"
             >
-              Our Most
+              محبوب‌ترین
               <br />
-              Loved
-              <br />
-              Creations
+              قطعات
             </h2>
 
             <Link href="/collection" className="btn btn-secondary w-fit shrink-0">
-              <span>View all pieces</span>
+              <span>دیدن همه قطعات</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

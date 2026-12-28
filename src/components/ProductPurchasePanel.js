@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, CheckIcon } from "./Icons";
+import { formatVariant } from "@/lib/format";
 
 const CART_STORAGE_KEY = "goldora_cart_v1";
 
@@ -10,23 +11,23 @@ function getVariantsForCategory(category) {
   switch (category) {
     case "rings":
       return {
-        label: "Ring Size",
+        label: "سایز انگشتر",
         options: ["Size 5", "Size 6", "Size 7", "Size 8", "Size 9"],
       };
     case "necklaces":
       return {
-        label: "Chain Length",
+        label: "طول زنجیر",
         options: ["40 cm", "42 cm", "45 cm"],
       };
     case "bracelets":
       return {
-        label: "Fit",
+        label: "اندازه",
         options: ["Standard", "Adjustable"],
       };
     case "earrings":
     default:
       return {
-        label: "Fit",
+        label: "اندازه",
         options: ["Standard", "Adjustable"],
       };
   }
@@ -91,56 +92,51 @@ export default function ProductPurchasePanel({
   const accordions = [
     {
       key: "details",
-      title: "Product Details",
+      title: "جزئیات محصول",
       content: (
         <dl className="space-y-2.5 text-xs leading-6">
           <div className="flex justify-between gap-4">
-            <dt className="uppercase tracking-[0.14em] text-muted-dark">
-              Material
+            <dt className="text-muted-dark">
+              جنس
             </dt>
-            <dd className="text-right text-ink">{product.material}</dd>
+            <dd className="text-end text-ink">{product.material}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="uppercase tracking-[0.14em] text-muted-dark">
-              Finish
+            <dt className="text-muted-dark">
+              نوع پرداخت
             </dt>
-            <dd className="text-right text-ink">{product.finish}</dd>
+            <dd className="text-end text-ink">{product.finish}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="uppercase tracking-[0.14em] text-muted-dark">
-              Dimensions
+            <dt className="text-muted-dark">
+              ابعاد
             </dt>
-            <dd className="text-right text-ink">{product.dimensions}</dd>
+            <dd className="text-end text-ink">{product.dimensions}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="uppercase tracking-[0.14em] text-muted-dark">
-              Stones
+            <dt className="text-muted-dark">
+              سنگ‌ها
             </dt>
-            <dd className="text-right text-ink">{product.stones}</dd>
+            <dd className="text-end text-ink">{product.stones}</dd>
           </div>
         </dl>
       ),
     },
     {
       key: "care",
-      title: "Care & Purity",
+      title: "نگهداری و عیار",
       content: (
         <p className="text-xs leading-6 text-muted-dark">
-          Crafted in solid 18k yellow gold for lasting warmth and everyday wear.
-          Store each piece individually in its soft pouch away from perfumes and
-          lotions, and polish gently with a lint-free cloth to preserve its
-          luster.
+          از طلای زرد توپر ۱۸ عیار ساخته شده است؛ گرمایی ماندگار برای استفاده روزمره. هر قطعه را جداگانه در کیسه نرم نگه دارید، دور از عطر و لوسیون، و با پارچه بدون پرز به‌آرامی صیقل دهید.
         </p>
       ),
     },
     {
       key: "shipping",
-      title: "Shipping & Packaging",
+      title: "ارسال و بسته‌بندی",
       content: (
         <p className="text-xs leading-6 text-muted-dark">
-          Presented in a signature GOLDORA keepsake box with complimentary
-          insured delivery and 30-day returns on unworn pieces. Gift notes and
-          custom lid engraving are available in our Gift Studio.
+          در جعبه یادبود GOLDORA ارائه می‌شود، با ارسال بیمه‌شده رایگان و بازگرداندن قطعات استفاده‌نشده تا ۳۰ روز. یادداشت هدیه و حکاکی سفارشی درب نیز در استودیوی هدیه در دسترس است.
         </p>
       ),
     },
@@ -151,10 +147,10 @@ export default function ProductPurchasePanel({
       {/* Variant Selector */}
       <fieldset>
         <div className="flex items-center justify-between">
-          <legend className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-dark">
+          <legend className="text-[0.65rem] font-medium text-muted-dark">
             {variantLabel}
           </legend>
-          <span className="text-xs text-ink">{selectedVariant}</span>
+          <span className="text-xs text-ink">{formatVariant(selectedVariant)}</span>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2.5">
@@ -167,12 +163,12 @@ export default function ProductPurchasePanel({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedVariant(option)}
                 className={`min-h-11 border px-4 py-2 text-xs transition-colors ${
-                  isSelected
-                    ? "border-champagne bg-champagne/10 text-ink"
-                    : "border-line bg-transparent text-muted-dark hover:border-champagne/60 hover:text-ink"
-                }`}
+ isSelected
+ ? "border-champagne bg-champagne/10 text-ink"
+ : "border-line bg-transparent text-muted-dark hover:border-champagne/60 hover:text-ink"
+ }`}
               >
-                {option}
+                {formatVariant(option)}
               </button>
             );
           })}
@@ -189,11 +185,11 @@ export default function ProductPurchasePanel({
           {justAdded ? (
             <>
               <CheckIcon className="h-3.5 w-3.5" />
-              <span>Added to Bag</span>
+              <span>به سبد خرید اضافه شد</span>
             </>
           ) : (
             <>
-              <span>Add to Bag</span>
+              <span>افزودن به سبد خرید</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </>
           )}
@@ -207,9 +203,9 @@ export default function ProductPurchasePanel({
       <div className="mt-4">
         <Link
           href="/customize/gift"
-          className="inline-flex min-h-11 items-center gap-2 text-[0.64rem] uppercase tracking-[0.18em] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-[0.64rem] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
         >
-          <span>Package this piece as a gift</span>
+          <span>این قطعه را به‌صورت هدیه بسته‌بندی کنید</span>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
@@ -226,9 +222,9 @@ export default function ProductPurchasePanel({
                 aria-expanded={isOpen}
                 aria-controls={`${accordionBaseId}-${section.key}-content`}
                 onClick={() => toggleAccordion(section.key)}
-                className="flex min-h-13 w-full items-center justify-between py-4 text-left"
+                className="flex min-h-13 w-full items-center justify-between py-4 text-start"
               >
-                <span className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ink">
+                <span className="text-[0.68rem] font-medium text-ink">
                   {section.title}
                 </span>
                 <span

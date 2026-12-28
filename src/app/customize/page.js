@@ -6,100 +6,99 @@ import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import CharmShape from "@/components/customization/CharmShape";
 import PendantShape from "@/components/customization/PendantShape";
 import { createPageMetadata } from "@/lib/seo";
+import { toPersianDigits } from "@/lib/format";
 
 export const metadata = createPageMetadata({
-  title: "Bespoke Jewelry Atelier",
+  title: "آتلیه زیور سفارش اختصاصی",
   description:
-    "Discover GOLDORA customization: design a bracelet or name necklace, then personalize an elegant gift box, engraving, and gift card.",
+    "شخصی‌سازی GOLDORA را کشف کنید: دستبند یا گردنبند اسمی طراحی کنید و سپس جعبه هدیه، حکاکی و کارت هدیه را شخصی‌سازی کنید.",
   path: "/customize",
   image: "/images/customization-hero.webp",
   imageAlt:
-    "Gold necklace, earrings, bracelet, and ring displayed on a jewelry bust in a sunlit atelier",
+    "گردنبند، گوشواره، دستبند و انگشتر طلا روی مانکن زیور در آتلیه آفتابی",
 });
 
 const steps = [
   {
-    number: "01",
-    title: "Tell us the story",
-    text: "Begin with a person, a memory, or a feeling. The details that matter are often the simplest ones.",
+    number: "۰۱",
+    title: "داستانتان را بگویید",
+    text: "از یک شخص، خاطره یا حس شروع کنید. اغلب جزئیات مهم ساده‌ترین‌ها هستند.",
   },
   {
-    number: "02",
-    title: "Shape the details",
-    text: "Explore gold, stones, proportions, and the small markings that make a piece feel personal.",
+    number: "۰۲",
+    title: "جزئیات را شکل دهید",
+    text: "طلا، سنگ‌ها، تناسبات و نشانه‌های کوچک را کاوش کنید که قطعه را شخصی می‌سازند.",
   },
   {
-    number: "03",
-    title: "Make it yours",
-    text: "Bring the concept into focus with the atelier and create a piece with a story only you could tell.",
+    number: "۰۳",
+    title: "آن را مال خود کنید",
+    text: "مفهوم را با آتلیه روشن کنید و قطعه‌ای با داستانی بسازید که فقط شما می‌توانید بگویید.",
   },
 ];
 
 const materials = [
-  "18k yellow gold",
-  "Fine gemstones",
-  "Freshwater pearls",
-  "Hand engraving",
+  "طلای زرد ۱۸ عیار",
+  "سنگ‌های قیمتی ظریف",
+  "مروارید آب شیرین",
+  "حکاکی دستی",
 ];
 
 export default function CustomizePage() {
   return (
     <main className="bg-ivory">
       <CollectionHero
-        eyebrow="The GOLDORA atelier"
+        eyebrow="آتلیه GOLDORA"
         title={
           <>
-            Your story,
+            داستان شما،
             <br />
-            <em className="font-normal text-champagne-dark">in gold.</em>
+            <em className="font-normal text-champagne-dark">در طلا.</em>
           </>
         }
-        description="Bespoke jewelry begins with a conversation. We bring together gold, form, and the details that make a piece unmistakably yours."
+        description="زیور سفارش اختصاصی با گفت‌وگو آغاز می‌شود. ما طلا، فرم و جزئیات را گرد هم می‌آوریم تا قطعه‌ای کاملاً متعلق به شما بسازد."
         image="/images/customization-hero.webp"
-        imageAlt="Gold necklace, earrings, bracelet, and ring displayed on a jewelry bust in a sunlit atelier"
+        imageAlt="گردنبند، گوشواره، دستبند و انگشتر طلا روی مانکن زیور در آتلیه آفتابی"
         imagePosition="35% center"
       >
         <Link href="/customize#process" className="btn btn-primary">
-          <span>Discover the process</span>
+          <span>کشف روند</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </CollectionHero>
 
       <section
-        aria-label="Interactive jewelry designers"
+        aria-label="طراحان تعاملی زیور"
         className="shell section-space"
       >
         <div className="reveal max-w-3xl">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-            <p className="eyebrow text-champagne-dark">Interactive designers</p>
+            <p className="eyebrow text-champagne-dark">طراحان تعاملی</p>
           </div>
           <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5.5rem]">
-            Make It Yours
+            آن را مال خود کنید
           </h2>
           <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
-            Explore two live 2D designers. Choose your details, see the piece
-            take shape, and reset whenever you want a fresh start.
+            دو طراح تعاملی دوبعدی را کاوش کنید. جزئیات را انتخاب کنید، شکل قطعه را ببینید و هر زمان خواستید از نو شروع کنید.
           </p>
         </div>
 
-        <div className="reveal mt-12 grid gap-5 md:grid-cols-2">
+        <div className="reveal mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           <Link
             href="/customize/bracelet"
-            className="group relative overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
+            className="group relative min-w-0 overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
           >
             <div className="flex items-start justify-between gap-4">
-              <p className="eyebrow text-champagne-dark">01 · Bracelets</p>
-              <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+              <p className="eyebrow text-champagne-dark">۰۱ · دستبندها</p>
+              <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1" />
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h3 className="font-serif text-3xl uppercase leading-none text-ink sm:text-4xl">
-                  Bracelet Designer
+                <h3 className="font-serif text-3xl leading-none text-ink sm:text-4xl">
+                  طراح دستبند
                 </h3>
                 <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
-                  Choose a chain, add hearts, stars, flowers, letters, and more.
-                  Reorder your charms and watch the preview update live.
+                  زنجیر انتخاب کنید، قلب، ستاره، گل، حرف و موارد دیگر بیفزایید. آویزها را جابه‌جا کنید و پیش‌نمایش تعاملی را ببینید.
                 </p>
               </div>
               <svg
@@ -119,27 +118,26 @@ export default function CustomizePage() {
                 </g>
               </svg>
             </div>
-            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne-dark">
-              Open the bracelet designer
+            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] text-ink transition-colors group-hover:text-champagne-dark">
+              باز کردن طراح دستبند
             </span>
           </Link>
 
           <Link
             href="/customize/name-necklace"
-            className="group relative overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
+            className="group relative min-w-0 overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"
           >
             <div className="flex items-start justify-between gap-4">
-              <p className="eyebrow text-champagne-dark">02 · Name necklaces</p>
-              <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+              <p className="eyebrow text-champagne-dark">۰۲ · گردنبندهای اسمی</p>
+              <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1" />
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h3 className="font-serif text-3xl uppercase leading-none text-ink sm:text-4xl">
-                  Name Necklace Designer
+                <h3 className="font-serif text-3xl leading-none text-ink sm:text-4xl">
+                  طراح گردنبند اسمی
                 </h3>
                 <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
-                  Personalize a name pendant with your choice of plate, font,
-                  and gold finish. See every detail in a live 2D preview.
+                  آویز اسمی را با انتخاب قاب، فونت و پرداخت طلا شخصی‌سازی کنید. همه جزئیات را در پیش‌نمایش تعاملی دوبعدی ببینید.
                 </p>
               </div>
               <svg
@@ -159,28 +157,26 @@ export default function CustomizePage() {
                 </g>
               </svg>
             </div>
-            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] uppercase tracking-[0.18em] text-ink transition-colors group-hover:text-champagne-dark">
-              Open the name necklace designer
+            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] text-ink transition-colors group-hover:text-champagne-dark">
+              باز کردن طراح گردنبند اسمی
             </span>
           </Link>
 
           <Link
             href="/customize/gift"
-            className="group flex flex-col gap-7 bg-stone p-7 text-ink transition-all duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between sm:p-10 md:col-span-2"
+            className="group flex min-w-0 flex-col gap-7 bg-stone p-7 text-ink transition-all duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between sm:p-10 md:col-span-2"
           >
             <div>
-              <p className="eyebrow text-champagne-dark">03 · Gift packaging</p>
-              <h3 className="mt-4 font-serif text-4xl uppercase tracking-[-0.02em] text-ink sm:text-5xl">
-                A gift, made personal.
+              <p className="eyebrow text-champagne-dark">۰۳ · بسته‌بندی هدیه</p>
+              <h3 className="mt-4 font-serif text-4xl text-ink sm:text-5xl">
+                هدیه‌ای شخصی‌سازی‌شده.
               </h3>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/80">
-                Carry your customized jewelry into an elegant box with lid
-                engraving and a personal gift card. Follow each step and review
-                the complete package.
+                زیور شخصی‌سازی‌شده خود را در جعبه‌ای شیک با حکاکی درب و کارت هدیه شخصی ببرید. هر گام را دنبال کنید و بسته کامل را بررسی کنید.
               </p>
             </div>
             <span className="btn btn-primary shrink-0">
-              <span>Open gift packaging</span>
+              <span>باز کردن بسته‌بندی هدیه</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </Link>
@@ -192,22 +188,21 @@ export default function CustomizePage() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">A personal process</p>
+              <p className="eyebrow text-champagne-dark">فرایندی شخصی</p>
             </div>
             <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5rem]">
-              From a Feeling to a Keepsake
+              از یک حس تا یادبود
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
-              Our bespoke approach is unhurried and collaborative. There is no
-              single right way to begin—only the details that matter to you.
+              فرایند سفارش اختصاصی ما آرام و همراه با شماست. یک مسیر درست وجود ندارد؛ فقط جزئیاتی که برای شما مهم‌اند.
             </p>
           </div>
 
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map((step) => (
               <div key={step.number} className="border-t border-champagne/60 pt-6">
-                <p className="text-[0.62rem] uppercase tracking-[0.22em] text-champagne-dark">
-                  {step.number}
+                <p className="text-[0.62rem] text-champagne-dark">
+                  {toPersianDigits(step.number)}
                 </p>
                 <h3 className="mt-4 font-serif text-3xl text-ink">
                   {step.title}
@@ -226,15 +221,13 @@ export default function CustomizePage() {
           <div className="px-6 py-16 sm:px-10 lg:px-16 lg:py-24 xl:px-24">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne">The palette</p>
+              <p className="eyebrow text-champagne">پالت رنگ</p>
             </div>
-            <h2 className="mt-6 max-w-md font-serif text-5xl uppercase leading-[0.98] tracking-[-0.025em] text-ivory sm:text-6xl">
-              A few ways to make it personal.
+            <h2 className="mt-6 max-w-md font-serif text-5xl leading-[1.35] text-ivory sm:text-6xl">
+              چند راه برای شخصی کردن آن.
             </h2>
             <p className="mt-6 max-w-md text-sm leading-7 text-ivory/75">
-              The atelier is a place for possibilities, not prescriptions. These
-              are the starting points we return to when shaping a one-of-a-kind
-              piece.
+              آتلیه جایی برای ایده‌هاست، نه دستورالعمل‌ها. این‌ها نقطه‌های شروع هستند که هنگام ساخت قطعه بی‌همتا به آن‌ها بازمی‌گردیم.
             </p>
             <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-5 gap-y-4 border-y border-ivory/15 py-6 text-xs leading-5 text-ivory/85">
               {materials.map((material) => (
@@ -246,7 +239,7 @@ export default function CustomizePage() {
             </ul>
             <div className="mt-8">
               <Link href="/collection" className="btn btn-inverted">
-                <span>Explore ready-to-wear</span>
+                <span>کشف قطعات آماده پوشیدن</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -254,7 +247,7 @@ export default function CustomizePage() {
           <div className="relative min-h-[460px] overflow-hidden bg-sand sm:min-h-[600px]">
             <Image
               src="/images/atelier-craft.png"
-              alt="Jeweler working carefully at a gold workshop bench"
+              alt="طلاساز در حال کار دقیق روی میز کارگاه طلا"
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover object-center opacity-90"
@@ -266,22 +259,20 @@ export default function CustomizePage() {
       <section className="shell section-space">
         <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
-            <p className="eyebrow text-champagne-dark">By appointment</p>
-            <h2 className="mt-4 max-w-lg font-serif text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl">
-              A consultation, not a transaction.
+            <p className="eyebrow text-champagne-dark">با وقت قبلی</p>
+            <h2 className="mt-4 max-w-lg font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              گفت‌وگو، نه معامله.
             </h2>
           </div>
           <div>
             <p className="max-w-md text-sm leading-7 text-muted-dark">
-              The bespoke experience is designed around a personal conversation.
-              In the meantime, explore the ready-to-wear edit or read our guide
-              to choosing a meaningful gold jewelry gift.
+              تجربه سفارش اختصاصی بر گفت‌وگوی شخصی بنا شده است. در این میان، قطعات آماده پوشیدن را ببینید یا راهنمای انتخاب هدیه زیور طلای معنادار را بخوانید.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <ArrowLink href="/journal/choosing-gold-jewelry-as-a-gift">
-                Read the gift guide
+                خواندن راهنمای هدیه
               </ArrowLink>
-              <ArrowLink href="/collection">View the collection</ArrowLink>
+              <ArrowLink href="/collection">دیدن مجموعه</ArrowLink>
             </div>
           </div>
         </div>

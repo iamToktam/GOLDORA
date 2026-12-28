@@ -1,3 +1,4 @@
+import { toPersianDigits } from "./format";
 import {
   giftBoxColors,
   giftBoxStyles,
@@ -89,27 +90,27 @@ export function getJewelryDescription(gift, bracelet, necklace) {
       necklace.font.name,
       necklace.gold.name,
     ].filter(Boolean);
-    return `Name Necklace · ${details.join(" · ")}`;
+    return `گردنبند اسمی · ${details.join(" · ")}`;
   }
 
   const charms = bracelet.charms.length
     ? bracelet.charms.map(getCharmName).join(", ")
-    : "No charms";
-  return `Bracelet · ${bracelet.chain.name} · ${charms}`;
+    : "بدون آویز";
+  return `دستبند · ${bracelet.chain.name} · ${charms}`;
 }
 
 export function getCharacterLimitError(value, max, label) {
-  return value.length > max ? `${label} must be ${max} characters or fewer.` : "";
+  return value.length > max ? `${label} باید ${toPersianDigits(max)} کاراکتر یا کمتر باشد.` : "";
 }
 
 export function getEngravingError(value) {
-  return getCharacterLimitError(value, GIFT_ENGRAVING_MAX, "Engraving");
+  return getCharacterLimitError(value, GIFT_ENGRAVING_MAX, "حکاکی");
 }
 
 export function getRecipientError(value) {
-  return getCharacterLimitError(value, GIFT_RECIPIENT_MAX, "Recipient name");
+  return getCharacterLimitError(value, GIFT_RECIPIENT_MAX, "نام گیرنده");
 }
 
 export function getMessageError(value) {
-  return getCharacterLimitError(value, GIFT_MESSAGE_MAX, "Gift message");
+  return getCharacterLimitError(value, GIFT_MESSAGE_MAX, "پیام هدیه");
 }
