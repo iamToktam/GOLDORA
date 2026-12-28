@@ -15,6 +15,9 @@ const giftGuidePath = "/journal/choosing-gold-jewelry-as-a-gift";
 const giftGuideImage = "/images/journal-gift-guide.webp";
 const giftGuideImageAlt =
   "Gold jewelry arranged in an open gift box with a pouch and card";
+const giftGuideSecondaryImage = "/images/journal-gift-ribbon.webp";
+const giftGuideSecondaryImageAlt =
+  "Gold necklace and bracelet beside a cream gift box with a bronze ribbon and pine";
 const featuredGiftProduct =
   products.find((product) => product.category === "necklaces") || products[0];
 const giftGuideDescription =
@@ -60,7 +63,10 @@ export default function GiftGuidePage() {
         description="A thoughtful guide to finding a piece with meaning, from the metal and the silhouette to the small details that make it personal."
         image={giftGuideImage}
         imageAlt={giftGuideImageAlt}
-        imageAspect="aspect-[4/3] lg:aspect-[16/9]"
+        imagePosition="40% center"
+        secondaryImage={giftGuideSecondaryImage}
+        secondaryImageAlt={giftGuideSecondaryImageAlt}
+        secondaryImagePosition="65% center"
       >
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark">
           <span>Gift guide</span>
