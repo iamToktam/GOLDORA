@@ -10,8 +10,8 @@ export const metadata = createPageMetadata({
   description:
     "Explore GOLDORA necklaces, rings, earrings, and bracelets in warm yellow gold, with considered forms for every occasion.",
   path: "/collection",
-  image: "/images/campaign-portrait.webp",
-  imageAlt: "GOLDORA editorial portrait wearing elegant gold necklaces",
+  image: "/images/collection-still-life.webp",
+  imageAlt: "GOLDORA gold necklaces, bracelets, and rings on travertine stone and linen",
 });
 
 export default function CollectionPage() {
@@ -29,8 +29,8 @@ export default function CollectionPage() {
           </>
         }
         description="A considered collection of fine gold pieces, made for the everyday and the occasions that ask for a little more."
-        image="/images/campaign-portrait.webp"
-        imageAlt="Portrait of a model wearing elegant gold necklaces on a soft neutral background"
+        image="/images/collection-still-life.webp"
+        imageAlt="Gold necklaces, bracelets, and rings arranged on travertine stone and linen"
       >
         <Link href="/collection#all-pieces" className="btn btn-primary">
           <span>Explore all pieces</span>
