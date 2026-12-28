@@ -114,7 +114,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-8 lg:mt-12">
-              <Link href="/customize" className="btn btn-primary">
+              <Link href="/our-story" className="btn btn-primary">
                 <span>Step into the atelier</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
