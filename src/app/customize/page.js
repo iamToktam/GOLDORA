@@ -12,8 +12,9 @@ export const metadata = createPageMetadata({
   description:
     "Discover GOLDORA customization: design a bracelet or name necklace, then personalize an elegant gift box, engraving, and gift card.",
   path: "/customize",
-  image: "/images/customization-portrait.webp",
-  imageAlt: "GOLDORA atelier portrait styled with layered gold necklaces",
+  image: "/images/customization-hero.webp",
+  imageAlt:
+    "Gold necklace, earrings, bracelet, and ring displayed on a jewelry bust in a sunlit atelier",
 });
 
 const steps = [
@@ -54,8 +55,9 @@ export default function CustomizePage() {
           </>
         }
         description="Bespoke jewelry begins with a conversation. We bring together gold, form, and the details that make a piece unmistakably yours."
-        image="/images/customization-portrait.webp"
-        imageAlt="Editorial portrait styled with layered gold necklaces"
+        image="/images/customization-hero.webp"
+        imageAlt="Gold necklace, earrings, bracelet, and ring displayed on a jewelry bust in a sunlit atelier"
+        imagePosition="35% center"
       >
         <Link href="/customize#process" className="btn btn-primary">
           <span>Discover the process</span>

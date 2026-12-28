@@ -6,6 +6,7 @@ export default function CollectionHero({
   description,
   image,
   imageAlt,
+  imagePosition = "center",
   children,
 }) {
   return (
@@ -32,7 +33,8 @@ export default function CollectionHero({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-center transition-transform duration-1000 ease-out hover:scale-[1.02]"
+            style={{ objectPosition: imagePosition }}
+            className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.02]"
           />
         </div>
       </div>
