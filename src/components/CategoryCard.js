@@ -20,7 +20,7 @@ export default function CategoryCard({ category, index = 0 }) {
         fill
         priority={index === 0}
         className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+        sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) calc(50vw - 2rem), (max-width: 1439px) 25vw, 360px"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
 

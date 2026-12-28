@@ -49,7 +49,7 @@ export default function CollectionHero({
               alt={imageAlt}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1023px) 100vw, 50vw"
               style={{ objectPosition: imagePosition }}
               className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.02]"
             />

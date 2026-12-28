@@ -256,7 +256,7 @@ export default function CustomizePage() {
               src="/images/atelier-craft.png"
               alt="Jeweler working carefully at a gold workshop bench"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover object-center opacity-90"
             />
           </div>

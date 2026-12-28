@@ -177,9 +177,19 @@ export default function ContactPage() {
               <p className="mt-3 text-sm leading-6 text-muted-dark">
                 Monday – Saturday, 10:00 – 18:00 EST
               </p>
-              <div className="mt-5 space-y-2 text-sm leading-6 text-ink">
-                <p>concierge@goldora-atelier.com</p>
-                <p className="tabular-nums">+1 (212) 555-0184</p>
+              <div className="mt-5 flex flex-col items-start text-sm leading-6 text-ink">
+                <a
+                  href="mailto:concierge@goldora-atelier.com"
+                  className="inline-flex min-h-11 items-center break-words transition-colors hover:text-champagne-dark"
+                >
+                  concierge@goldora-atelier.com
+                </a>
+                <a
+                  href="tel:+12125550184"
+                  className="inline-flex min-h-11 items-center tabular-nums transition-colors hover:text-champagne-dark"
+                >
+                  +1 (212) 555-0184
+                </a>
               </div>
             </article>
 
@@ -212,9 +222,12 @@ export default function ContactPage() {
               <p className="mt-3 text-sm leading-6 text-muted-dark">
                 For lookbook requests, sample loans, and editorial features:
               </p>
-              <p className="mt-4 text-sm leading-6 text-ink">
+              <a
+                href="mailto:press@goldora-atelier.com"
+                className="mt-4 inline-flex min-h-11 items-center break-words text-sm leading-6 text-ink transition-colors hover:text-champagne-dark"
+              >
                 press@goldora-atelier.com
-              </p>
+              </a>
             </article>
           </aside>
         </div>

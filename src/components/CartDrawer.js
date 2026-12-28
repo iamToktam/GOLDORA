@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, CheckIcon, CloseIcon } from "./Icons";
+import useDrawer from "@/hooks/useDrawer";
 import { formatPrice } from "@/lib/format";
 
 export default function CartDrawer({
@@ -14,7 +15,15 @@ export default function CartDrawer({
   onRemoveItem,
 }) {
   const closeButtonRef = useRef(null);
+  const panelRef = useRef(null);
   const [checkoutConfirmed, setCheckoutConfirmed] = useState(false);
+
+  useDrawer({
+    open,
+    onClose,
+    panelRef,
+    initialFocusRef: closeButtonRef,
+  });
 
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -22,56 +31,37 @@ export default function CartDrawer({
   );
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  useEffect(() => {
-    if (!open) {
-      setCheckoutConfirmed(false);
-      return undefined;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    if (typeof window !== "undefined") {
-      window.requestAnimationFrame(() => {
-        closeButtonRef.current?.focus();
-      });
-    }
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, onClose]);
-
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[70]"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Shopping bag"
-    >
+    <div className="fixed inset-0 z-[70]">
       {/* Dimmed Backdrop */}
-      <div
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close shopping bag backdrop"
         className="absolute inset-0 bg-ink/35 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
       />
 
       {/* Slide-Over Panel */}
-      <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink shadow-2xl">
+      <aside
+        id="cart-drawer"
+        ref={panelRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-drawer-title"
+        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink shadow-2xl"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line px-6 py-5 sm:px-8">
           <div>
             <p className="eyebrow text-champagne-dark">Your selection</p>
-            <h2 className="mt-1 font-serif text-2xl uppercase tracking-[0.04em] text-ink">
+            <h2
+              id="cart-drawer-title"
+              className="mt-1 font-serif text-2xl uppercase tracking-[0.04em] text-ink"
+            >
               Shopping Bag{" "}
               <span className="text-base text-muted-dark">({itemCount})</span>
             </h2>
@@ -81,7 +71,7 @@ export default function CartDrawer({
             type="button"
             aria-label="Close shopping bag"
             onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-65"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink transition-opacity hover:opacity-65"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -115,7 +105,7 @@ export default function CartDrawer({
                   <Link
                     href={`/product/${item.slug}`}
                     onClick={onClose}
-                    className="relative h-28 w-22 shrink-0 overflow-hidden bg-cream"
+                    className="relative h-28 w-[88px] shrink-0 overflow-hidden bg-cream"
                   >
                     <Image
                       src={item.image}
@@ -128,11 +118,11 @@ export default function CartDrawer({
 
                   <div className="flex min-w-0 flex-1 flex-col justify-between">
                     <div>
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                         <Link
                           href={`/product/${item.slug}`}
                           onClick={onClose}
-                          className="font-serif text-base uppercase leading-snug tracking-[0.03em] text-ink transition-colors hover:text-champagne-dark"
+                          className="inline-flex min-h-11 min-w-0 items-center break-words font-serif text-base uppercase leading-snug tracking-[0.03em] text-ink transition-colors hover:text-champagne-dark"
                         >
                           {item.name}
                         </Link>
@@ -145,7 +135,7 @@ export default function CartDrawer({
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="inline-flex items-center border border-line">
                         <button
                           type="button"
@@ -157,13 +147,13 @@ export default function CartDrawer({
                               item.quantity - 1,
                             )
                           }
-                          className="inline-flex h-8 w-8 items-center justify-center text-xs text-ink transition-colors hover:bg-cream"
+                          className="inline-flex h-11 w-11 items-center justify-center text-xs text-ink transition-colors hover:bg-cream"
                         >
                           −
                         </button>
                         <span
                           aria-live="polite"
-                          className="inline-flex min-w-8 items-center justify-center px-2 text-xs text-ink"
+                          className="inline-flex h-11 min-w-11 items-center justify-center px-2 text-xs text-ink"
                         >
                           {item.quantity}
                         </span>
@@ -177,7 +167,7 @@ export default function CartDrawer({
                               item.quantity + 1,
                             )
                           }
-                          className="inline-flex h-8 w-8 items-center justify-center text-xs text-ink transition-colors hover:bg-cream"
+                          className="inline-flex h-11 w-11 items-center justify-center text-xs text-ink transition-colors hover:bg-cream"
                         >
                           +
                         </button>
@@ -186,7 +176,7 @@ export default function CartDrawer({
                       <button
                         type="button"
                         onClick={() => onRemoveItem(item.slug, item.variant)}
-                        className="text-[0.6rem] uppercase tracking-[0.16em] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+                        className="inline-flex min-h-11 items-center text-[0.6rem] uppercase tracking-[0.16em] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
                       >
                         Remove
                       </button>
@@ -227,7 +217,7 @@ export default function CartDrawer({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="mt-2 text-[0.6rem] uppercase tracking-[0.16em] text-champagne-dark underline underline-offset-4 hover:text-ink"
+                    className="mt-2 inline-flex min-h-11 items-center text-[0.6rem] uppercase tracking-[0.16em] text-champagne-dark underline underline-offset-4 hover:text-ink"
                   >
                     Continue exploring
                   </button>

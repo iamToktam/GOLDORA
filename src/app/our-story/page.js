@@ -86,7 +86,7 @@ export default function OurStoryPage() {
                   alt="GOLDORA gift boxes, ribbons, and fine jewelry arranged in warm travertine light"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  sizes="(max-width: 1023px) 100vw, 58vw"
                   className="object-cover object-center"
                 />
               </div>
@@ -144,7 +144,7 @@ export default function OurStoryPage() {
               src="/images/our-story-jewelry.webp"
               alt="Layered gold necklaces and earrings displayed on a jewelry bust in warm sunlight"
               fill
-              sizes="(max-width: 1024px) 100vw, 58vw"
+              sizes="(max-width: 1023px) 100vw, 58vw"
               className="object-cover object-center"
             />
           </div>

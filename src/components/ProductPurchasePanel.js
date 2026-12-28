@@ -42,6 +42,7 @@ export default function ProductPurchasePanel({
   const [selectedVariant, setSelectedVariant] = useState(variantOptions[0]);
   const [justAdded, setJustAdded] = useState(false);
   const [openAccordion, setOpenAccordion] = useState("details");
+  const accordionBaseId = `product-${product.slug}-accordion`;
 
   function handleAddToBag() {
     try {
@@ -165,7 +166,7 @@ export default function ProductPurchasePanel({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedVariant(option)}
-                className={`min-h-10 border px-4 py-2 text-xs transition-colors ${
+                className={`min-h-11 border px-4 py-2 text-xs transition-colors ${
                   isSelected
                     ? "border-champagne bg-champagne/10 text-ink"
                     : "border-line bg-transparent text-muted-dark hover:border-champagne/60 hover:text-ink"
@@ -206,7 +207,7 @@ export default function ProductPurchasePanel({
       <div className="mt-4">
         <Link
           href="/customize/gift"
-          className="inline-flex items-center gap-2 text-[0.64rem] uppercase tracking-[0.18em] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-[0.64rem] uppercase tracking-[0.18em] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
         >
           <span>Package this piece as a gift</span>
           <ArrowRight className="h-3 w-3" />
@@ -220,8 +221,10 @@ export default function ProductPurchasePanel({
           return (
             <div key={section.key}>
               <button
+                id={`${accordionBaseId}-${section.key}-button`}
                 type="button"
                 aria-expanded={isOpen}
+                aria-controls={`${accordionBaseId}-${section.key}-content`}
                 onClick={() => toggleAccordion(section.key)}
                 className="flex min-h-13 w-full items-center justify-between py-4 text-left"
               >
@@ -235,7 +238,16 @@ export default function ProductPurchasePanel({
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
-              {isOpen ? <div className="pb-5">{section.content}</div> : null}
+              {isOpen ? (
+                <div
+                  id={`${accordionBaseId}-${section.key}-content`}
+                  role="region"
+                  aria-labelledby={`${accordionBaseId}-${section.key}-button`}
+                  className="pb-5"
+                >
+                  {section.content}
+                </div>
+              ) : null}
             </div>
           );
         })}

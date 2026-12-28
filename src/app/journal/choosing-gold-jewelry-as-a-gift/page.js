@@ -233,7 +233,7 @@ export default function GiftGuidePage() {
               For a gift with a little more story, discover the{" "}
               <Link
                 href={`/product/${featuredGiftProduct.slug}`}
-                className="text-ink underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-champagne-dark"
+                className="inline-flex min-h-11 items-center text-ink underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-champagne-dark"
               >
                 {featuredGiftProduct.name}
               </Link>

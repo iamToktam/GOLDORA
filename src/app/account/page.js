@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -118,6 +118,9 @@ export default function AccountPage() {
   const [activeTab, setActiveTab] = useState("signin");
   const [signedInUser, setSignedInUser] = useState(null);
   const [notice, setNotice] = useState("");
+  const tabRefs = useRef({ signin: null, register: null });
+  const signedInPanelRef = useRef(null);
+  const wasSignedInRef = useRef(false);
 
   const [signInEmail, setSignInEmail] = useState("");
   const [signInPassword, setSignInPassword] = useState("");
@@ -129,9 +132,39 @@ export default function AccountPage() {
   const [registerPassword, setRegisterPassword] = useState("");
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
-  function switchTab(mode) {
+  useEffect(() => {
+    if (signedInUser) {
+      wasSignedInRef.current = true;
+      signedInPanelRef.current?.focus({ preventScroll: true });
+    } else if (wasSignedInRef.current) {
+      wasSignedInRef.current = false;
+      tabRefs.current.signin?.focus();
+    }
+  }, [signedInUser]);
+
+  function switchTab(mode, moveFocus = false) {
     setActiveTab(mode);
     setNotice("");
+    if (moveFocus) {
+      window.requestAnimationFrame(() => tabRefs.current[mode]?.focus());
+    }
+  }
+
+  function handleTabKeyDown(event) {
+    const modes = ["signin", "register"];
+    const currentIndex = modes.indexOf(activeTab);
+    let nextIndex;
+
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % modes.length;
+    if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + modes.length) % modes.length;
+    }
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = modes.length - 1;
+    if (nextIndex === undefined) return;
+
+    event.preventDefault();
+    switchTab(modes[nextIndex], true);
   }
 
   function handleSignIn(event) {
@@ -160,6 +193,7 @@ export default function AccountPage() {
 
   function handleSignOut() {
     setSignedInUser(null);
+    setActiveTab("signin");
     setSignInPassword("");
     setRegisterPassword("");
     setNotice("");
@@ -203,7 +237,7 @@ export default function AccountPage() {
                 alt="GOLDORA sunlit showroom with arched travertine display niches"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1023px) 100vw, 42vw"
                 className="object-cover object-center"
               />
             </figure>
@@ -224,7 +258,12 @@ export default function AccountPage() {
 
           <section className="flex flex-col justify-center bg-ivory p-8 sm:p-10 lg:col-span-7 lg:p-12">
             {signedInUser ? (
-              <div className="border border-line bg-cream/45 p-8 sm:p-10">
+              <div
+                ref={signedInPanelRef}
+                tabIndex={-1}
+                aria-labelledby="account-welcome-title"
+                className="border border-line bg-cream/45 p-8 sm:p-10"
+              >
                 <div className="flex items-center gap-3 text-champagne-dark">
                   <CheckIcon className="h-5 w-5" />
                   <p className="eyebrow">
@@ -234,7 +273,10 @@ export default function AccountPage() {
                   </p>
                 </div>
 
-                <h2 className="mt-5 font-serif text-4xl leading-tight text-ink">
+                <h2
+                  id="account-welcome-title"
+                  className="mt-5 font-serif text-4xl leading-tight text-ink"
+                >
                   Welcome, {signedInUser.name}.
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-muted-dark">
@@ -267,16 +309,21 @@ export default function AccountPage() {
                 <div
                   role="tablist"
                   aria-label="Account access"
+                  onKeyDown={handleTabKeyDown}
                   className="mt-6 grid grid-cols-2 border-b border-line"
                 >
                   <button
+                    ref={(node) => {
+                      tabRefs.current.signin = node;
+                    }}
                     id="tab-signin"
                     type="button"
                     role="tab"
                     aria-selected={activeTab === "signin"}
                     aria-controls="panel-signin"
+                    tabIndex={activeTab === "signin" ? 0 : -1}
                     onClick={() => switchTab("signin")}
-                    className={`border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
+                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
                       activeTab === "signin"
                         ? "border-ink text-ink"
                         : "border-transparent text-muted-dark hover:text-ink"
@@ -285,13 +332,17 @@ export default function AccountPage() {
                     Sign In
                   </button>
                   <button
+                    ref={(node) => {
+                      tabRefs.current.register = node;
+                    }}
                     id="tab-register"
                     type="button"
                     role="tab"
                     aria-selected={activeTab === "register"}
                     aria-controls="panel-register"
+                    tabIndex={activeTab === "register" ? 0 : -1}
                     onClick={() => switchTab("register")}
-                    className={`border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
+                    className={`min-h-11 border-b-2 pb-4 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] transition-colors ${
                       activeTab === "register"
                         ? "border-ink text-ink"
                         : "border-transparent text-muted-dark hover:text-ink"
@@ -379,7 +430,7 @@ export default function AccountPage() {
                       New to GOLDORA?{" "}
                       <button
                         type="button"
-                        onClick={() => switchTab("register")}
+                        onClick={() => switchTab("register", true)}
                         className="min-h-11 font-semibold text-champagne-dark underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-ink"
                       >
                         Create an account
@@ -478,7 +529,7 @@ export default function AccountPage() {
                       Already have an account?{" "}
                       <button
                         type="button"
-                        onClick={() => switchTab("signin")}
+                        onClick={() => switchTab("signin", true)}
                         className="min-h-11 font-semibold text-champagne-dark underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-ink"
                       >
                         Sign in

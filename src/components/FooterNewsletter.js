@@ -33,7 +33,7 @@ export default function FooterNewsletter() {
           required
           placeholder="Enter your email address"
           aria-describedby="footer-newsletter-note"
-          className="h-12 min-w-0 flex-1 rounded-lg border border-line bg-ivory px-4 text-sm text-ink placeholder:text-muted focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark"
+          className="h-12 min-h-12 w-full min-w-0 rounded-lg border border-line bg-ivory px-4 text-sm text-ink placeholder:text-muted focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark sm:w-auto sm:flex-1"
         />
         <button
           type="submit"

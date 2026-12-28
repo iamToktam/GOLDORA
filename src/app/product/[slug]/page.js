@@ -95,7 +95,7 @@ export default async function ProductPage({ params }) {
             alt={product.imageAlt}
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover object-center"
           />
           <span className="absolute bottom-5 left-5 bg-ivory/90 px-3 py-2 text-[0.54rem] uppercase tracking-[0.2em] text-champagne-dark backdrop-blur-sm sm:bottom-8 sm:left-8">
