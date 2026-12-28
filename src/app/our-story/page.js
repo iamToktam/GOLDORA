@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@/components/Icons";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 import { createPageMetadata } from "@/lib/seo";
 import { toPersianDigits } from "@/lib/format";
 
@@ -35,7 +36,7 @@ const pillars = [
 export default function OurStoryPage() {
   return (
     <main className="bg-ivory">
-      <section className="border-b border-line bg-travertine">
+      <section className="bg-travertine">
         <div className="shell py-20 text-center sm:py-24 lg:py-28">
           <p className="eyebrow text-champagne-dark">
             از ۲۰۱۸ · آتلیه و میراث
@@ -47,6 +48,7 @@ export default function OurStoryPage() {
             طلای شخصی‌سازی‌شده—ساخته‌شده با ظرافت، گرما و لمس ماندگار دست انسان.
           </p>
         </div>
+        <SantaSleighDivider />
       </section>
 
       <section className="shell py-20 sm:py-24 lg:py-28">

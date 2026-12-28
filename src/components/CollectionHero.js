@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PhotoCollage from "./PhotoCollage";
+import SantaSleighDivider from "./SantaSleighDivider";
 
 export default function CollectionHero({
   eyebrow,
@@ -15,7 +16,7 @@ export default function CollectionHero({
   children,
 }) {
   return (
-    <section className="border-b border-line bg-ivory">
+    <section className="bg-ivory">
       <div className="shell grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:py-20">
         <div className="flex flex-col items-start">
           <div className="flex items-center gap-3">
@@ -56,6 +57,7 @@ export default function CollectionHero({
           </div>
         )}
       </div>
+      <SantaSleighDivider />
     </section>
   );
 }

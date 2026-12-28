@@ -7,6 +7,7 @@ import {
   ChevronDownIcon,
   SearchIcon,
 } from "@/components/Icons";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 import { formatNumber } from "@/lib/format";
 
 const categories = [
@@ -129,7 +130,7 @@ export default function FaqPage() {
 
   return (
     <main className="bg-ivory">
-      <section className="border-b border-line bg-travertine">
+      <section className="bg-travertine">
         <div className="shell py-20 text-center sm:py-24 lg:py-28">
           <p className="eyebrow text-champagne-dark">خدمات مشتریان · پاسخ‌ها</p>
           <h1 className="mt-6 font-serif text-ink hero-title">
@@ -139,6 +140,7 @@ export default function FaqPage() {
             هر آنچه باید درباره طلای توپر ۱۸ عیار، زمان ساخت اختصاصی آتلیه، ارسال بیمه‌شده و نگهداری مادام‌العمر بدانید.
           </p>
         </div>
+        <SantaSleighDivider />
       </section>
 
       <section className="shell py-16 sm:py-20 lg:py-24">

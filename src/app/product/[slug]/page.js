@@ -5,6 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ProductGrid from "@/components/ProductGrid";
 import ProductPurchasePanel from "@/components/ProductPurchasePanel";
 import SectionHeading from "@/components/SectionHeading";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 import StructuredData from "@/components/StructuredData";
 import { getCategory, getProduct, products } from "@/data/products";
 import { formatPrice } from "@/lib/format";
@@ -131,10 +132,11 @@ export default async function ProductPage({ params }) {
             />
           </div>
         </div>
+        <SantaSleighDivider />
       </section>
 
       {/* Editorial Craftsmanship Strip */}
-      <section className="border-y border-line bg-cream/45">
+      <section className="border-b border-line bg-cream/45">
         <div className="shell section-space">
           <SectionHeading
             eyebrow="نگاه GOLDORA"
