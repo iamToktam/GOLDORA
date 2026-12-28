@@ -38,6 +38,7 @@ const footerSections = [
         href: "/journal/choosing-gold-jewelry-as-a-gift#care",
         label: "Jewelry Care",
       },
+      { href: "/faq", label: "FAQ" },
     ],
   },
   {

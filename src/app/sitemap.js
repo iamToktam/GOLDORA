@@ -8,6 +8,7 @@ export default function sitemap() {
     "/",
     "/our-story",
     "/contact",
+    "/faq",
     "/collection",
     ...categories.map((category) => `/collection/${category.slug}`),
     ...products.map((product) => `/product/${product.slug}`),
