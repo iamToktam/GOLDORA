@@ -1,9 +1,9 @@
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Contact Us",
+  title: "تماس با ما",
   description:
-    "Contact GOLDORA client care for bespoke commissions, order questions, jewelry care, and private atelier appointments.",
+    "برای سفارش‌های اختصاصی، پرسش‌های سفارش، نگهداری زیور و وقت‌های خصوصی آتلیه با خدمات مشتریان GOLDORA تماس بگیرید.",
   path: "/contact",
 });
 

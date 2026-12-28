@@ -5,9 +5,9 @@ export const metadataBase = new URL(
   siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`,
 );
 export const defaultDescription =
-  "GOLDORA creates considered fine jewelry for everyday rituals, meaningful gifts, and pieces made personal.";
+  "GOLDORA با خلق زیورآلات ظریف و شخصی‌سازی‌شده، لحظات روزمره، هدایای معنادار و طراحی‌های منحصربه‌فرد را به تجربه‌ای گرم و ماندگار تبدیل می‌کند.";
 export const defaultSocialImage = "/images/og-goldora.jpg";
-export const defaultSocialImageAlt = "GOLDORA fine jewelry editorial campaign";
+export const defaultSocialImageAlt = "کمپین هنری GOLDORA با زیورآلات طلای ظریف";
 
 export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;

@@ -14,21 +14,21 @@ import {
 const giftGuidePath = "/journal/choosing-gold-jewelry-as-a-gift";
 const giftGuideImage = "/images/journal-gift-guide.webp";
 const giftGuideImageAlt =
-  "Gold jewelry arranged in an open gift box with a pouch and card";
+  "زیور طلا در جعبه هدیه باز با کیسه و کارت";
 const giftGuideSecondaryImage = "/images/journal-gift-ribbon.webp";
 const giftGuideSecondaryImageAlt =
-  "Gold necklace and bracelet beside a cream gift box with a bronze ribbon and pine";
+  "گردنبند و دستبند طلا کنار جعبه هدیه کرم با روبان برنزی و کاج";
 const featuredGiftProduct =
   products.find((product) => product.category === "necklaces") || products[0];
 const giftGuideDescription =
-  "A considered GOLDORA guide to choosing gold jewelry as a gift, from gold karats and meaningful styles to simple care tips.";
+  "راهنمای سنجیده GOLDORA برای انتخاب زیور طلای هدیه، از عیار طلا و استایل‌های معنادار تا نکات ساده نگهداری.";
 const breadcrumbItems = [
-  { name: "Home", href: "/" },
-  { name: "Gift guide", path: giftGuidePath },
+  { name: "خانه", href: "/" },
+  { name: "راهنمای هدیه", path: giftGuidePath },
 ];
 
 export const metadata = createPageMetadata({
-  title: "Gold Jewelry Gift Guide",
+  title: "راهنمای هدیه زیور طلا",
   description: giftGuideDescription,
   path: giftGuidePath,
   image: giftGuideImage,
@@ -36,7 +36,7 @@ export const metadata = createPageMetadata({
 });
 
 const articleData = articleStructuredData({
-  title: "Choosing Gold Jewelry as a Gift",
+  title: "انتخاب زیور طلا به‌عنوان هدیه",
   description: giftGuideDescription,
   path: giftGuidePath,
   image: giftGuideImage,
@@ -52,15 +52,15 @@ export default function GiftGuidePage() {
       </div>
 
       <CollectionHero
-        eyebrow="The GOLDORA journal · Gift guide"
+        eyebrow="مجله GOLDORA · راهنمای هدیه"
         title={
           <>
-            Choosing gold jewelry
+            انتخاب زیور طلا
             <br />
-            <em className="font-normal text-champagne-dark">as a gift.</em>
+            <em className="font-normal text-champagne-dark">به‌عنوان هدیه.</em>
           </>
         }
-        description="A thoughtful guide to finding a piece with meaning, from the metal and the silhouette to the small details that make it personal."
+        description="راهنمایی اندیشمندانه برای یافتن قطعه‌ای با معنا، از فلز و فرم تا جزئیات کوچکی که آن را شخصی می‌سازد."
         image={giftGuideImage}
         imageAlt={giftGuideImageAlt}
         imagePosition="40% center"
@@ -68,10 +68,10 @@ export default function GiftGuidePage() {
         secondaryImageAlt={giftGuideSecondaryImageAlt}
         secondaryImagePosition="65% center"
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark">
-          <span>Gift guide</span>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.62rem] text-muted-dark">
+          <span>راهنمای هدیه</span>
           <span aria-hidden="true">·</span>
-          <span>6 minute read</span>
+          <span>۶ دقیقه مطالعه</span>
         </div>
       </CollectionHero>
 
@@ -80,77 +80,63 @@ export default function GiftGuidePage() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
-              <p className="eyebrow text-champagne-dark">The art of giving</p>
+              <p className="eyebrow text-champagne-dark">هنر هدیه دادن</p>
             </div>
-            <h2 className="mt-5 font-serif text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl">
-              Start with the person, not the price tag.
+            <h2 className="mt-5 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              از شخص شروع کنید، نه از برچسب قیمت.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              The best gold jewelry gift is not necessarily the most elaborate
-              piece. It is the one that feels recognizably theirs: a chain they
-              already reach for, a ring that suits their hands, or a pair of
-              earrings that makes getting ready feel like an occasion.
+              بهترین هدیه زیور طلا لزوماً پرزرق‌وبرق‌ترین قطعه نیست. آن است که کاملاً شبیه خودشان حس شود: زنجیری که همیشه به آن دست می‌زنند، انگشتری متناسب با دستشان، یا گوشواره‌ای که آماده شدن را به مناسبت تبدیل می‌کند.
             </p>
             <p className="mt-5 text-base leading-8 text-muted-dark">
-              Begin with a few observations. Do they prefer fine, quiet pieces
-              or something with a little more presence? Do they wear gold every
-              day, or save it for special moments? The answer will lead you
-              further than any trend list.
+              با چند مشاهده شروع کنید. قطعات ظریف و آرام را ترجیح می‌دهند یا چیزی با حضور بیشتر؟ طلا را هر روز می‌پوشند یا برای لحظه‌های خاص نگه می‌دارند؟ پاسخ شما را از هر فهرست ترندی دورتر می‌برد.
             </p>
 
             <h2
               id="gold-guide"
-              className="mt-14 scroll-mt-24 font-serif text-4xl uppercase leading-tight tracking-[-0.02em] text-ink sm:text-5xl"
+              className="mt-14 scroll-mt-24 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl"
             >
-              Gold is a language of its own.
+              طلا زبانی خاص خود دارد.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              Yellow gold has a warmth that feels instantly familiar. It can be
-              polished to a soft glow or left with a gentle texture, making it
-              as easy to wear with tailoring as it is with a simple dress. When
-              choosing gold jewelry as a gift, consider the finish as much as
-              the karat.
+              طلای زرد گرمایی دارد که بلافاصله آشنا حس می‌شود. می‌توان آن را به درخشش نرم صیقل داد یا با بافتی ملایم رها کرد؛ با کت‌وشلوار و لباس ساده به یک اندازه پوشیدنی است. هنگام انتخاب زیور طلای هدیه، به پرداخت به اندازه عیار توجه کنید.
             </p>
 
             <div className="my-10 border-y border-line py-8">
-              <blockquote className="font-serif text-3xl leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
-                “A meaningful gift is not about having the most. It is about
-                choosing the right something.”
+              <blockquote className="font-serif text-3xl leading-[1.35] text-ink sm:text-4xl">
+                «هدیه معنادار درباره داشتنِ بیشتر نیست؛ درباره انتخابِ درست است.»
               </blockquote>
-              <p className="mt-4 text-[0.62rem] uppercase tracking-[0.18em] text-champagne-dark">
-                The GOLDORA perspective
+              <p className="mt-4 text-[0.62rem] text-champagne-dark">
+                نگاه GOLDORA
               </p>
             </div>
 
-            <h2 className="font-serif text-4xl uppercase leading-tight tracking-[-0.02em] text-ink sm:text-5xl">
-              A little gold guide.
+            <h2 className="font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              راهنمای کوچک طلا.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              Karat refers to the purity of the gold. For fine jewelry, 18k is a
-              rich, luxurious choice, while 14k offers a durable option for
-              everyday wear. If you are unsure, a classic gold chain necklace or
-              a simple pair of gold earrings is an approachable place to begin.
+              عیار به خلوص طلا اشاره دارد. برای زیور ظریف، ۱۸ عیار انتخابی غنی و لوکس است و ۱۴ عیار گزینه‌ای بادوام برای استفاده روزمره فراهم می‌کند. اگر مطمئن نیستید، گردنبند زنجیری طلای کلاسیک یا جفت گوشواره طلای ساده نقطه شروع مناسبی است.
             </p>
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
               {[
                 [
                   "18k",
-                  "Rich color",
-                  "A luxurious choice for statement pieces and special occasions.",
+                  "رنگ غنی",
+                  "انتخابی لوکس برای قطعات شاخص و مناسبت‌های خاص.",
                 ],
                 [
                   "14k",
-                  "Everyday durability",
-                  "A practical option for a piece worn often.",
+                  "دوام روزمره",
+                  "گزینه‌ای کاربردی برای قطعه‌ای که زیاد می‌پوشید.",
                 ],
                 [
                   "9k",
-                  "Understated value",
-                  "A lighter gold tone for a subtle everyday accent.",
+                  "ارزش ظریف",
+                  "رنگ طلای روشن‌تر برای جزئیات ظریف روزمره.",
                 ],
               ].map(([karat, title, text]) => (
                 <div key={karat} className="border-t border-champagne/50 pt-5">
-                  <p className="font-serif text-3xl text-champagne-dark">
+                  <p dir="ltr" className="font-serif text-3xl text-champagne-dark">
                     {karat}
                   </p>
                   <h3 className="mt-2 font-serif text-xl text-ink">{title}</h3>
@@ -161,107 +147,96 @@ export default function GiftGuidePage() {
               ))}
             </div>
 
-            <h2 className="mt-14 font-serif text-4xl uppercase leading-tight tracking-[-0.02em] text-ink sm:text-5xl">
-              Choose a feeling.
+            <h2 className="mt-14 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              یک حس را انتخاب کنید.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              A gold ring can feel like a promise. A pendant can feel like a
-              keepsake. Earrings can be the quiet confidence someone wears every
-              day. Think about the moment you want the piece to accompany, then
-              look for a shape that complements it.
+              انگشتر طلا می‌تواند مثل وعده باشد. آویز می‌تواند یادبود باشد. گوشواره می‌تواند نشانه‌ای آرام و شخصی باشد که هر روز همراه اوست. لحظه‌ای را تصور کنید که می‌خواهید قطعه همراهتان باشد، سپس فرمی را بیابید که آن را کامل کند.
             </p>
             <ul className="mt-7 space-y-4 text-sm leading-7 text-muted-dark">
               <li className="flex gap-4">
-                <span className="text-champagne-dark">01</span>
+                <span className="text-champagne-dark">۰۱</span>
                 <span>
                   <strong className="font-medium text-ink">
-                    For everyday ease:
+                    برای راحتی روزمره:
                   </strong>{" "}
-                  a fine Serein Bar Necklace or a pair of Nœud Knot Earrings.
+                  گردنبند میله‌ای سرین یا جفت گوشواره گره نود.
                 </span>
               </li>
               <li className="flex gap-4">
-                <span className="text-champagne-dark">02</span>
+                <span className="text-champagne-dark">۰۲</span>
                 <span>
                   <strong className="font-medium text-ink">
-                    For a special occasion:
+                    برای مناسبت خاص:
                   </strong>{" "}
-                  the sculptural Verdant Oval Pendant or Perle Drop Earrings.
+                  آویز بیضی وردنت یا گوشواره آویز پرل.
                 </span>
               </li>
               <li className="flex gap-4">
-                <span className="text-champagne-dark">03</span>
+                <span className="text-champagne-dark">۰۳</span>
                 <span>
                   <strong className="font-medium text-ink">
-                    For a personal gesture:
+                    برای ژست شخصی:
                   </strong>{" "}
-                  a piece from the bespoke atelier, shaped around a detail that
-                  matters to them.
+                  قطعه‌ای از آتلیه اختصاصی، شکل‌گرفته حول جزئیات مهم برای شما.
                 </span>
               </li>
             </ul>
             <div className="mt-8 flex flex-wrap gap-6">
               <ArrowLink href="/collection/necklaces">
-                Explore necklaces
+                کشف گردنبندها
               </ArrowLink>
-              <ArrowLink href="/collection/earrings">Explore earrings</ArrowLink>
+              <ArrowLink href="/collection/earrings">کشف گوشواره‌ها</ArrowLink>
             </div>
 
             <h2
               id="care"
-              className="mt-14 scroll-mt-24 font-serif text-4xl uppercase leading-tight tracking-[-0.02em] text-ink sm:text-5xl"
+              className="mt-14 scroll-mt-24 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl"
             >
-              Keep it close, keep it glowing.
+              نزدیک نگه دارید، درخشان نگه دارید.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              Gold jewelry is made to be lived in. Store each piece separately
-              in a soft pouch or jewelry box, keep it away from perfume and
-              household cleaners, and give it a gentle polish with a soft,
-              lint-free cloth. A little care goes a long way toward preserving
-              the finish.
+              زیور طلا برای زندگی ساخته شده است. هر قطعه را جداگانه در کیسه نرم یا جعبه زیور نگه دارید، دور از عطر و پاک‌کننده‌های خانگی، و با پارچه نرم بدون پرز به‌آرامی صیقل دهید. مراقبت کوچک، راه زیادی برای حفظ درخشش قطعه است.
             </p>
             <p className="mt-5 text-base leading-8 text-muted-dark">
-              If a piece is meant to be worn every day, choose a comfortable
-              clasp and a proportion that feels natural to them. The most
-              beautiful gift is one they will not want to take off.
+              اگر قطعه را هر روز استفاده می‌کنید، قفل راحت و تناسبی را انتخاب کنید که پوشیدن آن طبیعی باشد. زیباترین هدیه آن است که هر روز همراه او بماند.
             </p>
 
-            <h2 className="mt-14 font-serif text-4xl uppercase leading-tight tracking-[-0.02em] text-ink sm:text-5xl">
-              The GOLDORA edit.
+            <h2 className="mt-14 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+              برگزیده GOLDORA
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-dark">
-              For a gift with a little more story, discover the{" "}
+              برای هدیه‌ای با داستان بیشتر،{" "}
               <Link
                 href={`/product/${featuredGiftProduct.slug}`}
                 className="inline-flex min-h-11 items-center text-ink underline decoration-champagne/60 underline-offset-4 transition-colors hover:text-champagne-dark"
               >
                 {featuredGiftProduct.name}
               </Link>
-              , or explore the full collection to find a piece that feels like
-              them.
+              ، یا کل مجموعه را کاوش کنید تا قطعه‌ای شبیه آن بیابید.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/collection" className="btn btn-primary">
-                <span>Shop the collection</span>
+                <span>خرید از مجموعه</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link href="/customize" className="btn btn-secondary">
-                <span>Create something personal</span>
+                <span>چیزی شخصی بسازید</span>
               </Link>
             </div>
           </div>
 
           <aside className="h-fit border border-line bg-cream/55 p-7 lg:sticky lg:top-24">
-            <p className="eyebrow text-champagne-dark">The short version</p>
+            <p className="eyebrow text-champagne-dark">نسخه کوتاه</p>
             <ul className="mt-5 space-y-4 text-xs leading-6 text-muted-dark">
-              <li>Choose a style that matches their everyday wardrobe.</li>
-              <li>Consider 18k for richness, or 14k for daily wear.</li>
-              <li>Look for a comfortable clasp and a finish they love.</li>
-              <li>Make it personal with a detail only they would choose.</li>
+              <li>استایلی را انتخاب کنید که با کمد روزمره شما هماهنگ باشد.</li>
+              <li>برای جلوه بیشتر، طلای ۱۸ عیار و برای استفاده روزمره، طلای ۱۴ عیار را انتخاب کنید.</li>
+              <li>قفل راحت و پرداخت موردپسند خود را انتخاب کنید.</li>
+              <li>با جزئیاتی که فقط برای شما معنا دارد، آن را شخصی کنید.</li>
             </ul>
             <div className="mt-7 border-t border-line pt-6">
               <Link href="/collection" className="btn btn-primary w-full">
-                <span>Find their piece</span>
+                <span>قطعه موردعلاقه را بیابید</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

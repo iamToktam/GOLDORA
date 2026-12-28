@@ -14,7 +14,7 @@ export function NameNecklaceArtwork({
   const chainStyle = getChainStyle(chain);
   const gradientId = `${idPrefix}-chain-gold`;
   const hasName = Boolean(name.trim());
-  const displayName = (hasName ? name.trim() : "YOUR NAME").toUpperCase();
+  const displayName = (hasName ? name.trim() : "نام شما").toUpperCase();
   const fontSize = !hasName
     ? 18
     : displayName.length > 9
@@ -63,7 +63,7 @@ export function NameNecklaceArtwork({
           fontFamily={font.family}
           fontSize={fontSize}
           fontWeight="500"
-          letterSpacing="1"
+          letterSpacing="0"
           textLength={textLength}
           lengthAdjust="spacingAndGlyphs"
         >
@@ -87,7 +87,7 @@ export default function NameNecklacePreview({
       viewBox="0 0 640 500"
       className="h-auto w-full"
       role="img"
-      aria-label={`Live name necklace preview${name.trim() ? ` for ${name.trim()}` : ""}`}
+      aria-label={`پیش‌نمایش تعاملی گردنبند اسمی${name.trim() ? ` برای ${name.trim()}` : ""}`}
     >
       <rect width="640" height="500" fill="#f1eadf" />
       <NameNecklaceArtwork
@@ -98,8 +98,8 @@ export default function NameNecklacePreview({
         gold={gold}
         idPrefix={idPrefix}
       />
-      <text x="32" y="34" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="2">
-        LIVE 2D PREVIEW
+      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+        پیش‌نمایش تعاملی دوبعدی
       </text>
       <text x="320" y="480" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
         {plate.name} · {font.name} · {gold.name}

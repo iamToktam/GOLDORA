@@ -24,13 +24,13 @@ export default function ProductCard({ product, priority = false, sizes }) {
         </div>
 
         <div className="mt-4">
-          <h3 className="font-serif text-base uppercase leading-[1.2] tracking-[0.03em] text-ink transition-colors group-hover:text-champagne-dark sm:text-lg">
+          <h3 className="font-serif text-base leading-[1.35] text-ink transition-colors group-hover:text-champagne-dark sm:text-lg">
             {product.name}
           </h3>
           <p className="mt-1 text-[0.7rem] leading-5 text-muted">
             {product.material}
           </p>
-          <p className="mt-1.5 font-serif text-base font-medium tracking-wide text-ink sm:text-lg">
+          <p className="mt-1.5 font-serif text-base font-medium text-ink sm:text-lg">
             {formatPrice(product.price)}
           </p>
         </div>

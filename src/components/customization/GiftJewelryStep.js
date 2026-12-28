@@ -21,7 +21,7 @@ function NecklaceIcon() {
       <path d="M-27-25C-27 18 27 18 27-25" fill="none" stroke="#a78657" strokeWidth="3" strokeLinecap="round" />
       <g transform="translate(0 20) scale(0.28)">
         <PendantShape shape="rectangle" color="#c3a36d" />
-        <text x="0" y="7" textAnchor="middle" fill="#1f211d" fontFamily="Georgia, serif" fontSize="22">NAME</text>
+        <text x="0" y="7" textAnchor="middle" fill="#1f211d" fontFamily="Georgia, serif" fontSize="22">نام</text>
       </g>
     </svg>
   );
@@ -32,7 +32,7 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
   const jewelryPrice = isNecklace ? getNecklacePrice(necklace) : getBraceletPrice(bracelet);
   const jewelryDetails = isNecklace
     ? `${necklace.chain.name} · ${necklace.plate.name}${necklace.name.trim() ? ` · ${necklace.name.trim()}` : ""}`
-    : `${bracelet.chain.name} · ${bracelet.charms.length ? bracelet.charms.map(getCharmName).join(", ") : "No charms yet"}`;
+    : `${bracelet.chain.name} · ${bracelet.charms.length ? bracelet.charms.map(getCharmName).join(", ") : "هنوز آویزی نیست"}`;
 
   return (
     <div>
@@ -44,9 +44,9 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
           className={`border bg-ivory p-5 text-center ${!isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
         >
           <BraceletIcon />
-          <span className="mt-3 block font-serif text-2xl text-ink">Bracelet</span>
-          <span className="mt-1 block text-xs text-muted-dark">Your customized bracelet · {formatPrice(getBraceletPrice(bracelet))}</span>
-          {!isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne-dark">Selected</span> : null}
+          <span className="mt-3 block font-serif text-2xl text-ink">دستبند</span>
+          <span className="mt-1 block text-xs text-muted-dark">دستبند شخصی‌سازی‌شده شما · {formatPrice(getBraceletPrice(bracelet))}</span>
+          {!isNecklace ? <span className="mt-3 block text-[0.58rem] text-champagne-dark">انتخاب‌شده</span> : null}
         </button>
         <button
           type="button"
@@ -55,28 +55,28 @@ export default function GiftJewelryStep({ gift, bracelet, necklace, dispatch }) 
           className={`border bg-ivory p-5 text-center ${isNecklace ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
         >
           <NecklaceIcon />
-          <span className="mt-3 block font-serif text-2xl text-ink">Name necklace</span>
-          <span className="mt-1 block text-xs text-muted-dark">Your customized necklace · {formatPrice(getNecklacePrice(necklace))}</span>
-          {isNecklace ? <span className="mt-3 block text-[0.58rem] uppercase tracking-[0.16em] text-champagne-dark">Selected</span> : null}
+          <span className="mt-3 block font-serif text-2xl text-ink">گردنبند اسمی</span>
+          <span className="mt-1 block text-xs text-muted-dark">گردنبند شخصی‌سازی‌شده شما · {formatPrice(getNecklacePrice(necklace))}</span>
+          {isNecklace ? <span className="mt-3 block text-[0.58rem] text-champagne-dark">انتخاب‌شده</span> : null}
         </button>
       </div>
 
       <div className="soft-panel mt-6 p-5">
-        <p className="eyebrow text-champagne-dark">Current design</p>
-        <p className="mt-3 font-serif text-2xl text-ink">{isNecklace ? "Name Necklace" : "Bracelet"}</p>
+        <p className="eyebrow text-champagne-dark">طراحی فعلی</p>
+        <p className="mt-3 font-serif text-2xl text-ink">{isNecklace ? "گردنبند اسمی" : "دستبند"}</p>
         <p className="mt-2 text-sm leading-6 text-muted-dark">{jewelryDetails}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-          <span className="text-xs text-muted-dark">Jewelry subtotal <strong className="ml-2 font-normal text-ink">{formatPrice(jewelryPrice)}</strong></span>
+          <span className="text-xs text-muted-dark">مجموع زیور <strong className="ms-2 font-normal text-ink">{formatPrice(jewelryPrice)}</strong></span>
           <Link
             href={isNecklace ? "/customize/name-necklace" : "/customize/bracelet"}
-            className="inline-flex min-h-11 items-center border-b border-champagne/60 pb-1 text-[0.62rem] uppercase tracking-[0.16em] text-ink transition-colors hover:text-champagne-dark"
+            className="inline-flex min-h-11 items-center border-b border-champagne/60 pb-1 text-[0.62rem] text-ink transition-colors hover:text-champagne-dark"
           >
-            Edit {isNecklace ? "name necklace" : "bracelet"} design
+            ویرایش {isNecklace ? "گردنبند اسمی" : "دستبند"} طراحی
           </Link>
         </div>
       </div>
       <p className="mt-4 text-xs leading-5 text-muted-dark">
-        Your existing customization carries into this gift flow. Use the edit link to change its chain, charms, or pendant details.
+        شخصی‌سازی موجود به این جریان هدیه منتقل می‌شود. برای تغییر زنجیر، آویز یا جزئیات آویز از پیوند ویرایش استفاده کنید.
       </p>
     </div>
   );

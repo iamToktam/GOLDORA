@@ -3,20 +3,20 @@ import NameNecklaceDesigner from "@/components/customization/NameNecklaceDesigne
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Name Necklace Designer",
+  title: "طراح گردنبند اسمی",
   description:
-    "Create a personalized GOLDORA name necklace with a choice of chain, pendant plate, font, and gold finish, plus a live 2D preview.",
+    "گردنبند اسمی شخصی GOLDORA را با انتخاب زنجیر، قاب آویز، فونت و پرداخت طلا بسازید و پیش‌نمایش تعاملی دوبعدی را ببینید.",
   path: "/customize/name-necklace",
   image: "/images/necklace-aurelia.webp",
-  imageAlt: "Gold pendant necklace inspired by the GOLDORA name necklace designer",
+  imageAlt: "گردنبند آویز طلا، الهام‌گرفته از طراح گردنبند اسمی GOLDORA",
 });
 
 export default function NameNecklaceDesignerPage() {
   return (
     <DesignerShell
-      eyebrow="The GOLDORA atelier · Live designer"
-      title="Name it in gold."
-      description="Make a necklace personal with your name, a pendant shape, and a finish that feels like you. Your preview and estimated price update as you design."
+      eyebrow="آتلیه GOLDORA · طراح تعاملی"
+      title="نامتان را در طلا بنویسید."
+      description="گردنبند را با نام، شکل آویز و پرداخت دلخواه شخصی کنید. پیش‌نمایش و قیمت برآوردی همزمان با طراحی به‌روز می‌شوند."
     >
       <NameNecklaceDesigner />
     </DesignerShell>

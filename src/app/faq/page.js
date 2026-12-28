@@ -7,73 +7,74 @@ import {
   ChevronDownIcon,
   SearchIcon,
 } from "@/components/Icons";
+import { formatNumber } from "@/lib/format";
 
 const categories = [
-  { id: "all", label: "All" },
-  { id: "craft", label: "18k Gold" },
-  { id: "atelier", label: "Bespoke" },
-  { id: "shipping", label: "Shipping" },
-  { id: "care", label: "Care" },
+  { id: "all", label: "همه" },
+  { id: "craft", label: "طلای ۱۸ عیار" },
+  { id: "atelier", label: "سفارش اختصاصی" },
+  { id: "shipping", label: "ارسال" },
+  { id: "care", label: "نگهداری" },
 ];
 
 const faqGroups = [
   {
     id: "craft",
-    title: "18k Gold & Craftsmanship",
+    title: "طلای ۱۸ عیار و هنر ساخت",
     items: [
       {
-        question: "Are all GOLDORA pieces crafted from solid 18k gold?",
+        question: "آیا همه قطعات GOLDORA از طلای توپر ۱۸ عیار ساخته شده‌اند؟",
         answer:
-          "Yes. Every GOLDORA piece is forged from solid recycled 18k yellow gold—never vermeil, plated, or hollow—so it retains its warm radiance through daily wear and water exposure.",
+          "بله. هر قطعه GOLDORA از طلای زرد بازیافتی توپر ۱۸ عیار ساخته می‌شود—هرگز ورمی، آبکاری یا توخالی نیست—بنابراین گرمای خود را در استفاده روزمره و تماس با آب حفظ می‌کند.",
       },
       {
-        question: "Are your gemstones ethically sourced?",
+        question: "آیا سنگ‌های شما از منابع اخلاقی تأمین می‌شوند؟",
         answer:
-          "All natural emeralds, pearls, and diamonds are sourced from certified, conflict-free partners with full provenance documentation available upon request.",
+          "همه زمردها، مرواریدها و الماس‌های طبیعی از شرکای گواهی‌شده و بدون تعارض تأمین می‌شوند و مدارک کامل منشأ در صورت درخواست در دسترس است.",
       },
     ],
   },
   {
     id: "atelier",
-    title: "Bespoke Atelier & Sizing",
+    title: "آتلیه اختصاصی و سایزبندی",
     items: [
       {
         question:
-          "How long does bespoke engraving or Bracelet Designer creation take?",
+          "حکاکی اختصاصی یا ساخت با طراح دستبند چه مدت طول می‌کشد؟",
         answer:
-          "Custom-engraved name necklaces and bespoke bracelets are handcrafted to order in 7 to 10 business days before insured courier dispatch.",
+          "گردنبندهای اسمی حکاکی‌شده و دستبندهای اختصاصی در ۷ تا ۱۰ روز کاری به‌صورت دستی ساخته و سپس با پیک بیمه‌شده ارسال می‌شوند.",
       },
       {
-        question: "Can I request a custom chain length or ring half-size?",
+        question: "می‌توانم طول زنجیر یا نیم‌سایز انگشتر سفارشی بخواهم؟",
         answer:
-          "Yes. Note your preferred millimeter length or quarter/half ring size in the Atelier notes at checkout, or reach out to our concierge prior to ordering.",
+          "بله. طول میلی‌متری یا ربع/نیم‌سایز انگشتر موردنظر را در یادداشت‌های آتلیه هنگام پرداخت بنویسید یا پیش از سفارش با پشتیبانی تماس بگیرید.",
       },
     ],
   },
   {
     id: "shipping",
-    title: "Shipping, Packaging & Returns",
+    title: "ارسال، بسته‌بندی و بازگرداندن",
     items: [
       {
-        question: "Is my order insured during transit?",
+        question: "آیا سفارش من در مسیر بیمه است؟",
         answer:
-          "Every shipment is fully insured from our atelier to your doorstep and requires a signature upon delivery.",
+          "هر ارسال از آتلیه تا درب منزل کاملاً بیمه است و هنگام تحویل امضا لازم دارد.",
       },
       {
-        question: "What is your return and exchange policy?",
+        question: "سیاست بازگرداندن و تعویض چیست؟",
         answer:
-          "Unworn collection pieces in their original linen presentation box may be returned or exchanged within 30 days. Custom-engraved bespoke pieces are final sale.",
+          "قطعات مجموعه استفاده‌نشده در جعبه کتان اصلی تا ۳۰ روز قابل بازگرداندن یا تعویض‌اند. قطعات سفارش اختصاصی حکاکی‌شده فروش نهایی‌اند.",
       },
     ],
   },
   {
     id: "care",
-    title: "Jewelry Care & Lifetime Service",
+    title: "نگهداری زیور و خدمات مادام‌العمر",
     items: [
       {
-        question: "How should I clean and store my 18k gold jewelry?",
+        question: "زیور طلای ۱۸ عیار را چگونه تمیز و نگهداری کنم؟",
         answer:
-          "Gently soak in warm water with a drop of mild soap, rinse, and pat dry with the soft microfiber cloth included in your GOLDORA box. Store each piece separately in its suede pouch.",
+          "به‌آرامی در آب گرم با یک قطره صابون ملایم بخیسانید، بشویید و با پارچه میکروفیبر نرم و بدون پرز خشک کنید. هر قطعه را جداگانه در کیسه سوئد نگه دارید.",
       },
     ],
   },
@@ -96,7 +97,7 @@ function FaqItem({ item, initiallyOpen = false }) {
         <span>{item.question}</span>
         <ChevronDownIcon className="h-4 w-4 shrink-0 text-champagne-dark transition-transform duration-200 group-open:rotate-180" />
       </summary>
-      <div id={answerId} className="pr-8 pt-4">
+      <div id={answerId} className="pe-8 pt-4">
         <p className="text-sm leading-7 text-muted-dark">{item.answer}</p>
       </div>
     </details>
@@ -130,13 +131,12 @@ export default function FaqPage() {
     <main className="bg-ivory">
       <section className="border-b border-line bg-travertine">
         <div className="shell py-20 text-center sm:py-24 lg:py-28">
-          <p className="eyebrow text-champagne-dark">Client Care · Answers</p>
-          <h1 className="mt-6 font-serif text-5xl uppercase leading-[0.95] tracking-[-0.035em] text-ink sm:text-7xl lg:text-[6.5rem]">
-            Frequently Asked
+          <p className="eyebrow text-champagne-dark">خدمات مشتریان · پاسخ‌ها</p>
+          <h1 className="mt-6 font-serif text-5xl leading-[1.35] text-ink sm:text-7xl lg:text-[6.5rem]">
+            پرسش‌های متداول
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-dark sm:text-lg">
-            Everything you need to know about our solid 18k gold, bespoke
-            atelier timelines, insured delivery, and lifetime care.
+            هر آنچه باید درباره طلای توپر ۱۸ عیار، زمان ساخت اختصاصی آتلیه، ارسال بیمه‌شده و نگهداری مادام‌العمر بدانید.
           </p>
         </div>
       </section>
@@ -146,25 +146,25 @@ export default function FaqPage() {
           <div className="flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-center md:justify-between">
             <div className="w-full md:max-w-sm">
               <label htmlFor="faq-search" className="sr-only">
-                Search questions
+                جست‌وجوی پرسش‌ها
               </label>
               <div className="relative flex items-center">
-                <SearchIcon className="pointer-events-none absolute left-4 h-4 w-4 text-muted-dark" />
+                <SearchIcon className="pointer-events-none absolute start-4 h-4 w-4 text-muted-dark" />
                 <input
                   id="faq-search"
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search questions..."
+                  placeholder="جست‌وجوی پرسش‌ها..."
                   aria-controls="faq-results"
-                  className="min-h-12 w-full rounded border border-line bg-ivory py-3 pl-11 pr-4 text-sm text-ink placeholder:text-muted-dark focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark"
+                  className="min-h-12 w-full rounded border border-line bg-ivory py-3 ps-11 pe-4 text-sm text-ink placeholder:text-muted-dark focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark"
                 />
               </div>
             </div>
 
             <div
               role="group"
-              aria-label="FAQ categories"
+              aria-label="دسته‌بندی پرسش‌ها"
               className="flex flex-wrap items-center gap-2"
             >
               {categories.map((category) => {
@@ -177,11 +177,11 @@ export default function FaqPage() {
                     aria-pressed={active}
                     aria-controls="faq-results"
                     onClick={() => setActiveCategory(category.id)}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.12em] transition-colors ${
-                      active
-                        ? "bg-ink text-ivory"
-                        : "bg-cream/50 text-muted-dark hover:text-ink"
-                    }`}
+                    className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.65rem] font-medium transition-colors ${
+ active
+ ? "bg-ink text-ivory"
+ : "bg-cream/50 text-muted-dark hover:text-ink"
+ }`}
                   >
                     {category.label}
                   </button>
@@ -191,7 +191,7 @@ export default function FaqPage() {
           </div>
 
           <p className="mt-5 text-xs text-muted-dark" aria-live="polite">
-            {visibleCount} {visibleCount === 1 ? "question" : "questions"}
+            {formatNumber(visibleCount)} {visibleCount === 1 ? "پرسش" : "پرسش‌ها"}
           </p>
 
           <div id="faq-results" className="mt-8 flex flex-col gap-12">
@@ -205,7 +205,7 @@ export default function FaqPage() {
                 >
                   <h2
                     id={`faq-group-${group.id}`}
-                    className="mb-4 font-serif text-2xl uppercase text-champagne-dark"
+                    className="mb-4 font-serif text-2xl text-champagne-dark"
                   >
                     {group.title}
                   </h2>
@@ -225,7 +225,7 @@ export default function FaqPage() {
                 role="status"
                 className="rounded-lg border border-line bg-cream/40 p-8 text-center text-sm text-muted-dark"
               >
-                No questions match your search. Try another keyword or category.
+                هیچ پرسشی با جست‌وجوی شما مطابقت ندارد. کلیدواژه یا دسته دیگری را امتحان کنید.
               </p>
             )}
           </div>
@@ -233,21 +233,20 @@ export default function FaqPage() {
           <div className="mt-16 flex flex-col gap-6 rounded-lg border border-line bg-cream/40 p-8 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="eyebrow text-champagne-dark">
-                Personal Assistance
+                پشتیبانی شخصی
               </p>
-              <h2 className="mt-3 font-serif text-2xl uppercase text-ink">
-                Still have a question?
+              <h2 className="mt-3 font-serif text-2xl text-ink">
+                هنوز پرسشی دارید؟
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-dark">
-                Our jewelry specialists are happy to assist with sizing,
-                gifting, or bespoke commissions.
+                متخصصان زیور ما برای سایزبندی، هدیه یا سفارش اختصاصی آماده کمک هستند.
               </p>
             </div>
             <Link
               href="/contact"
               className="btn btn-primary shrink-0"
             >
-              <span>Contact concierge</span>
+              <span>تماس با پشتیبانی</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

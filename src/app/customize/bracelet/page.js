@@ -3,20 +3,20 @@ import DesignerShell from "@/components/customization/DesignerShell";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Bracelet Designer",
+  title: "طراح دستبند",
   description:
-    "Design a GOLDORA bracelet online: choose a chain, add and reorder charms, and see a live 2D preview with demo pricing.",
+    "دستبند GOLDORA را آنلاین طراحی کنید: زنجیر انتخاب کنید، آویزها را اضافه و جابه‌جا کنید و پیش‌نمایش تعاملی دوبعدی را با قیمت نمایشی ببینید.",
   path: "/customize/bracelet",
   image: "/images/bracelet-serene.webp",
-  imageAlt: "Fine gold bracelet used as inspiration for the GOLDORA bracelet designer",
+  imageAlt: "دستبند طلای ظریف، الهام‌بخش طراح دستبند GOLDORA",
 });
 
 export default function BraceletDesignerPage() {
   return (
     <DesignerShell
-      eyebrow="The GOLDORA atelier · Live designer"
-      title="Design your bracelet."
-      description="Choose a chain, add charms in the order you love, and watch your piece take shape. Every selection updates the preview and demo price instantly."
+      eyebrow="آتلیه GOLDORA · طراح تعاملی"
+      title="دستبند خود را طراحی کنید."
+      description="زنجیر انتخاب کنید، آویزها را به ترتیب دلخواه بیفزایید و شکل قطعه را ببینید. هر انتخاب، پیش‌نمایش و قیمت نمایشی را فوراً به‌روز می‌کند."
     >
       <BraceletDesigner />
     </DesignerShell>

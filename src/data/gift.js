@@ -3,20 +3,20 @@ import { fontStyles } from "./customization.js";
 export const giftBoxStyles = [
   {
     id: "classic",
-    name: "Classic Box",
-    description: "A structured keepsake box with a fitted lid.",
+    name: "جعبه کلاسیک",
+    description: "جعبه یادبود ساختاریافته با درب دقیق.",
     price: 60,
   },
   {
     id: "velvet",
-    name: "Velvet Tray",
-    description: "A soft-lined tray for a delicate presentation.",
+    name: "سینی مخملی",
+    description: "سینی با آستر نرم برای ارائه ظریف.",
     price: 85,
   },
   {
     id: "ribbon",
-    name: "Ribbon Box",
-    description: "A traditional box finished with a silk ribbon.",
+    name: "جعبه روبانی",
+    description: "جعبه سنتی با روبان ابریشمی.",
     price: 75,
   },
 ];
@@ -24,7 +24,7 @@ export const giftBoxStyles = [
 export const giftBoxColors = [
   {
     id: "ivory",
-    name: "Ivory",
+    name: "عاجی",
     value: "#e7dcc9",
     interiorValue: "#f6efe5",
     textValue: "#20221f",
@@ -32,7 +32,7 @@ export const giftBoxColors = [
   },
   {
     id: "champagne",
-    name: "Champagne",
+    name: "شامپاین",
     value: "#c5a46a",
     interiorValue: "#e7d4ae",
     textValue: "#20221f",
@@ -40,7 +40,7 @@ export const giftBoxColors = [
   },
   {
     id: "blush",
-    name: "Blush",
+    name: "بلش",
     value: "#d5b09e",
     interiorValue: "#eed8cc",
     textValue: "#20221f",
@@ -48,7 +48,7 @@ export const giftBoxColors = [
   },
   {
     id: "ink",
-    name: "Ink",
+    name: "مرکبی",
     value: "#292c28",
     interiorValue: "#3d403a",
     textValue: "#faf8f3",
@@ -59,7 +59,7 @@ export const giftBoxColors = [
 export const giftCardStyles = [
   {
     id: "classic",
-    name: "Classic Ivory",
+    name: "عاجی کلاسیک",
     value: "#faf8f3",
     textValue: "#20221f",
     accentValue: "#b28e52",
@@ -67,7 +67,7 @@ export const giftCardStyles = [
   },
   {
     id: "champagne",
-    name: "Champagne",
+    name: "شامپاین",
     value: "#e4d3b3",
     textValue: "#20221f",
     accentValue: "#8c6b3c",
@@ -75,7 +75,7 @@ export const giftCardStyles = [
   },
   {
     id: "ink",
-    name: "Ink",
+    name: "مرکبی",
     value: "#292c28",
     textValue: "#faf8f3",
     accentValue: "#c5a46a",
@@ -84,11 +84,11 @@ export const giftCardStyles = [
 ];
 
 export const giftSteps = [
-  { id: "jewelry", label: "Jewelry", title: "Choose your jewelry" },
-  { id: "box", label: "Gift box", title: "Choose the presentation" },
-  { id: "engraving", label: "Engraving", title: "Make the lid personal" },
-  { id: "card", label: "Gift card", title: "Add a personal note" },
-  { id: "review", label: "Review", title: "Your gift, complete" },
+  { id: "jewelry", label: "زیور", title: "زیور خود را انتخاب کنید" },
+  { id: "box", label: "جعبه هدیه", title: "ارائه را انتخاب کنید" },
+  { id: "engraving", label: "حکاکی", title: "درب را شخصی کنید" },
+  { id: "card", label: "کارت هدیه", title: "یادداشت شخصی بیفزایید" },
+  { id: "review", label: "بررسی", title: "هدیه شما کامل است" },
 ];
 
 export const engravingStyles = fontStyles;

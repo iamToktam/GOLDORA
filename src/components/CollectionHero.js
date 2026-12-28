@@ -22,7 +22,7 @@ export default function CollectionHero({
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">{eyebrow}</p>
           </div>
-          <h1 className="mt-6 max-w-xl font-serif text-5xl uppercase leading-[0.94] tracking-[-0.025em] text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-xl font-serif text-5xl leading-[1.35] text-ink sm:text-6xl lg:text-7xl">
             {title}
           </h1>
           <p className="mt-6 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
@@ -42,7 +42,7 @@ export default function CollectionHero({
           />
         ) : (
           <div
-            className={`relative w-full overflow-hidden rounded-tl-[100px] bg-cream sm:rounded-tl-[160px] lg:rounded-tl-[200px] ${imageAspect}`}
+            className={`relative w-full overflow-hidden rounded-ss-[100px] bg-cream sm:rounded-ss-[160px] lg:rounded-ss-[200px] ${imageAspect}`}
           >
             <Image
               src={image}

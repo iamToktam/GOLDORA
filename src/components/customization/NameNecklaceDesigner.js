@@ -8,7 +8,7 @@ import {
   plateShapes,
 } from "@/data/customization";
 import { getNecklacePrice } from "@/lib/customization";
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice } from "@/lib/format";
 import ChainSelector from "./ChainSelector";
 import NameNecklacePreview from "./NameNecklacePreview";
 import PackageGiftButton from "./PackageGiftButton";
@@ -27,12 +27,12 @@ export default function NameNecklaceDesigner() {
           options={necklaceChains}
           selected={state.chain}
           onChange={(chain) => dispatch({ type: "selectChain", chain })}
-          legend="1 · Choose your necklace chain"
+          legend="۱ · زنجیر گردنبند خود را انتخاب کنید"
         />
 
         <fieldset>
-          <legend className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">
-            2 · Choose your pendant plate
+          <legend className="text-[0.65rem] font-medium text-champagne-dark">
+            ۲ · قاب آویز خود را انتخاب کنید
           </legend>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {plateShapes.map((plate) => {
@@ -50,7 +50,7 @@ export default function NameNecklaceDesigner() {
                   </svg>
                   <span className="mt-2 block font-serif text-xl text-ink">{plate.name}</span>
                   <span className="mt-1 block text-[0.62rem] text-muted-dark">{formatPrice(plate.price)}</span>
-                  {isSelected ? <span className="mt-2 block text-[0.55rem] uppercase tracking-[0.14em] text-champagne-dark">Selected</span> : null}
+                  {isSelected ? <span className="mt-2 block text-[0.55rem] text-champagne-dark">انتخاب‌شده</span> : null}
                 </button>
               );
             })}
@@ -58,8 +58,8 @@ export default function NameNecklaceDesigner() {
         </fieldset>
 
         <div>
-          <label htmlFor="necklace-name" className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">
-            3 · Name on pendant
+          <label htmlFor="necklace-name" className="text-[0.65rem] font-medium text-champagne-dark">
+            ۳ · نام روی آویز
           </label>
           <input
             id="necklace-name"
@@ -67,18 +67,18 @@ export default function NameNecklaceDesigner() {
             onChange={(event) => dispatch({ type: "setName", name: event.target.value.slice(0, 12) })}
             maxLength={12}
             autoComplete="off"
-            placeholder="e.g. Amara"
+            placeholder="مثلاً آمارا"
             aria-describedby="necklace-name-help"
             className="mt-5 min-h-12 w-full border border-line bg-ivory px-4 py-4 font-serif text-2xl text-ink placeholder:text-muted-dark focus:border-champagne"
           />
           <div className="mt-2 flex justify-between gap-4 text-xs text-muted-dark">
-            <span id="necklace-name-help">Up to 12 characters</span>
-            <span>{state.name.length}/12</span>
+            <span id="necklace-name-help">حداکثر ۱۲ کاراکتر</span>
+            <span>{formatNumber(state.name.length)}/{formatNumber(12)}</span>
           </div>
         </div>
 
         <fieldset>
-          <legend className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">4 · Choose a font</legend>
+          <legend className="text-[0.65rem] font-medium text-champagne-dark">۴ · فونت را انتخاب کنید</legend>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {fontStyles.map((font) => {
               const isSelected = state.font.id === font.id;
@@ -88,11 +88,11 @@ export default function NameNecklaceDesigner() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => dispatch({ type: "selectFont", font })}
-                  className={`border bg-ivory p-4 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+                  className={`border bg-ivory p-4 text-start ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                 >
                   <span className="block font-serif text-3xl text-ink" style={{ fontFamily: font.family }}>Aa</span>
                   <span className="mt-2 block text-xs text-ink">{font.name}</span>
-                  {isSelected ? <span className="mt-2 block text-[0.55rem] uppercase tracking-[0.14em] text-champagne-dark">Selected</span> : null}
+                  {isSelected ? <span className="mt-2 block text-[0.55rem] text-champagne-dark">انتخاب‌شده</span> : null}
                 </button>
               );
             })}
@@ -100,7 +100,7 @@ export default function NameNecklaceDesigner() {
         </fieldset>
 
         <fieldset>
-          <legend className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne-dark">5 · Choose your gold</legend>
+          <legend className="text-[0.65rem] font-medium text-champagne-dark">۵ · طلای خود را انتخاب کنید</legend>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {goldColors.map((gold) => {
               const isSelected = state.gold.id === gold.id;
@@ -110,13 +110,13 @@ export default function NameNecklaceDesigner() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => dispatch({ type: "selectGold", gold })}
-                  className={`flex items-center gap-3 border bg-ivory p-4 text-left ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
+                  className={`flex items-center gap-3 border bg-ivory p-4 text-start ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
                 >
                   <span className="h-8 w-8 shrink-0 rounded-full border border-ink/15" style={{ backgroundColor: gold.value }} />
                   <span>
                     <span className="block text-xs text-ink">{gold.name}</span>
                     <span className="mt-1 block text-[0.58rem] text-muted-dark">
-                      {gold.priceModifier ? `+ ${formatPrice(gold.priceModifier)}` : "Included"}
+                      {gold.priceModifier ? `+ ${formatPrice(gold.priceModifier)}` : "شامل"}
                     </span>
                   </span>
                 </button>
@@ -138,16 +138,16 @@ export default function NameNecklaceDesigner() {
         </div>
         <PriceSummary price={price} onReset={() => dispatch({ type: "reset" })}>
           <dl className="space-y-3 text-xs">
-            <div className="flex justify-between gap-4"><dt className="text-muted-dark">Chain</dt><dd className="text-right text-ink">{state.chain.name}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted-dark">Plate</dt><dd className="text-right text-ink">{state.plate.name}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted-dark">Name</dt><dd className="max-w-[65%] text-right text-ink">{state.name.trim() || "Not entered"}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted-dark">Font</dt><dd className="text-right text-ink">{state.font.name}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted-dark">Gold</dt><dd className="text-right text-ink">{state.gold.name}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-dark">زنجیر</dt><dd className="text-end text-ink">{state.chain.name}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-dark">قاب</dt><dd className="text-end text-ink">{state.plate.name}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-dark">نام</dt><dd className="max-w-[65%] text-end text-ink">{state.name.trim() || "وارد نشده"}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-dark">فونت</dt><dd className="text-end text-ink">{state.font.name}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-dark">طلا</dt><dd className="text-end text-ink">{state.gold.name}</dd></div>
           </dl>
           <div className="mt-4 space-y-2 border-t border-line pt-4 text-xs leading-5 text-muted-dark">
-            <p>Chain + plate: {formatPrice(state.chain.price + state.plate.price)}</p>
-            <p>Personalization: {state.name.trim() ? formatPrice(NAME_PERSONALIZATION_FEE) : "Add a name"}</p>
-            {state.gold.priceModifier > 0 ? <p>Gold finish: + {formatPrice(state.gold.priceModifier)}</p> : null}
+            <p>زنجیر + قاب: {formatPrice(state.chain.price + state.plate.price)}</p>
+            <p>شخصی‌سازی: {state.name.trim() ? formatPrice(NAME_PERSONALIZATION_FEE) : "نام بیفزایید"}</p>
+            {state.gold.priceModifier > 0 ? <p>رنگ طلا: + {formatPrice(state.gold.priceModifier)}</p> : null}
           </div>
         </PriceSummary>
         <PackageGiftButton jewelryType="name-necklace" />

@@ -4,7 +4,7 @@ import { ArrowRight } from "./Icons";
 
 export default function CategoryCard({ category, index = 0 }) {
   const href = category?.href || `/collection/${category?.slug || ""}`;
-  const title = category?.title || category?.name || "Category";
+  const title = category?.title || category?.name || "دسته‌بندی";
   const image = category?.image || "/images/necklace-main.jpeg";
   const imageAlt = category?.imageAlt || `${title} collection`;
   const subtitle = category?.subtitle || category?.countLabel || "";
@@ -27,17 +27,17 @@ export default function CategoryCard({ category, index = 0 }) {
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-5 text-ivory sm:p-6">
         <div className="flex min-w-0 flex-col gap-1">
           {subtitle ? (
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ivory/80 sm:text-[12px]">
+            <span className="text-[10px] font-medium text-ivory/80 sm:text-[12px]">
               {subtitle}
             </span>
           ) : null}
-          <h3 className="font-serif text-2xl font-normal uppercase leading-8 tracking-wide">
+          <h3 className="font-serif text-2xl font-normal leading-8">
             {title}
           </h3>
         </div>
 
         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ivory/60 text-ivory transition-colors duration-150 group-hover:bg-ivory group-hover:text-ink">
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
         </span>
       </div>
     </Link>

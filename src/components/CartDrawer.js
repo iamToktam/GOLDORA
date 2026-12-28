@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, CheckIcon, CloseIcon } from "./Icons";
 import useDrawer from "@/hooks/useDrawer";
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice, formatVariant } from "@/lib/format";
 
 export default function CartDrawer({
   open,
@@ -39,7 +39,7 @@ export default function CartDrawer({
       <button
         type="button"
         tabIndex={-1}
-        aria-label="Close shopping bag backdrop"
+        aria-label="بستن پس‌زمینه سبد خرید"
         className="absolute inset-0 bg-ink/35 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
       />
@@ -52,24 +52,24 @@ export default function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-drawer-title"
-        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink shadow-2xl"
+        className="absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-ivory text-ink shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line px-6 py-5 sm:px-8">
           <div>
-            <p className="eyebrow text-champagne-dark">Your selection</p>
+            <p className="eyebrow text-champagne-dark">انتخاب شما</p>
             <h2
               id="cart-drawer-title"
-              className="mt-1 font-serif text-2xl uppercase tracking-[0.04em] text-ink"
+              className="mt-1 font-serif text-2xl text-ink"
             >
-              Shopping Bag{" "}
-              <span className="text-base text-muted-dark">({itemCount})</span>
+              سبد خرید{" "}
+              <span className="text-base text-muted-dark">({formatNumber(itemCount)})</span>
             </h2>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
-            aria-label="Close shopping bag"
+            aria-label="بستن سبد خرید"
             onClick={onClose}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink transition-opacity hover:opacity-65"
           >
@@ -81,17 +81,16 @@ export default function CartDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <p className="font-serif text-3xl text-ink">Your bag is empty.</p>
+              <p className="font-serif text-3xl text-ink">سبد خرید شما خالی است.</p>
               <p className="mt-3 max-w-xs text-xs leading-6 text-muted-dark">
-                Explore the collection to find a fine gold piece made for your
-                everyday rituals.
+                از مجموعه بازدید کنید تا زیور طلای ظریفی برای لحظات روزمره خود بیابید.
               </p>
               <Link
                 href="/collection"
                 onClick={onClose}
                 className="btn btn-primary mt-8"
               >
-                <span>Explore Collection</span>
+                <span>دیدن مجموعه</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -122,7 +121,7 @@ export default function CartDrawer({
                         <Link
                           href={`/product/${item.slug}`}
                           onClick={onClose}
-                          className="inline-flex min-h-11 min-w-0 items-center break-words font-serif text-base uppercase leading-snug tracking-[0.03em] text-ink transition-colors hover:text-champagne-dark"
+                          className="inline-flex min-h-11 min-w-0 items-center break-words font-serif text-base leading-[1.5] text-ink transition-colors hover:text-champagne-dark"
                         >
                           {item.name}
                         </Link>
@@ -131,7 +130,7 @@ export default function CartDrawer({
                         </p>
                       </div>
                       <p className="mt-1 text-[0.7rem] text-muted-dark">
-                        {item.material} · {item.variant}
+                        {item.material} · {formatVariant(item.variant)}
                       </p>
                     </div>
 
@@ -139,7 +138,7 @@ export default function CartDrawer({
                       <div className="inline-flex items-center border border-line">
                         <button
                           type="button"
-                          aria-label={`Decrease quantity of ${item.name}`}
+                          aria-label={`کاهش تعداد ${item.name}`}
                           onClick={() =>
                             onUpdateQuantity(
                               item.slug,
@@ -155,11 +154,11 @@ export default function CartDrawer({
                           aria-live="polite"
                           className="inline-flex h-11 min-w-11 items-center justify-center px-2 text-xs text-ink"
                         >
-                          {item.quantity}
+                          {formatNumber(item.quantity)}
                         </span>
                         <button
                           type="button"
-                          aria-label={`Increase quantity of ${item.name}`}
+                          aria-label={`افزایش تعداد ${item.name}`}
                           onClick={() =>
                             onUpdateQuantity(
                               item.slug,
@@ -176,9 +175,9 @@ export default function CartDrawer({
                       <button
                         type="button"
                         onClick={() => onRemoveItem(item.slug, item.variant)}
-                        className="inline-flex min-h-11 items-center text-[0.6rem] uppercase tracking-[0.16em] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+                        className="inline-flex min-h-11 items-center text-[0.6rem] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-ink"
                       >
-                        Remove
+                        حذف
                       </button>
                     </div>
                   </div>
@@ -192,15 +191,15 @@ export default function CartDrawer({
         {items.length > 0 ? (
           <div className="border-t border-line bg-cream/55 px-6 py-6 sm:px-8">
             <div className="flex items-baseline justify-between">
-              <span className="text-[0.65rem] uppercase tracking-[0.18em] text-muted-dark">
-                Subtotal
+              <span className="text-[0.65rem] text-muted-dark">
+                جمع کل
               </span>
               <span className="font-serif text-2xl text-ink">
                 {formatPrice(subtotal)}
               </span>
             </div>
             <p className="mt-2 text-[0.68rem] text-muted-dark">
-              Complimentary insured shipping and signature keepsake packaging.
+              ارسال بیمه‌شده و بسته‌بندی یادبود GOLDORA به‌صورت رایگان.
             </p>
 
             {checkoutConfirmed ? (
@@ -212,14 +211,14 @@ export default function CartDrawer({
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-champagne-dark" />
                 <div>
                   <p className="text-xs font-medium leading-5 text-ink">
-                    Order preview confirmed — thank you for experiencing GOLDORA
+                    پیش‌نمایش سفارش — از تجربه GOLDORA سپاسگزاریم
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="mt-2 inline-flex min-h-11 items-center text-[0.6rem] uppercase tracking-[0.16em] text-champagne-dark underline underline-offset-4 hover:text-ink"
+                    className="mt-2 inline-flex min-h-11 items-center text-[0.6rem] text-champagne-dark underline underline-offset-4 hover:text-ink"
                   >
-                    Continue exploring
+                    ادامه کاوش
                   </button>
                 </div>
               </div>
@@ -229,7 +228,7 @@ export default function CartDrawer({
                 onClick={() => setCheckoutConfirmed(true)}
                 className="btn btn-primary mt-5 w-full"
               >
-                <span>Proceed to Checkout</span>
+                <span>ادامه و پرداخت</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             )}

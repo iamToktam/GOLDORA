@@ -24,8 +24,8 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Piece Not Found",
-      description: "The requested GOLDORA piece could not be found.",
+      title: "قطعه یافت نشد",
+      description: "قطعه GOLDORA درخواستی یافت نشد.",
       robots: { index: false, follow: false },
     };
   }
@@ -58,8 +58,8 @@ export default async function ProductPage({ params }) {
   ].slice(0, 3);
 
   const breadcrumbItems = [
-    { name: "Home", href: "/" },
-    { name: "Collection", href: "/collection" },
+    { name: "خانه", href: "/" },
+    { name: "مجموعه", href: "/collection" },
     { name: category.name, href: `/collection/${product.category}` },
     { name: product.name, path: `/product/${product.slug}` },
   ];
@@ -73,10 +73,10 @@ export default async function ProductPage({ params }) {
 
   const customizationLabel =
     product.category === "bracelets"
-      ? "Customize Bracelet"
+      ? "شخصی‌سازی دستبند"
       : product.category === "necklaces"
-        ? "Design a Name Necklace"
-        : "Bespoke Atelier";
+        ? "طراحی گردنبند اسمی"
+        : "آتلیه سفارش اختصاصی";
 
   return (
     <main className="bg-ivory">
@@ -98,8 +98,8 @@ export default async function ProductPage({ params }) {
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover object-center"
           />
-          <span className="absolute bottom-5 left-5 bg-ivory/90 px-3 py-2 text-[0.54rem] uppercase tracking-[0.2em] text-champagne-dark backdrop-blur-sm sm:bottom-8 sm:left-8">
-            The GOLDORA edit
+          <span className="absolute bottom-5 start-5 bg-ivory/90 px-3 py-2 text-[0.54rem] text-champagne-dark backdrop-blur-sm sm:bottom-8 sm:start-8">
+            برگزیده GOLDORA
           </span>
         </div>
 
@@ -107,15 +107,15 @@ export default async function ProductPage({ params }) {
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">
-              {category.name} · 18k Fine Gold
+              {category.name} · طلای ظریف ۱۸ عیار
             </p>
           </div>
 
-          <h1 className="mt-5 max-w-lg break-words font-serif text-4xl uppercase leading-[0.98] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-lg break-words font-serif text-4xl leading-[1.35] text-ink sm:text-5xl lg:text-6xl">
             {product.name}
           </h1>
 
-          <p className="mt-5 font-serif text-2xl tracking-wide text-ink">
+          <p className="mt-5 font-serif text-2xl text-ink">
             {formatPrice(product.price)}
           </p>
 
@@ -137,30 +137,30 @@ export default async function ProductPage({ params }) {
       <section className="border-y border-line bg-cream/45">
         <div className="shell section-space">
           <SectionHeading
-            eyebrow="The GOLDORA perspective"
-            title="Considered from every angle."
-            description="Each GOLDORA piece is presented with its material, finish, and proportions in mind—so the details are as important as the silhouette."
+            eyebrow="نگاه GOLDORA"
+            title="از هر زاویه سنجیده."
+            description="هر قطعه GOLDORA با توجه به جنس، پرداخت و تناسبات ارائه می‌شود—تا جزئیات به اندازه فرم مهم باشند."
           />
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
             {[
               [
-                "01",
-                "Warm by nature",
-                "Yellow gold brings a soft radiance to every detail.",
+                "۰۱",
+                "طبیعتاً گرم",
+                "طلای زرد درخششی نرم به هر جزئیات می‌آورد.",
               ],
               [
-                "02",
-                "Finished with care",
-                "Polish, texture, and proportion are balanced by hand.",
+                "۰۲",
+                "با دقت پرداخت شده",
+                "صیقل، بافت و تناسب به دست متعادل شده‌اند.",
               ],
               [
-                "03",
-                "Yours for years",
-                "A timeless form designed to live in your everyday rotation.",
+                "۰۳",
+                "برای سال‌ها متعلق به شما",
+                "فرمی ماندگار که در استفاده روزمره شما جای می‌گیرد.",
               ],
             ].map(([number, title, text]) => (
               <div key={number} className="border-t border-champagne/50 pt-5">
-                <p className="text-[0.58rem] uppercase tracking-[0.22em] text-champagne-dark">
+                <p className="text-[0.58rem] text-champagne-dark">
                   {number}
                 </p>
                 <h3 className="mt-3 font-serif text-2xl text-ink sm:text-3xl">
@@ -178,11 +178,11 @@ export default async function ProductPage({ params }) {
       {/* Related Creations */}
       <section className="shell section-space">
         <SectionHeading
-          eyebrow="Continue the edit"
-          title="You may also like"
+          eyebrow="ادامه برگزیده"
+          title="شاید این‌ها را هم بپسندید"
           action={
             <ArrowLink href={`/collection/${product.category}`}>
-              More {category.name.toLowerCase()}
+              بیشتر {category.name}
             </ArrowLink>
           }
         />

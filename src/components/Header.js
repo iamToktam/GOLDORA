@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { products } from "@/data/products";
 import { isCurrentPath, normalizePath } from "@/lib/navigation";
+import { formatNumber } from "@/lib/format";
 import CartDrawer from "./CartDrawer";
 import useDrawer from "@/hooks/useDrawer";
 import { ArrowRight, CloseIcon } from "./Icons";
@@ -13,19 +14,19 @@ import { ArrowRight, CloseIcon } from "./Icons";
 const CART_STORAGE_KEY = "goldora_cart_v1";
 
 const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/collection", label: "Collection" },
-  { href: "/customize", label: "Atelier" },
-  { href: "/our-story", label: "Our Story" },
-  { href: "/journal/choosing-gold-jewelry-as-a-gift", label: "Journal" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "خانه" },
+  { href: "/collection", label: "مجموعه" },
+  { href: "/customize", label: "آتلیه" },
+  { href: "/our-story", label: "داستان ما" },
+  { href: "/journal/choosing-gold-jewelry-as-a-gift", label: "مجله" },
+  { href: "/contact", label: "تماس با ما" },
 ];
 
 const categoryLinks = [
-  { href: "/collection/necklaces", label: "Necklaces" },
-  { href: "/collection/rings", label: "Rings" },
-  { href: "/collection/earrings", label: "Earrings" },
-  { href: "/collection/bracelets", label: "Bracelets" },
+  { href: "/collection/necklaces", label: "گردنبندها" },
+  { href: "/collection/rings", label: "انگشترها" },
+  { href: "/collection/earrings", label: "گوشواره‌ها" },
+  { href: "/collection/bracelets", label: "دستبندها" },
 ];
 
 function getDefaultSampleCart() {
@@ -223,8 +224,8 @@ export default function Header() {
           {/* Brand Logo */}
           <Link
             href="/"
-            aria-label="GOLDORA home"
-            className="inline-flex min-h-11 items-center gap-3 font-serif text-lg uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-70 sm:text-2xl sm:tracking-[0.24em]"
+            aria-label="خانه GOLDORA"
+            className="inline-flex min-h-11 items-center gap-3 font-serif text-lg text-ink transition-opacity hover:opacity-70 sm:text-2xl"
           >
             <Image
               src="/images/goldora-emblem.png"
@@ -235,13 +236,13 @@ export default function Header() {
               priority
               className="h-8 w-8 shrink-0 rounded-full object-contain sm:h-10 sm:w-10"
             />
-            <span>GOLDORA</span>
+            <span dir="ltr">GOLDORA</span>
           </Link>
 
           {/* Desktop Horizontal Navigation */}
           {showNavigation ? (
             <nav
-              aria-label="Main navigation"
+              aria-label="ناوبری اصلی"
               className="hidden items-center gap-6 lg:flex xl:gap-9"
             >
               {navigation.map((item) => {
@@ -251,11 +252,11 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`relative inline-flex min-h-11 items-center text-[0.62rem] font-medium uppercase tracking-[0.16em] transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 xl:text-[0.68rem] xl:tracking-[0.2em] ${
-                      current
-                        ? "text-ink after:scale-x-100"
-                        : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
-                    }`}
+                    className={`relative inline-flex min-h-11 items-center text-[0.62rem] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-center after:bg-ink after:transition-transform after:duration-300 xl:text-[0.68rem] ${
+ current
+ ? "text-ink after:scale-x-100"
+ : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+ }`}
                   >
                     {item.label}
                   </Link>
@@ -268,18 +269,18 @@ export default function Header() {
           <div className="flex items-center gap-3 sm:gap-5">
             <Link
               href="/account"
-              aria-label="Account"
+              aria-label="حساب کاربری"
               aria-current={currentPath === "/account" ? "page" : undefined}
               className={`inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-65 ${
-                currentPath === "/account" ? "text-champagne-dark" : "text-ink"
-              }`}
+ currentPath === "/account" ? "text-champagne-dark" : "text-ink"
+ }`}
             >
               <AccountIcon />
             </Link>
 
             <button
               type="button"
-              aria-label={`Open shopping bag (${totalBagCount} items)`}
+              aria-label={`باز کردن سبد خرید (${formatNumber(totalBagCount)} اقلام)`}
               aria-haspopup="dialog"
               aria-expanded={cartOpen}
               aria-controls="cart-drawer"
@@ -291,8 +292,8 @@ export default function Header() {
             >
               <BagIcon />
               {totalBagCount > 0 ? (
-                <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[0.55rem] font-medium leading-none text-ivory">
-                  {totalBagCount}
+                <span className="absolute end-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[0.55rem] font-medium leading-none text-ivory">
+                  {formatNumber(totalBagCount)}
                 </span>
               ) : null}
             </button>
@@ -302,14 +303,14 @@ export default function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-drawer"
                 aria-haspopup="dialog"
                 onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.66rem] font-medium text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
               >
-                <span className="sr-only sm:not-sr-only">Menu</span>
+                <span className="sr-only sm:not-sr-only">منو</span>
                 <svg
                   aria-hidden="true"
                   className="h-4 w-5"
@@ -332,7 +333,7 @@ export default function Header() {
           <button
             type="button"
             tabIndex={-1}
-            aria-label="Close navigation backdrop"
+            aria-label="بستن پس‌زمینه منو"
             className="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"
             onClick={closeMenu}
           />
@@ -343,18 +344,18 @@ export default function Header() {
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation"
-            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-7 py-6 text-ink shadow-2xl"
+            aria-label="ناوبری موبایل"
+            className="absolute inset-y-0 end-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-7 py-6 text-ink shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-line pb-5">
-                <span className="font-serif text-lg uppercase tracking-[0.24em] text-ink">
-                  GOLDORA
+                <span className="font-serif text-lg text-ink">
+                  <span dir="ltr">GOLDORA</span>
                 </span>
                 <button
                   ref={closeButtonRef}
                   type="button"
-                  aria-label="Close navigation"
+                  aria-label="بستن منو"
                   onClick={closeMenu}
                   className="inline-flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-65"
                 >
@@ -362,7 +363,7 @@ export default function Header() {
                 </button>
               </div>
 
-              <nav aria-label="Mobile links" className="mt-6 flex flex-col">
+              <nav aria-label="پیوندهای موبایل" className="mt-6 flex flex-col">
                 {navigation.map((item) => {
                   const current = isCurrentPath(currentPath, item.href);
                   return (
@@ -371,9 +372,9 @@ export default function Header() {
                       href={item.href}
                       onClick={closeMenu}
                       aria-current={current ? "page" : undefined}
-                      className={`flex min-h-11 items-center border-b border-line/70 py-3 font-serif text-xl uppercase tracking-[0.04em] transition-colors hover:text-champagne-dark ${
-                        current ? "text-champagne-dark" : "text-ink"
-                      }`}
+                      className={`flex min-h-11 items-center border-b border-line/70 py-3 font-serif text-xl transition-colors hover:text-champagne-dark ${
+ current ? "text-champagne-dark" : "text-ink"
+ }`}
                     >
                       {item.label}
                     </Link>
@@ -382,7 +383,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-8">
-                <p className="eyebrow text-muted-dark">Categories</p>
+                <p className="eyebrow text-muted-dark">دسته‌بندی‌ها</p>
                 <ul className="mt-2 grid grid-cols-2 gap-x-4">
                   {categoryLinks.map((cat) => {
                     const current =
@@ -394,9 +395,9 @@ export default function Header() {
                           href={cat.href}
                           onClick={closeMenu}
                           aria-current={current ? "page" : undefined}
-                          className={`inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.16em] transition-colors hover:text-champagne-dark ${
-                            current ? "text-champagne-dark" : "text-ink/85"
-                          }`}
+                          className={`inline-flex min-h-11 items-center gap-2 text-xs transition-colors hover:text-champagne-dark ${
+ current ? "text-champagne-dark" : "text-ink/85"
+ }`}
                         >
                           <span>{cat.label}</span>
                           <ArrowRight className="h-3 w-3" />
@@ -414,7 +415,7 @@ export default function Header() {
                 onClick={closeMenu}
                 className="btn btn-primary w-full"
               >
-                <span>Gift Studio</span>
+                <span>استودیوی هدیه</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
