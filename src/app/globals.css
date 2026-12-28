@@ -434,7 +434,7 @@ button.inline-block {
 }
 
 .santa-track {
-  animation: santaGlide 7.5s linear -2.2s infinite;
+  animation: santaGlide 15s linear -4.4s infinite;
   will-change: transform;
 }
 
