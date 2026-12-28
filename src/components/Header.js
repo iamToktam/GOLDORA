@@ -124,6 +124,8 @@ function BagIcon({ className = "h-[18px] w-[18px]" }) {
 
 export default function Header() {
   const pathname = usePathname();
+  const normalizedPathname = pathname?.replace(/\/+$/, "") || "";
+  const showNavigation = normalizedPathname !== "/faq";
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
@@ -237,28 +239,30 @@ export default function Header() {
           </Link>
 
           {/* Desktop Horizontal Navigation */}
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-9 md:flex lg:gap-11"
-          >
-            {navigation.map((item) => {
-              const current = isCurrentPath(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={current ? "page" : undefined}
-                  className={`relative inline-flex min-h-11 items-center text-[0.68rem] font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 ${
-                    current
-                      ? "text-ink after:scale-x-100"
-                      : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          {showNavigation ? (
+            <nav
+              aria-label="Main navigation"
+              className="hidden items-center gap-9 md:flex lg:gap-11"
+            >
+              {navigation.map((item) => {
+                const current = isCurrentPath(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`relative inline-flex min-h-11 items-center text-[0.68rem] font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 ${
+                      current
+                        ? "text-ink after:scale-x-100"
+                        : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          ) : null}
 
           {/* Right Actions: Account, Shopping Bag & Mobile Menu */}
           <div className="flex items-center gap-3 sm:gap-5">
@@ -285,33 +289,35 @@ export default function Header() {
             </button>
 
             {/* Mobile Menu Trigger */}
-            <button
-              ref={menuButtonRef}
-              type="button"
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-drawer"
-              onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-              className="ml-1 inline-flex min-h-11 items-center gap-2 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70 md:hidden"
-            >
-              <span className="sr-only sm:not-sr-only">Menu</span>
-              <svg
-                aria-hidden="true"
-                className="h-4 w-5"
-                viewBox="0 0 20 12"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.35"
+            {showNavigation ? (
+              <button
+                ref={menuButtonRef}
+                type="button"
+                aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-drawer"
+                onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
+                className="ml-1 inline-flex min-h-11 items-center gap-2 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70 md:hidden"
               >
-                <path d="M0 2h20M0 9h20" />
-              </svg>
-            </button>
+                <span className="sr-only sm:not-sr-only">Menu</span>
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-5"
+                  viewBox="0 0 20 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                >
+                  <path d="M0 2h20M0 9h20" />
+                </svg>
+              </button>
+            ) : null}
           </div>
         </div>
       </header>
 
       {/* Mobile Slide-Over Drawer */}
-      {menuOpen ? (
+      {showNavigation && menuOpen ? (
         <div
           className="fixed inset-0 z-[60] md:hidden"
           role="dialog"

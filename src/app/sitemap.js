@@ -6,6 +6,9 @@ import { absoluteUrl } from "@/lib/seo";
 export default function sitemap() {
   const pages = [
     "/",
+    "/our-story",
+    "/contact",
+    "/faq",
     "/collection",
     ...categories.map((category) => `/collection/${category.slug}`),
     ...products.map((product) => `/product/${product.slug}`),
