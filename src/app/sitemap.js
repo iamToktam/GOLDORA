@@ -7,6 +7,7 @@ export default function sitemap() {
   const pages = [
     "/",
     "/our-story",
+    "/contact",
     "/collection",
     ...categories.map((category) => `/collection/${category.slug}`),
     ...products.map((product) => `/product/${product.slug}`),
