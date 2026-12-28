@@ -70,7 +70,7 @@ export default function CustomizePage() {
         aria-label="طراحان تعاملی زیور"
         className="shell section-space"
       >
-        <div className="reveal max-w-3xl">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">طراحان تعاملی</p>
@@ -83,7 +83,7 @@ export default function CustomizePage() {
           </p>
         </div>
 
-        <div className="reveal mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           <Link
             href="/customize/bracelet"
             className="group relative min-w-0 overflow-hidden border border-line bg-cream/45 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-cream sm:p-10"

@@ -172,7 +172,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category, index) => {
+            {categories.map((category) => {
               const count = products.filter(
                 (product) => product.category === category.slug,
               ).length;
@@ -190,7 +190,6 @@ export default function HomePage() {
                 <CategoryCard
                   key={category.slug}
                   category={{ ...category, subtitle }}
-                  index={index}
                 />
               );
             })}
@@ -220,12 +219,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="reveal mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
-            {featuredProducts.map((product, index) => (
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+            {featuredProducts.map((product) => (
               <ProductCard
                 key={product.slug}
                 product={product}
-                priority={index < 4}
                 sizes="(max-width: 1023px) 50vw, 25vw"
               />
             ))}

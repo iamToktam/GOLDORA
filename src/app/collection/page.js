@@ -72,8 +72,8 @@ export default function CollectionPage() {
           </p>
         </div>
 
-        <div className="reveal mt-12">
-          <ProductGrid products={products} priority />
+        <div className="mt-12">
+          <ProductGrid products={products} />
         </div>
       </section>
 

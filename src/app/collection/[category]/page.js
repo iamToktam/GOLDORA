@@ -96,8 +96,8 @@ export default async function CategoryPage({ params }) {
             {formatNumber(categoryProducts.length)} قطعه
           </p>
         </div>
-        <div className="reveal mt-12">
-          <ProductGrid products={categoryProducts} columns={3} priority />
+        <div className="mt-12">
+          <ProductGrid products={categoryProducts} columns={3} />
         </div>
       </section>
 
