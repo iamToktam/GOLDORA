@@ -143,31 +143,31 @@ export default function HomePage() {
       {/* 3. Categories Section ("OUR PRODUCTS") */}
       <section
         aria-labelledby="our-products-heading"
-        className="w-full bg-[#FAF7F2] px-6 py-10 text-[#1E1A17]"
+        className="w-full bg-[#FAF7F2] px-6 py-12 text-ink lg:px-12"
       >
-        <div className="mx-auto w-full max-w-[1520px]">
-          <div className="mb-7 flex flex-col gap-3">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mx-auto w-full max-w-[1280px]">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
               <h2
                 id="our-products-heading"
-                className="font-serif text-[32px] font-normal uppercase leading-[0.95] tracking-[0.03em] text-[#1E1A17] sm:text-[38px]"
+                className="font-serif text-[28px] font-normal uppercase leading-[34px] tracking-wide text-ink sm:text-[36px] sm:leading-[44px]"
               >
                 Our Products
               </h2>
-              <Link
-                href="/collection"
-                className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#1E1A17]/20 bg-[#FAF7F2] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#1E1A17] transition-colors duration-300 hover:bg-[#1E1A17] hover:text-[#FAF7F2]"
-              >
-                <span>View All</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
+              <p className="mt-1 max-w-md text-sm leading-[22px] text-muted-dark">
+                Sculpted in 18k solid gold for daily rituals—explore each signature silhouette.
+              </p>
             </div>
-            <p className="max-w-[38ch] text-[13px] leading-relaxed text-[#786958]">
-              Sculpted in 18k solid gold for daily rituals—explore each signature silhouette.
-            </p>
+            <Link
+              href="/collection"
+              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-ivory px-6 py-2 text-[12px] font-medium uppercase tracking-[0.14em] text-ink transition-colors duration-150 hover:bg-cream sm:self-auto"
+            >
+              <span>View All</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category, index) => {
               const count = products.filter(
                 (product) => product.category === category.slug,
@@ -187,13 +187,6 @@ export default function HomePage() {
                   key={category.slug}
                   category={{ ...category, subtitle }}
                   index={index}
-                  variant={
-                    index === 0
-                      ? "featured"
-                      : index === categories.length - 1
-                        ? "wide"
-                        : "paired"
-                  }
                 />
               );
             })}
