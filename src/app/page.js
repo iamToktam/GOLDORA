@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/Icons";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 import { categories, products } from "@/data/products";
 import { createPageMetadata } from "@/lib/seo";
 import { toPersianDigits } from "@/lib/format";
@@ -89,6 +90,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <SantaSleighDivider />
       </section>
 
       {/* 2. Editorial Story / About Section */}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, MailIcon } from "@/components/Icons";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 
 const labelClassName =
   "block text-[14px] font-medium text-champagne-dark";
@@ -30,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <main className="bg-ivory">
-      <section className="border-b border-line bg-travertine">
+      <section className="bg-travertine">
         <div className="shell py-20 text-center sm:py-24 lg:py-28">
           <p className="eyebrow text-champagne-dark">
             خدمات مشتریان و پشتیبانی
@@ -42,6 +43,7 @@ export default function ContactPage() {
             چه در حال سفارش یک یادبود اختصاصی باشید، چه پیگیری سفارش یا هماهنگی بازدید خصوصی از سالن، متخصصان ما در خدمت شما هستند.
           </p>
         </div>
+        <SantaSleighDivider />
       </section>
 
       <section

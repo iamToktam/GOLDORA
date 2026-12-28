@@ -12,6 +12,7 @@ import {
   LockIcon,
   MailIcon,
 } from "@/components/Icons";
+import SantaSleighDivider from "@/components/SantaSleighDivider";
 
 const labelClassName =
   "block text-[14px] font-medium text-champagne-dark";
@@ -538,6 +539,7 @@ export default function AccountPage() {
           </section>
         </div>
       </div>
+      <SantaSleighDivider />
     </main>
   );
 }

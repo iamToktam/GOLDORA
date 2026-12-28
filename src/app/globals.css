@@ -396,3 +396,60 @@ button.inline-flex,
 button.inline-block {
   min-width: 2.75rem;
 }
+
+/* Santa & gold sleigh divider — CSS-only, viewport-wide motion. */
+@keyframes santaGlide {
+  0% {
+    transform: translateX(-160px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 160px));
+    opacity: 0;
+  }
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 1px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(230, 194, 90, 0.85));
+  }
+}
+
+.santa-sleigh-divider {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.santa-track {
+  animation: santaGlide 7.5s linear -2.2s infinite;
+  will-change: transform;
+}
+
+.gold-glint {
+  animation: goldShimmer 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-track,
+  .gold-glint {
+    animation: none !important;
+  }
+
+  .santa-track {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
