@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PhotoCollage from "./PhotoCollage";
 
 export default function CollectionHero({
   eyebrow,
@@ -8,6 +9,9 @@ export default function CollectionHero({
   imageAlt,
   imagePosition = "center",
   imageAspect = "aspect-[4/4.3]",
+  secondaryImage,
+  secondaryImageAlt,
+  secondaryImagePosition = "center",
   children,
 }) {
   return (
@@ -27,19 +31,30 @@ export default function CollectionHero({
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
 
-        <div
-          className={`relative w-full overflow-hidden rounded-tl-[100px] bg-cream sm:rounded-tl-[160px] lg:rounded-tl-[200px] ${imageAspect}`}
-        >
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            style={{ objectPosition: imagePosition }}
-            className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.02]"
+        {secondaryImage ? (
+          <PhotoCollage
+            primaryImage={image}
+            primaryAlt={imageAlt}
+            primaryPosition={imagePosition}
+            secondaryImage={secondaryImage}
+            secondaryAlt={secondaryImageAlt}
+            secondaryPosition={secondaryImagePosition}
           />
-        </div>
+        ) : (
+          <div
+            className={`relative w-full overflow-hidden rounded-tl-[100px] bg-cream sm:rounded-tl-[160px] lg:rounded-tl-[200px] ${imageAspect}`}
+          >
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              style={{ objectPosition: imagePosition }}
+              className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.02]"
+            />
+          </div>
+        )}
       </div>
     </section>
   );
