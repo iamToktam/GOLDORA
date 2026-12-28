@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -223,9 +224,18 @@ export default function Header() {
           <Link
             href="/"
             aria-label="GOLDORA home"
-            className="inline-flex min-h-11 items-center font-serif text-lg uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-70 sm:text-2xl sm:tracking-[0.24em]"
+            className="inline-flex min-h-11 items-center gap-3 font-serif text-lg uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-70 sm:text-2xl sm:tracking-[0.24em]"
           >
-            GOLDORA
+            <Image
+              src="/images/goldora-emblem.png"
+              alt=""
+              width={40}
+              height={40}
+              sizes="40px"
+              priority
+              className="h-8 w-8 shrink-0 rounded-full object-contain sm:h-10 sm:w-10"
+            />
+            <span>GOLDORA</span>
           </Link>
 
           {/* Desktop Horizontal Navigation */}
