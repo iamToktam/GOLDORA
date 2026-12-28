@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { products } from "@/data/products";
+import { useCallback, useEffect, useState } from "react";
 import { isCurrentPath, normalizePath } from "@/lib/navigation";
 import { formatNumber } from "@/lib/format";
 import CartDrawer from "./CartDrawer";
-import useDrawer from "@/hooks/useDrawer";
-import { ArrowRight, CloseIcon } from "./Icons";
+
+const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
 
 const CART_STORAGE_KEY = "goldora_cart_v1";
 
@@ -29,7 +29,7 @@ const categoryLinks = [
   { href: "/collection/bracelets", label: "دستبندها" },
 ];
 
-function getDefaultSampleCart() {
+function getDefaultSampleCart(products) {
   const sampleOne = products.find(
     (product) => product.category === "necklaces",
   );
@@ -63,12 +63,12 @@ function getDefaultSampleCart() {
   return seeded;
 }
 
-function readCartFromStorage() {
+function readCartFromStorage(products) {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     if (raw === null) {
-      const seeded = getDefaultSampleCart();
+      const seeded = getDefaultSampleCart(products);
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
     }
@@ -120,34 +120,30 @@ function BagIcon({ className = "h-[18px] w-[18px]" }) {
   );
 }
 
-export default function Header() {
+export default function Header({ demoCartProducts = [], productCategories = {} }) {
   const pathname = usePathname();
   const currentPath = normalizePath(pathname);
   const showNavigation = currentPath !== "/faq";
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
-  const menuButtonRef = useRef(null);
-  const menuPanelRef = useRef(null);
-  const closeButtonRef = useRef(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const closeCart = useCallback(() => setCartOpen(false), []);
 
   const totalBagCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const currentProduct = products.find(
-    (product) => currentPath === `/product/${product.slug}`,
-  );
-
-  useDrawer({
-    open: menuOpen,
-    onClose: closeMenu,
-    panelRef: menuPanelRef,
-    initialFocusRef: closeButtonRef,
-  });
+  const productSlug = currentPath.startsWith("/product/")
+    ? currentPath.slice("/product/".length)
+    : null;
+  const currentCategory = productSlug
+    ? productCategories[productSlug]
+    : undefined;
+  const currentProduct = currentCategory
+    ? { category: currentCategory }
+    : undefined;
 
   const syncCart = useCallback(() => {
-    setCartItems(readCartFromStorage());
-  }, []);
+    setCartItems(readCartFromStorage(demoCartProducts));
+  }, [demoCartProducts]);
 
   useEffect(() => {
     const initialCartFrame = window.requestAnimationFrame(syncCart);
@@ -181,6 +177,10 @@ export default function Header() {
     });
     return () => window.cancelAnimationFrame(routeFrame);
   }, [pathname]);
+
+  function preloadMobileMenu() {
+    void import("./MobileMenu");
+  }
 
   function openMenu() {
     setCartOpen(false);
@@ -233,7 +233,6 @@ export default function Header() {
               width={40}
               height={40}
               sizes="40px"
-              priority
               className="h-8 w-8 shrink-0 rounded-full object-contain sm:h-10 sm:w-10"
             />
             <span dir="ltr">GOLDORA</span>
@@ -301,12 +300,14 @@ export default function Header() {
             {/* Mobile Menu Trigger */}
             {showNavigation ? (
               <button
-                ref={menuButtonRef}
                 type="button"
                 aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-drawer"
                 aria-haspopup="dialog"
+                onPointerEnter={preloadMobileMenu}
+                onFocus={preloadMobileMenu}
+                onPointerDown={preloadMobileMenu}
                 onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
                 className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[14px] font-medium text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
               >
@@ -329,98 +330,14 @@ export default function Header() {
 
       {/* Mobile and tablet Slide-Over Drawer */}
       {showNavigation && menuOpen ? (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="بستن پس‌زمینه منو"
-            className="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"
-            onClick={closeMenu}
-          />
-
-          <div
-            id="mobile-drawer"
-            ref={menuPanelRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-label="ناوبری موبایل"
-            className="absolute inset-y-0 end-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-7 py-6 text-ink shadow-2xl"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b border-line pb-5">
-                <span className="font-serif text-lg text-ink">
-                  <span dir="ltr">GOLDORA</span>
-                </span>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  aria-label="بستن منو"
-                  onClick={closeMenu}
-                  className="inline-flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-65"
-                >
-                  <CloseIcon className="h-5 w-5" />
-                </button>
-              </div>
-
-              <nav aria-label="پیوندهای موبایل" className="mt-6 flex flex-col">
-                {navigation.map((item) => {
-                  const current = isCurrentPath(currentPath, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={current ? "page" : undefined}
-                      className={`flex min-h-11 items-center border-b border-line/70 py-3 text-[15px] font-medium transition-colors hover:text-champagne-dark whitespace-nowrap ${
- current ? "text-champagne-dark" : "text-ink"
- }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="mt-8">
-                <p className="eyebrow text-muted-dark">دسته‌بندی‌ها</p>
-                <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                  {categoryLinks.map((cat) => {
-                    const current =
-                      cat.href === `/collection/${currentProduct?.category}` ||
-                      isCurrentPath(currentPath, cat.href);
-                    return (
-                      <li key={cat.href}>
-                        <Link
-                          href={cat.href}
-                          onClick={closeMenu}
-                          aria-current={current ? "page" : undefined}
-                          className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[14px] transition-colors hover:text-champagne-dark ${
- current ? "text-champagne-dark" : "text-ink/85"
- }`}
-                        >
-                          <span>{cat.label}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-line pt-6">
-              <Link
-                href="/customize/gift"
-                onClick={closeMenu}
-                className="btn btn-primary w-full"
-              >
-                <span>استودیوی هدیه</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
+        <MobileMenu
+          open={menuOpen}
+          onClose={closeMenu}
+          currentPath={currentPath}
+          currentProduct={currentProduct}
+          navigation={navigation}
+          categoryLinks={categoryLinks}
+        />
       ) : null}
 
       {/* Mounting on open also resets the frontend-only checkout preview. */}

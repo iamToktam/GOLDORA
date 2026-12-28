@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "./Icons";
 
-export default function CategoryCard({ category, index = 0 }) {
+export default function CategoryCard({ category }) {
   const href = category?.href || `/collection/${category?.slug || ""}`;
   const title = category?.title || category?.name || "دسته‌بندی";
   const image = category?.image || "/images/necklace-main.jpeg";
@@ -18,7 +18,6 @@ export default function CategoryCard({ category, index = 0 }) {
         src={image}
         alt={imageAlt}
         fill
-        priority={index === 0}
         className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
         sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) calc(50vw - 2rem), (max-width: 1439px) 25vw, 360px"
       />

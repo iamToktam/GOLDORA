@@ -10,18 +10,17 @@ const sizesByColumns = {
   4: "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw",
 };
 
-export default function ProductGrid({ products, columns = 4, priority = false }) {
+export default function ProductGrid({ products, columns = 4 }) {
   return (
     <div
       className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 ${
         columnStyles[columns] || columnStyles[4]
       }`}
     >
-      {products.map((product, index) => (
+      {products.map((product) => (
         <ProductCard
           key={product.slug}
           product={product}
-          priority={priority && index < 4}
           sizes={sizesByColumns[columns] || sizesByColumns[4]}
         />
       ))}

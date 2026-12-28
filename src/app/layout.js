@@ -1,6 +1,7 @@
 import { Vazirmatn } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { products } from "@/data/products";
 import {
   createPageMetadata,
   defaultDescription,
@@ -10,10 +11,27 @@ import "./globals.css";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-vazir",
   display: "swap",
 });
+
+const demoCartProducts = ["necklaces", "rings"]
+  .map((category) => products.find((product) => product.category === category))
+  .filter(Boolean)
+  .map(({ slug, name, category, price, image, imageAlt, material }) => ({
+    slug,
+    name,
+    category,
+    price,
+    image,
+    imageAlt,
+    material,
+  }));
+
+const productCategories = Object.fromEntries(
+  products.map(({ slug, category }) => [slug, category]),
+);
 
 const defaultMetadata = createPageMetadata({
   title: "زیورآلات ظریف، شخصی‌سازی‌شده",
@@ -47,7 +65,10 @@ export default function RootLayout({ children }) {
         >
           رفتن به محتوا
         </a>
-        <Header />
+        <Header
+          demoCartProducts={demoCartProducts}
+          productCategories={productCategories}
+        />
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>

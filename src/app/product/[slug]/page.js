@@ -188,7 +188,7 @@ export default async function ProductPage({ params }) {
             </ArrowLink>
           }
         />
-        <div className="reveal mt-10 sm:mt-12">
+        <div className="mt-10 sm:mt-12">
           <ProductGrid products={relatedProducts} columns={3} />
         </div>
       </section>

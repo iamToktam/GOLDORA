@@ -300,8 +300,6 @@
   }
 }
 
-/* .reveal scroll animation disabled to prevent tall sections from staying hidden in Chrome */
-
 @media (max-width: 1023px) {
   .preview-caption-chain {
     font-size: 16px;
