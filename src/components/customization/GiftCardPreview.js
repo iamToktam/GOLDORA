@@ -1,4 +1,4 @@
-function wrapMessage(message, maxCharacters = 24, maxLines = 5) {
+function wrapMessage(message, maxCharacters = 18, maxLines = 4) {
   const words = message.trim().split(/\s+/).filter(Boolean);
   const lines = [];
   let currentLine = "";
@@ -40,13 +40,94 @@ function wrapMessage(message, maxCharacters = 24, maxLines = 5) {
   return lines;
 }
 
-export function GiftCardArtwork({ cardStyle, recipient, message }) {
+function GiftCardThumbnailArtwork({ cardStyle, recipientText, messageLines }) {
+  return (
+    <g className="gift-card-thumbnail">
+      <rect
+        width="200"
+        height="250"
+        rx="3"
+        fill={cardStyle.value}
+        stroke={cardStyle.accentValue}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="10"
+        y="10"
+        width="180"
+        height="230"
+        fill="none"
+        stroke={cardStyle.accentValue}
+        strokeOpacity="0.45"
+      />
+      <text
+        className="gift-card-thumbnail-text"
+        x="100"
+        y="45"
+        textAnchor="middle"
+        fill={cardStyle.textValue}
+        fontFamily="Arial, sans-serif"
+        fontSize="20"
+        letterSpacing="0"
+      >
+        <tspan direction="ltr">GOLDORA</tspan>
+      </text>
+      <line x1="55" y1="65" x2="145" y2="65" stroke={cardStyle.accentValue} strokeOpacity="0.6" />
+      <text
+        className="gift-card-thumbnail-text"
+        x="100"
+        y="110"
+        textAnchor="middle"
+        fill={cardStyle.textValue}
+        fontFamily="Vazirmatn, Georgia, serif"
+        fontSize="20"
+        textLength={recipientText.length > 10 ? 160 : undefined}
+        lengthAdjust="spacingAndGlyphs"
+      >
+        {recipientText}
+      </text>
+      <text
+        className="gift-card-thumbnail-text"
+        x="100"
+        y="155"
+        textAnchor="middle"
+        fill={cardStyle.textValue}
+        fontFamily="Vazirmatn, Arial, sans-serif"
+        fontSize="20"
+        textLength="150"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        کارت هدیه
+      </text>
+      <text
+        className="gift-card-thumbnail-text"
+        x="24"
+        y="200"
+        direction="rtl"
+        textAnchor="end"
+        fill={cardStyle.textValue}
+        fontFamily="Vazirmatn, Georgia, serif"
+        fontSize="20"
+        textLength="152"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        {messageLines[0] || "پیام شما"}
+      </text>
+    </g>
+  );
+}
+
+export function GiftCardArtwork({ cardStyle, recipient, message, thumbnail = false }) {
   const hasRecipient = Boolean(recipient.trim());
   const hasMessage = Boolean(message.trim());
   const recipientText = hasRecipient ? recipient.trim() : "برای شما";
   const messageLines = wrapMessage(hasMessage ? message.trim() : "پیام شما");
   const recipientSize = recipientText.length > 18 ? 14 : 18;
   const smallTextColor = cardStyle.textValue;
+
+  if (thumbnail) {
+    return <GiftCardThumbnailArtwork cardStyle={cardStyle} recipientText={recipientText} messageLines={messageLines} />;
+  }
 
   return (
     <g>
@@ -73,7 +154,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         textAnchor="middle"
         fill={smallTextColor}
         fontFamily="Arial, sans-serif"
-        fontSize="9"
+        fontSize="14"
         letterSpacing="0"
       >
         <tspan direction="ltr">GOLDORA</tspan>
@@ -98,7 +179,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         textAnchor="middle"
         fill={smallTextColor}
         fontFamily="Arial, sans-serif"
-        fontSize="8"
+        fontSize="14"
         letterSpacing="0"
       >
         یادداشتی برای شما
@@ -111,13 +192,13 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         fill={cardStyle.textValue}
         opacity={hasMessage ? 1 : 0.75}
         fontFamily="Georgia, serif"
-        fontSize="11"
+        fontSize="14"
       >
         {messageLines.map((line, index) => (
           <tspan
             key={`${index}-${line}`}
             x="24"
-            dy={index === 0 ? 0 : 17}
+            dy={index === 0 ? 0 : 20}
             textLength={line.length > 12 ? 152 : undefined}
             lengthAdjust="spacingAndGlyphs"
           >
@@ -131,7 +212,7 @@ export function GiftCardArtwork({ cardStyle, recipient, message }) {
         textAnchor="middle"
         fill={smallTextColor}
         fontFamily="Arial, sans-serif"
-        fontSize="8"
+        fontSize="14"
         letterSpacing="0"
       >
         با عشق
@@ -149,7 +230,7 @@ export default function GiftCardPreview({ cardStyle, recipient, message }) {
       aria-label={`پیش‌نمایش تعاملی کارت هدیه${recipient.trim() ? ` برای ${recipient.trim()}` : ""}`}
     >
       <rect width="240" height="300" fill="#f1eadf" />
-      <text x="20" y="20" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="9" letterSpacing="0">
+      <text x="20" y="20" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14" letterSpacing="0">
         کارت هدیه تعاملی
       </text>
       <g transform="translate(20 35)">

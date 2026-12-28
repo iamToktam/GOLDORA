@@ -16,11 +16,11 @@ export default function SectionHeading({
             <p className="eyebrow text-champagne-dark">{eyebrow}</p>
           </div>
         ) : null}
-        <h2 className="mt-5 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl lg:text-6xl">
+        <h2 className="mt-5 font-serif text-ink section-title">
           {title}
         </h2>
         {description ? (
-          <p className="mt-5 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">{description}</p>
+          <p className="mt-5 max-w-xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">{description}</p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

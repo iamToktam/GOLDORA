@@ -75,10 +75,10 @@ export default function CustomizePage() {
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">طراحان تعاملی</p>
           </div>
-          <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5.5rem]">
+          <h2 className="text-stone-display mt-5 section-title">
             آن را مال خود کنید
           </h2>
-          <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
+          <p className="mt-6 max-w-xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             دو طراح تعاملی دوبعدی را کاوش کنید. جزئیات را انتخاب کنید، شکل قطعه را ببینید و هر زمان خواستید از نو شروع کنید.
           </p>
         </div>
@@ -94,10 +94,10 @@ export default function CustomizePage() {
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h3 className="font-serif text-3xl leading-none text-ink sm:text-4xl">
+                <h3 className="font-serif text-ink card-title">
                   طراح دستبند
                 </h3>
-                <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
+                <p className="mt-5 max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   زنجیر انتخاب کنید، قلب، ستاره، گل، حرف و موارد دیگر بیفزایید. آویزها را جابه‌جا کنید و پیش‌نمایش تعاملی را ببینید.
                 </p>
               </div>
@@ -118,7 +118,7 @@ export default function CustomizePage() {
                 </g>
               </svg>
             </div>
-            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] text-ink transition-colors group-hover:text-champagne-dark">
+            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[14px] text-ink transition-colors group-hover:text-champagne-dark">
               باز کردن طراح دستبند
             </span>
           </Link>
@@ -133,10 +133,10 @@ export default function CustomizePage() {
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <h3 className="font-serif text-3xl leading-none text-ink sm:text-4xl">
+                <h3 className="font-serif text-ink card-title">
                   طراح گردنبند اسمی
                 </h3>
-                <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark">
+                <p className="mt-5 max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   آویز اسمی را با انتخاب قاب، فونت و پرداخت طلا شخصی‌سازی کنید. همه جزئیات را در پیش‌نمایش تعاملی دوبعدی ببینید.
                 </p>
               </div>
@@ -157,7 +157,7 @@ export default function CustomizePage() {
                 </g>
               </svg>
             </div>
-            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[0.65rem] text-ink transition-colors group-hover:text-champagne-dark">
+            <span className="mt-8 inline-flex min-h-11 items-center border-b border-champagne/60 pb-2 text-[14px] text-ink transition-colors group-hover:text-champagne-dark">
               باز کردن طراح گردنبند اسمی
             </span>
           </Link>
@@ -168,10 +168,10 @@ export default function CustomizePage() {
           >
             <div>
               <p className="eyebrow text-champagne-dark">۰۳ · بسته‌بندی هدیه</p>
-              <h3 className="mt-4 font-serif text-4xl text-ink sm:text-5xl">
+              <h3 className="mt-4 font-serif text-ink card-title">
                 هدیه‌ای شخصی‌سازی‌شده.
               </h3>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/80">
+              <p className="mt-4 max-w-2xl text-ink/80 text-[15px] sm:text-base leading-[1.9]">
                 زیور شخصی‌سازی‌شده خود را در جعبه‌ای شیک با حکاکی درب و کارت هدیه شخصی ببرید. هر گام را دنبال کنید و بسته کامل را بررسی کنید.
               </p>
             </div>
@@ -190,10 +190,10 @@ export default function CustomizePage() {
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
               <p className="eyebrow text-champagne-dark">فرایندی شخصی</p>
             </div>
-            <h2 className="editorial-display mt-5 text-5xl sm:text-7xl lg:text-[5rem]">
+            <h2 className="text-stone-display mt-5 section-title">
               از یک حس تا یادبود
             </h2>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-muted-dark sm:text-base">
+            <p className="mt-6 max-w-xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               فرایند سفارش اختصاصی ما آرام و همراه با شماست. یک مسیر درست وجود ندارد؛ فقط جزئیاتی که برای شما مهم‌اند.
             </p>
           </div>
@@ -201,13 +201,13 @@ export default function CustomizePage() {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map((step) => (
               <div key={step.number} className="border-t border-champagne/60 pt-6">
-                <p className="text-[0.62rem] text-champagne-dark">
+                <p className="text-[14px] text-champagne-dark">
                   {toPersianDigits(step.number)}
                 </p>
-                <h3 className="mt-4 font-serif text-3xl text-ink">
+                <h3 className="mt-4 font-serif text-ink card-title">
                   {step.title}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-muted-dark">
+                <p className="mt-4 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   {step.text}
                 </p>
               </div>
@@ -223,13 +223,13 @@ export default function CustomizePage() {
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
               <p className="eyebrow text-champagne">پالت رنگ</p>
             </div>
-            <h2 className="mt-6 max-w-md font-serif text-5xl leading-[1.35] text-ivory sm:text-6xl">
+            <h2 className="mt-6 max-w-md font-serif text-ivory section-title">
               چند راه برای شخصی کردن آن.
             </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-ivory/75">
+            <p className="mt-6 max-w-md text-ivory/75 text-[15px] sm:text-base leading-[1.9]">
               آتلیه جایی برای ایده‌هاست، نه دستورالعمل‌ها. این‌ها نقطه‌های شروع هستند که هنگام ساخت قطعه بی‌همتا به آن‌ها بازمی‌گردیم.
             </p>
-            <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-5 gap-y-4 border-y border-ivory/15 py-6 text-xs leading-5 text-ivory/85">
+            <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-5 gap-y-4 border-y border-ivory/15 py-6 text-[14px] leading-5 text-ivory/85">
               {materials.map((material) => (
                 <li key={material} className="flex items-center gap-3">
                   <span className="h-1 w-1 shrink-0 rounded-full bg-champagne" />
@@ -260,12 +260,12 @@ export default function CustomizePage() {
         <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
             <p className="eyebrow text-champagne-dark">با وقت قبلی</p>
-            <h2 className="mt-4 max-w-lg font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="mt-4 max-w-lg font-serif text-ink section-title">
               گفت‌وگو، نه معامله.
             </h2>
           </div>
           <div>
-            <p className="max-w-md text-sm leading-7 text-muted-dark">
+            <p className="max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               تجربه سفارش اختصاصی بر گفت‌وگوی شخصی بنا شده است. در این میان، قطعات آماده پوشیدن را ببینید یا راهنمای انتخاب هدیه زیور طلای معنادار را بخوانید.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">

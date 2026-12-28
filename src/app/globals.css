@@ -41,7 +41,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.8;
+    line-height: 1.9;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -58,7 +58,7 @@
   }
 
   p {
-    line-height: 1.8;
+    line-height: 1.9;
     text-wrap: pretty;
   }
 
@@ -85,6 +85,11 @@
   textarea,
   select {
     font: inherit;
+  }
+
+  button {
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   button:not(:disabled),
@@ -133,27 +138,38 @@
 
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: normal;
     line-height: 1.7;
     text-transform: none;
   }
 
-  .display-title {
+  .hero-title {
     font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
     font-weight: 500;
     letter-spacing: normal;
-    line-height: 1.25;
+    line-height: 1.35;
+    text-transform: none;
   }
 
-  .editorial-display {
+  .section-title {
     font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
     font-weight: 500;
     letter-spacing: normal;
-    line-height: 1.2;
+    line-height: 1.4;
     text-transform: none;
-    color: var(--color-stone-display);
+  }
+
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.45;
+    text-transform: none;
   }
 
   .btn {
@@ -166,7 +182,7 @@
     border: 1px solid transparent;
     padding: 0.75rem 1.75rem;
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: normal;
     line-height: 1.7;
@@ -220,7 +236,7 @@
     gap: 0.75rem;
     border-bottom: 1px solid color-mix(in srgb, var(--color-champagne) 65%, transparent);
     padding-bottom: 0.45rem;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: normal;
     line-height: 1.7;
@@ -231,6 +247,18 @@
   .link-arrow:hover {
     border-color: var(--color-champagne-dark);
     color: var(--color-champagne-dark);
+  }
+
+  .preview-caption {
+    font-size: 15px;
+  }
+
+  .preview-caption-gift {
+    font-size: 20px;
+  }
+
+  .gift-card-thumbnail-text {
+    font-size: 20px;
   }
 
   .hairline {
@@ -273,6 +301,78 @@
 }
 
 /* .reveal scroll animation disabled to prevent tall sections from staying hidden in Chrome */
+
+@media (max-width: 1023px) {
+  .preview-caption-chain {
+    font-size: 16px;
+  }
+
+  .preview-caption-gift {
+    font-size: 24px;
+  }
+
+  .gift-card-thumbnail-text {
+    font-size: 28px;
+  }
+
+  .preview-engraving {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .preview-caption-chain {
+    font-size: 27px;
+  }
+
+  .preview-caption-gift {
+    font-size: 34px;
+  }
+
+  .necklace-name-text {
+    font-size: 27px;
+  }
+
+  .preview-engraving,
+  .gift-card-thumbnail-text {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 359px) {
+  .preview-caption-chain {
+    font-size: 30px;
+  }
+
+  .preview-caption-gift {
+    font-size: 38px;
+  }
+
+  .necklace-name-text {
+    font-size: 30px;
+  }
+
+  .preview-engraving,
+  .gift-card-thumbnail-text {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .preview-caption-chain {
+    font-size: 20px;
+  }
+
+  .preview-caption-gift,
+  .preview-engraving,
+  .gift-card-thumbnail-text {
+    font-size: 28px;
+  }
+
+  .necklace-name-text {
+    font-size: 22px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

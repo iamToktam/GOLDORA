@@ -40,10 +40,10 @@ export default function OurStoryPage() {
           <p className="eyebrow text-champagne-dark">
             از ۲۰۱۸ · آتلیه و میراث
           </p>
-          <h1 className="mt-6 font-serif text-5xl leading-[1.35] text-ink sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="mt-6 font-serif text-ink hero-title">
             داستان ما
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-dark sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             طلای شخصی‌سازی‌شده—ساخته‌شده با ظرافت، گرما و لمس ماندگار دست انسان.
           </p>
         </div>
@@ -52,10 +52,10 @@ export default function OurStoryPage() {
       <section className="shell py-20 sm:py-24 lg:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <h2 className="font-serif text-4xl leading-[1.35] text-champagne-dark sm:text-5xl">
+            <h2 className="font-serif text-champagne-dark section-title">
               ساخته‌شده برای ماندگاری
             </h2>
-            <div className="space-y-5 text-sm leading-7 text-ink sm:text-base sm:leading-8">
+            <div className="space-y-5 text-ink text-[15px] sm:text-base leading-[1.9]">
               <p>
                 GOLDORA با باوری ساده آغاز شد: زیور ظریف باید از یک فصل فراتر برود. ما طلای توپر گرم ۱۸ عیار، تناسبات سنجیده و نظم آرام آتلیه را گرد هم می‌آوریم تا قطعاتی بسازیم که از نخستین استفاده، حس شخصی داشته باشند.
               </p>
@@ -96,11 +96,11 @@ export default function OurStoryPage() {
           <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow text-champagne-dark">استانداردهای ما</p>
-              <h2 className="mt-3 font-serif text-4xl leading-none text-ink sm:text-5xl">
+              <h2 className="mt-3 font-serif text-ink section-title">
                 وعده GOLDORA
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-muted-dark">
+            <p className="max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               سه تعهد آرام که هر قطعه خارج‌شده از میز کار ما را هدایت می‌کند.
             </p>
           </div>
@@ -112,14 +112,14 @@ export default function OurStoryPage() {
                 className="flex h-full flex-col gap-4 rounded-lg border border-line bg-ivory p-8"
               >
                 <div>
-                  <p className="text-[0.65rem] font-medium text-champagne-dark">
+                  <p className="text-[14px] font-medium text-champagne-dark">
                     {toPersianDigits(String(index + 1).padStart(2, "0"))} · {pillar.label}
                   </p>
-                  <h3 className="mt-3 font-serif text-2xl text-ink">
+                  <h3 className="mt-3 font-serif text-ink card-title">
                     {pillar.title}
                   </h3>
                 </div>
-                <p className="text-sm leading-7 text-muted-dark">
+                <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   {pillar.text}
                 </p>
               </article>
@@ -141,10 +141,10 @@ export default function OurStoryPage() {
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
             <p className="eyebrow text-champagne-dark">لمس GOLDORA</p>
-            <h2 className="font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="font-serif text-ink section-title">
               ساخته‌شده برای مناسبت‌های شما
             </h2>
-            <p className="text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
+            <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               چه سالگرد می‌گیرید، هدیه معنادار انتخاب می‌کنید یا دستبند بی‌همتا طراحی می‌کنید، آتلیه ما شما را به آرامش و ساخت چیزی کاملاً متعلق به شما دعوت می‌کند.
             </p>
             <div>

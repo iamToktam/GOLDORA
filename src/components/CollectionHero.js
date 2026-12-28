@@ -22,10 +22,10 @@ export default function CollectionHero({
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">{eyebrow}</p>
           </div>
-          <h1 className="mt-6 max-w-xl font-serif text-5xl leading-[1.35] text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-xl font-serif text-ink hero-title">
             {title}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
+          <p className="mt-6 max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             {description}
           </p>
           {children ? <div className="mt-8">{children}</div> : null}

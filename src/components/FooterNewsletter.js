@@ -38,19 +38,19 @@ export default function FooterNewsletter() {
         />
         <button
           type="submit"
-          className="h-12 rounded-lg bg-champagne-dark px-8 text-[13px] font-medium text-ivory transition-colors hover:bg-ink"
+          className="h-12 rounded-lg bg-champagne-dark px-8 text-[14px] font-medium text-ivory transition-colors hover:bg-ink"
         >
           عضویت
         </button>
       </div>
       <p
         id="footer-newsletter-note"
-        className="mt-2 text-xs leading-relaxed text-muted-dark"
+        className="mt-2 text-[14px] leading-relaxed text-muted-dark"
       >
         پیش‌نمایش آزمایشی — ایمیلی ارسال یا ذخیره نمی‌شود.
       </p>
       <p
-        className="mt-1 min-h-5 text-[13px] text-champagne-dark"
+        className="mt-1 min-h-5 text-[14px] text-champagne-dark"
         role="status"
         aria-live="polite"
       >

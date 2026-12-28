@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
         <div id="top" className="absolute inset-x-0 top-0 h-px" aria-hidden="true" />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:border focus:border-ivory/40 focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:border focus:border-ivory/40 focus:bg-ink focus:px-5 focus:py-3 focus:text-[14px] focus:text-ivory"
         >
           رفتن به محتوا
         </a>

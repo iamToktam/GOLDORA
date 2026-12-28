@@ -243,7 +243,7 @@ export default function Header() {
           {showNavigation ? (
             <nav
               aria-label="ناوبری اصلی"
-              className="hidden items-center gap-6 lg:flex xl:gap-9"
+              className="hidden items-center gap-6 lg:flex lg:gap-8 whitespace-nowrap"
             >
               {navigation.map((item) => {
                 const current = isCurrentPath(currentPath, item.href);
@@ -252,7 +252,7 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`relative inline-flex min-h-11 items-center text-[0.62rem] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-center after:bg-ink after:transition-transform after:duration-300 xl:text-[0.68rem] ${
+                    className={`relative inline-flex min-h-11 items-center text-[14px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-center after:bg-ink after:transition-transform after:duration-300 sm:text-[15px] whitespace-nowrap ${
  current
  ? "text-ink after:scale-x-100"
  : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
@@ -292,7 +292,7 @@ export default function Header() {
             >
               <BagIcon />
               {totalBagCount > 0 ? (
-                <span className="absolute end-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[0.55rem] font-medium leading-none text-ivory">
+                <span className="absolute end-0.5 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[13px] font-medium leading-none text-ivory">
                   {formatNumber(totalBagCount)}
                 </span>
               ) : null}
@@ -308,7 +308,7 @@ export default function Header() {
                 aria-controls="mobile-drawer"
                 aria-haspopup="dialog"
                 onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.66rem] font-medium text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[14px] font-medium text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
               >
                 <span className="sr-only sm:not-sr-only">منو</span>
                 <svg
@@ -372,7 +372,7 @@ export default function Header() {
                       href={item.href}
                       onClick={closeMenu}
                       aria-current={current ? "page" : undefined}
-                      className={`flex min-h-11 items-center border-b border-line/70 py-3 font-serif text-xl transition-colors hover:text-champagne-dark ${
+                      className={`flex min-h-11 items-center border-b border-line/70 py-3 text-[15px] font-medium transition-colors hover:text-champagne-dark whitespace-nowrap ${
  current ? "text-champagne-dark" : "text-ink"
  }`}
                     >
@@ -395,7 +395,7 @@ export default function Header() {
                           href={cat.href}
                           onClick={closeMenu}
                           aria-current={current ? "page" : undefined}
-                          className={`inline-flex min-h-11 items-center gap-2 text-xs transition-colors hover:text-champagne-dark ${
+                          className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[14px] transition-colors hover:text-champagne-dark ${
  current ? "text-champagne-dark" : "text-ink/85"
  }`}
                         >

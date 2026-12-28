@@ -52,8 +52,8 @@ export default function GiftFlow() {
                 aria-current={index === step ? "step" : undefined}
                 className={`flex w-full items-center gap-2 min-h-12 border px-3 py-3 text-start transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${index === step ? "border-champagne bg-champagne/10 text-ink" : "border-line bg-ivory text-muted-dark hover:border-champagne/60 hover:text-ink"}`}
               >
-                <span className="text-[0.55rem] text-champagne-dark">{toPersianDigits(String(index + 1).padStart(2, "0"))}</span>
-                <span className="text-[0.62rem]">{item.label}</span>
+                <span className="text-[14px] text-champagne-dark">{toPersianDigits(String(index + 1).padStart(2, "0"))}</span>
+                <span className="text-[14px]">{item.label}</span>
               </button>
             </li>
           ))}
@@ -64,7 +64,7 @@ export default function GiftFlow() {
         <div className="order-2 lg:order-1">
           <section aria-labelledby="gift-step-title" className="soft-panel p-6 sm:p-8">
             <p className="eyebrow text-champagne-dark">مرحله {formatNumber(step + 1)} از {formatNumber(giftSteps.length)}</p>
-            <h2 id="gift-step-title" className="mt-3 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">{currentStep.title}</h2>
+            <h2 id="gift-step-title" className="mt-3 font-serif text-ink section-title">{currentStep.title}</h2>
             <div className="mt-6">
               {step === 0 ? <GiftJewelryStep gift={gift} bracelet={bracelet} necklace={necklace} dispatch={giftDispatch} /> : null}
               {step === 1 ? <GiftBoxStep gift={gift} dispatch={giftDispatch} /> : null}
@@ -87,7 +87,7 @@ export default function GiftFlow() {
               type="button"
               onClick={() => goToStep(step - 1)}
               disabled={step === 0}
-              className="min-h-12 border border-line bg-ivory px-5 py-3 text-[0.62rem] text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
+              className="min-h-12 border border-line bg-ivory px-5 py-3 text-[14px] text-ink transition-colors hover:border-champagne hover:text-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
             >
               → بازگشت
             </button>
@@ -96,16 +96,16 @@ export default function GiftFlow() {
                 type="button"
                 onClick={continueFlow}
                 disabled={!canContinue}
-                className="min-h-12 border border-ink bg-ink px-5 py-3 text-[0.62rem] text-ivory transition-colors hover:bg-champagne-dark hover:border-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
+                className="min-h-12 border border-ink bg-ink px-5 py-3 text-[14px] text-ivory transition-colors hover:bg-champagne-dark hover:border-champagne-dark disabled:cursor-not-allowed disabled:opacity-30"
               >
                 ادامه ←
               </button>
             ) : (
-              <span className="inline-flex min-h-12 items-center border border-champagne/50 bg-champagne/10 px-5 text-[0.62rem] text-champagne-dark">پیش‌نمایش کامل شد</span>
+              <span className="inline-flex min-h-12 items-center border border-champagne/50 bg-champagne/10 px-5 text-[14px] text-champagne-dark">پیش‌نمایش کامل شد</span>
             )}
           </div>
           {!canContinue ? (
-            <p role="alert" className="mt-4 text-xs leading-5 text-error">پیش از ادامه، فیلد مشخص‌شده را اصلاح کنید.</p>
+            <p role="alert" className="mt-4 text-[14px] leading-5 text-error">پیش از ادامه، فیلد مشخص‌شده را اصلاح کنید.</p>
           ) : null}
         </div>
 
@@ -116,19 +116,19 @@ export default function GiftFlow() {
           <aside className="mt-4 border border-line bg-cream/65 p-5 sm:p-6" aria-label="خلاصه قیمت هدیه">
             <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
               <div>
-                <p className="text-[0.62rem] text-champagne-dark">مبلغ نهایی نمایشی برآوردی</p>
-                <p className="mt-2 text-xs text-muted-dark">زیور، بسته‌بندی و شخصی‌سازی</p>
+                <p className="text-[14px] text-champagne-dark">مبلغ نهایی نمایشی برآوردی</p>
+                <p className="mt-2 text-[14px] text-muted-dark">زیور، بسته‌بندی و شخصی‌سازی</p>
               </div>
-              <p aria-live="polite" aria-atomic="true" className="shrink-0 font-serif text-4xl text-ink">{formatPrice(pricing.total)}</p>
+              <p aria-live="polite" aria-atomic="true" className="shrink-0 font-serif text-[24px] leading-[1.4] text-ink sm:text-[28px]">{formatPrice(pricing.total)}</p>
             </div>
             <button
               type="button"
               onClick={resetGift}
-              className="mt-5 min-h-12 w-full border border-ink px-4 py-3 text-[0.65rem] text-ink transition-colors hover:bg-ink hover:text-ivory"
+              className="mt-5 min-h-12 w-full border border-ink px-4 py-3 text-[14px] text-ink transition-colors hover:bg-ink hover:text-ivory"
             >
               بازنشانی طراحی هدیه
             </button>
-            <p className="mt-3 text-[0.62rem] leading-5 text-muted-dark">انتخاب‌های زیور و بسته‌بندی را بازنشانی می‌کند. سفارشی ثبت نمی‌شود.</p>
+            <p className="mt-3 text-muted-dark text-[15px] sm:text-base leading-[1.9]">انتخاب‌های زیور و بسته‌بندی را بازنشانی می‌کند. سفارشی ثبت نمی‌شود.</p>
           </aside>
         </div>
       </div>

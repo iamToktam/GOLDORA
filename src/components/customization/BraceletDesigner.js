@@ -43,11 +43,11 @@ export default function BraceletDesigner() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-champagne-dark">۲ · آویز بیفزایید</p>
-              <h2 id="charm-palette-title" className="mt-3 font-serif text-3xl text-ink">آن را مال خود کنید</h2>
+              <h2 id="charm-palette-title" className="mt-3 font-serif text-ink section-title">آن را مال خود کنید</h2>
             </div>
-            <span className="shrink-0 text-xs text-muted-dark">{formatNumber(state.charms.length)} آویز</span>
+            <span className="shrink-0 text-[14px] text-muted-dark">{formatNumber(state.charms.length)} آویز</span>
           </div>
-          <p className="mt-3 text-sm leading-6 text-muted-dark">
+          <p className="mt-3 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             یک آویز بیفزایید تا حرکت آن را در پیش‌نمایش تعاملی دستبند ببینید.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -66,10 +66,10 @@ export default function BraceletDesigner() {
                   <svg viewBox="-32 -32 64 64" aria-hidden="true" className="mx-auto h-12 w-12">
                     <CharmShape shape={option.shape} letter={letter} color="#a78657" />
                   </svg>
-                  <span className="mt-3 block font-serif text-xl text-ink">{option.name}</span>
-                  <span className="mt-1 block text-[0.62rem] text-muted-dark">+ {formatPrice(option.price)}</span>
+                  <span className="mt-3 block font-serif text-ink card-title">{option.name}</span>
+                  <span className="mt-1 block text-[14px] text-muted-dark">+ {formatPrice(option.price)}</span>
                   {count > 0 ? (
-                    <span className="mt-2 block text-[0.58rem] text-champagne-dark">
+                    <span className="mt-2 block text-[14px] text-champagne-dark">
                       انتخاب‌شده ×{formatNumber(count)}
                     </span>
                   ) : null}
@@ -78,7 +78,7 @@ export default function BraceletDesigner() {
             })}
           </div>
           <div className="soft-panel mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-            <label htmlFor="charm-letter" className="text-xs text-ink">حرف برای آویز بعدی</label>
+            <label htmlFor="charm-letter" className="text-[14px] text-ink">حرف برای آویز بعدی</label>
             <input
               id="charm-letter"
               value={letter}
@@ -89,17 +89,17 @@ export default function BraceletDesigner() {
               aria-describedby="charm-letter-help"
               className="h-11 w-20 border border-line bg-ivory text-center font-serif text-2xl text-ink focus:border-champagne"
             />
-            <span id="charm-letter-help" className="text-xs leading-5 text-muted-dark">حروف انگلیسی را انتخاب کنید، سپس حرف دلخواه را از بخش بالا برگزینید.</span>
+            <span id="charm-letter-help" className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">حروف انگلیسی را انتخاب کنید، سپس حرف دلخواه را از بخش بالا برگزینید.</span>
           </div>
         </section>
 
         <section aria-labelledby="added-charms-title" className="border-t border-line pt-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 id="added-charms-title" className="font-serif text-3xl text-ink">آویزهای شما</h2>
-            <span className="text-xs text-muted-dark">{formatNumber(state.charms.length)} انتخاب‌شده</span>
+            <h2 id="added-charms-title" className="font-serif text-ink section-title">آویزهای شما</h2>
+            <span className="text-[14px] text-muted-dark">{formatNumber(state.charms.length)} انتخاب‌شده</span>
           </div>
           {state.charms.length === 0 ? (
-            <p className="empty-state mt-5 p-5 text-sm leading-6 text-muted-dark">هنوز آویزی انتخاب نشده است. زنجیر شما آماده است؛ نخستین آویز را اضافه کنید.</p>
+            <p className="empty-state mt-5 p-5 text-muted-dark text-[15px] sm:text-base leading-[1.9]">هنوز آویزی انتخاب نشده است. زنجیر شما آماده است؛ نخستین آویز را اضافه کنید.</p>
           ) : (
             <ol className="mt-5 space-y-3">
               {state.charms.map((charm, index) => {
@@ -111,8 +111,8 @@ export default function BraceletDesigner() {
                         <CharmShape shape={charm.shape} letter={charm.letter} color="#a78657" />
                       </svg>
                       <div>
-                        <p className="font-serif text-xl text-ink">{label}</p>
-                        <p className="mt-1 text-xs text-muted-dark">{formatPrice(charm.price)}</p>
+                        <p className="font-serif text-ink card-title">{label}</p>
+                        <p className="mt-1 text-[14px] text-muted-dark">{formatPrice(charm.price)}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
@@ -138,7 +138,7 @@ export default function BraceletDesigner() {
                         type="button"
                         aria-label={`حذف ${label}`}
                         onClick={() => dispatch({ type: "removeCharm", id: charm.id })}
-                        className="min-h-11 border border-line px-3 py-3 text-[0.62rem] text-muted-dark transition-colors hover:border-champagne hover:text-champagne-dark"
+                        className="min-h-11 border border-line px-3 py-3 text-[14px] text-muted-dark transition-colors hover:border-champagne hover:text-champagne-dark"
                       >
                         حذف
                       </button>
@@ -156,7 +156,7 @@ export default function BraceletDesigner() {
           <BraceletPreview chain={state.chain} charms={state.charms} />
         </div>
         <PriceSummary price={price} onReset={resetDesign}>
-          <dl className="space-y-3 text-xs">
+          <dl className="space-y-3 text-[15px] sm:text-base leading-[1.9]">
             <div className="flex justify-between gap-4">
               <dt className="text-muted-dark">زنجیر</dt>
               <dd className="text-end text-ink">{state.chain.name}</dd>
@@ -168,7 +168,7 @@ export default function BraceletDesigner() {
               </dd>
             </div>
           </dl>
-          <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-muted-dark">
+          <p className="mt-4 border-t border-line pt-4 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             زنجیر {formatPrice(state.chain.price)} + آویز {formatPrice(price - state.chain.price)}
           </p>
         </PriceSummary>
