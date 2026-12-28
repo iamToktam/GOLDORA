@@ -5,6 +5,11 @@ const columnStyles = {
   4: "md:grid-cols-3 lg:grid-cols-4",
 };
 
+const sizesByColumns = {
+  3: "(max-width: 767px) 50vw, 33vw",
+  4: "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw",
+};
+
 export default function ProductGrid({ products, columns = 4, priority = false }) {
   return (
     <div
@@ -17,6 +22,7 @@ export default function ProductGrid({ products, columns = 4, priority = false })
           key={product.slug}
           product={product}
           priority={priority && index < 4}
+          sizes={sizesByColumns[columns] || sizesByColumns[4]}
         />
       ))}
     </div>

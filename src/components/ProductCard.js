@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 
-export default function ProductCard({ product, priority = false }) {
+export default function ProductCard({ product, priority = false, sizes }) {
   return (
     <article className="group min-w-0">
       <Link
@@ -15,7 +15,10 @@ export default function ProductCard({ product, priority = false }) {
             alt={product.imageAlt || product.name}
             fill
             priority={priority}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes={
+              sizes ||
+              "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            }
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         </div>

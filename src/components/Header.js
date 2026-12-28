@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { products } from "@/data/products";
+import { isCurrentPath, normalizePath } from "@/lib/navigation";
 import CartDrawer from "./CartDrawer";
+import useDrawer from "@/hooks/useDrawer";
 import { ArrowRight, CloseIcon } from "./Icons";
 
 const CART_STORAGE_KEY = "goldora_cart_v1";
@@ -13,7 +15,9 @@ const navigation = [
   { href: "/", label: "Home" },
   { href: "/collection", label: "Collection" },
   { href: "/customize", label: "Atelier" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/journal/choosing-gold-jewelry-as-a-gift", label: "Journal" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const categoryLinks = [
@@ -22,14 +26,6 @@ const categoryLinks = [
   { href: "/collection/earrings", label: "Earrings" },
   { href: "/collection/bracelets", label: "Bracelets" },
 ];
-
-function isCurrentPath(pathname, href) {
-  if (href === "/") return pathname === "/";
-  if (href === "/collection") {
-    return pathname.startsWith("/collection") || pathname.startsWith("/product/");
-  }
-  return pathname.startsWith(href);
-}
 
 function getDefaultSampleCart() {
   const sampleOne = products.find(
@@ -124,22 +120,35 @@ function BagIcon({ className = "h-[18px] w-[18px]" }) {
 
 export default function Header() {
   const pathname = usePathname();
-  const normalizedPathname = pathname?.replace(/\/+$/, "") || "";
-  const showNavigation = normalizedPathname !== "/faq";
+  const currentPath = normalizePath(pathname);
+  const showNavigation = currentPath !== "/faq";
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
   const menuButtonRef = useRef(null);
+  const menuPanelRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeCart = useCallback(() => setCartOpen(false), []);
 
   const totalBagCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const currentProduct = products.find(
+    (product) => currentPath === `/product/${product.slug}`,
+  );
+
+  useDrawer({
+    open: menuOpen,
+    onClose: closeMenu,
+    panelRef: menuPanelRef,
+    initialFocusRef: closeButtonRef,
+  });
 
   const syncCart = useCallback(() => {
     setCartItems(readCartFromStorage());
   }, []);
 
   useEffect(() => {
-    syncCart();
+    const initialCartFrame = window.requestAnimationFrame(syncCart);
 
     function handleCartUpdated() {
       syncCart();
@@ -156,6 +165,7 @@ export default function Header() {
     window.addEventListener("storage", handleCartUpdated);
 
     return () => {
+      window.cancelAnimationFrame(initialCartFrame);
       window.removeEventListener("goldora:cart-updated", handleCartUpdated);
       window.removeEventListener("goldora:open-cart", handleOpenCart);
       window.removeEventListener("storage", handleCartUpdated);
@@ -163,36 +173,16 @@ export default function Header() {
   }, [syncCart]);
 
   useEffect(() => {
-    setMenuOpen(false);
+    const routeFrame = window.requestAnimationFrame(() => {
+      setMenuOpen(false);
+      setCartOpen(false);
+    });
+    return () => window.cancelAnimationFrame(routeFrame);
   }, [pathname]);
 
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [menuOpen]);
-
   function openMenu() {
+    setCartOpen(false);
     setMenuOpen(true);
-    if (typeof window !== "undefined") {
-      window.requestAnimationFrame(() => {
-        closeButtonRef.current?.focus();
-      });
-    }
   }
 
   function persistCart(nextItems) {
@@ -233,7 +223,7 @@ export default function Header() {
           <Link
             href="/"
             aria-label="GOLDORA home"
-            className="font-serif text-xl uppercase tracking-[0.24em] text-ink transition-opacity hover:opacity-70 sm:text-2xl"
+            className="inline-flex min-h-11 items-center font-serif text-lg uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-70 sm:text-2xl sm:tracking-[0.24em]"
           >
             GOLDORA
           </Link>
@@ -242,16 +232,16 @@ export default function Header() {
           {showNavigation ? (
             <nav
               aria-label="Main navigation"
-              className="hidden items-center gap-9 md:flex lg:gap-11"
+              className="hidden items-center gap-6 lg:flex xl:gap-9"
             >
               {navigation.map((item) => {
-                const current = isCurrentPath(pathname, item.href);
+                const current = isCurrentPath(currentPath, item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`relative inline-flex min-h-11 items-center text-[0.68rem] font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 ${
+                    className={`relative inline-flex min-h-11 items-center text-[0.62rem] font-medium uppercase tracking-[0.16em] transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 xl:text-[0.68rem] xl:tracking-[0.2em] ${
                       current
                         ? "text-ink after:scale-x-100"
                         : "text-ink/75 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
@@ -269,7 +259,10 @@ export default function Header() {
             <Link
               href="/account"
               aria-label="Account"
-              className="inline-flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-65"
+              aria-current={currentPath === "/account" ? "page" : undefined}
+              className={`inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-65 ${
+                currentPath === "/account" ? "text-champagne-dark" : "text-ink"
+              }`}
             >
               <AccountIcon />
             </Link>
@@ -277,8 +270,14 @@ export default function Header() {
             <button
               type="button"
               aria-label={`Open shopping bag (${totalBagCount} items)`}
-              onClick={() => setCartOpen(true)}
-              className="relative inline-flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-65"
+              aria-haspopup="dialog"
+              aria-expanded={cartOpen}
+              aria-controls="cart-drawer"
+              onClick={() => {
+                setMenuOpen(false);
+                setCartOpen(true);
+              }}
+              className="relative inline-flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-65"
             >
               <BagIcon />
               {totalBagCount > 0 ? (
@@ -296,8 +295,9 @@ export default function Header() {
                 aria-label={menuOpen ? "Close navigation" : "Open navigation"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-drawer"
+                aria-haspopup="dialog"
                 onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-                className="ml-1 inline-flex min-h-11 items-center gap-2 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70 md:hidden"
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-70 sm:px-0 lg:hidden"
               >
                 <span className="sr-only sm:not-sr-only">Menu</span>
                 <svg
@@ -316,24 +316,25 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile and tablet Slide-Over Drawer */}
       {showNavigation && menuOpen ? (
-        <div
-          className="fixed inset-0 z-[60] md:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
-          {/* Dimmed Backdrop */}
-          <div
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label="Close navigation backdrop"
             className="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
           />
 
-          {/* Drawer Panel */}
           <div
             id="mobile-drawer"
-            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto bg-ivory px-7 py-6 text-ink shadow-2xl"
+            ref={menuPanelRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-7 py-6 text-ink shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-line pb-5">
@@ -344,8 +345,8 @@ export default function Header() {
                   ref={closeButtonRef}
                   type="button"
                   aria-label="Close navigation"
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-65"
+                  onClick={closeMenu}
+                  className="inline-flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-65"
                 >
                   <CloseIcon className="h-5 w-5" />
                 </button>
@@ -353,14 +354,14 @@ export default function Header() {
 
               <nav aria-label="Mobile links" className="mt-6 flex flex-col">
                 {navigation.map((item) => {
-                  const current = isCurrentPath(pathname, item.href);
+                  const current = isCurrentPath(currentPath, item.href);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={closeMenu}
                       aria-current={current ? "page" : undefined}
-                      className={`border-b border-line/70 py-4 font-serif text-2xl uppercase tracking-[0.04em] transition-colors hover:text-champagne-dark ${
+                      className={`flex min-h-11 items-center border-b border-line/70 py-3 font-serif text-xl uppercase tracking-[0.04em] transition-colors hover:text-champagne-dark ${
                         current ? "text-champagne-dark" : "text-ink"
                       }`}
                     >
@@ -372,19 +373,27 @@ export default function Header() {
 
               <div className="mt-8">
                 <p className="eyebrow text-muted-dark">Categories</p>
-                <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
-                  {categoryLinks.map((cat) => (
-                    <li key={cat.href}>
-                      <Link
-                        href={cat.href}
-                        onClick={() => setMenuOpen(false)}
-                        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink/85 transition-colors hover:text-champagne-dark"
-                      >
-                        <span>{cat.label}</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </li>
-                  ))}
+                <ul className="mt-2 grid grid-cols-2 gap-x-4">
+                  {categoryLinks.map((cat) => {
+                    const current =
+                      cat.href === `/collection/${currentProduct?.category}` ||
+                      isCurrentPath(currentPath, cat.href);
+                    return (
+                      <li key={cat.href}>
+                        <Link
+                          href={cat.href}
+                          onClick={closeMenu}
+                          aria-current={current ? "page" : undefined}
+                          className={`inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.16em] transition-colors hover:text-champagne-dark ${
+                            current ? "text-champagne-dark" : "text-ink/85"
+                          }`}
+                        >
+                          <span>{cat.label}</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
@@ -392,7 +401,7 @@ export default function Header() {
             <div className="mt-10 border-t border-line pt-6">
               <Link
                 href="/customize/gift"
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
                 className="btn btn-primary w-full"
               >
                 <span>Gift Studio</span>
@@ -403,14 +412,16 @@ export default function Header() {
         </div>
       ) : null}
 
-      {/* Shopping Bag Slide-Over Drawer */}
-      <CartDrawer
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        items={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-      />
+      {/* Mounting on open also resets the frontend-only checkout preview. */}
+      {cartOpen ? (
+        <CartDrawer
+          open={cartOpen}
+          onClose={closeCart}
+          items={cartItems}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+        />
+      ) : null}
     </>
   );
 }

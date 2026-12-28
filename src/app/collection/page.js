@@ -42,7 +42,7 @@ export default function CollectionPage() {
         aria-label="Collection categories"
         className="border-b border-line bg-ivory"
       >
-        <div className="shell flex gap-x-8 gap-y-3 overflow-x-auto py-3 text-[0.65rem] font-medium uppercase tracking-[0.2em] sm:flex-wrap sm:py-4">
+        <div className="shell flex flex-wrap gap-x-6 gap-y-1 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] sm:gap-x-8 sm:py-3">
           {categories.map((category) => (
             <Link
               key={category.slug}

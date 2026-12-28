@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   ArrowRight,
   ChevronDownIcon,
@@ -80,13 +80,23 @@ const faqGroups = [
 ];
 
 function FaqItem({ item, initiallyOpen = false }) {
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
+  const answerId = useId();
+
   return (
-    <details className="group border-b border-line py-5" open={initiallyOpen}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base text-ink transition-colors hover:text-champagne-dark [&::-webkit-details-marker]:hidden">
+    <details
+      className="group border-b border-line py-5"
+      open={isOpen}
+      onToggle={(event) => setIsOpen(event.currentTarget.open)}
+    >
+      <summary
+        aria-controls={answerId}
+        className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base text-ink transition-colors hover:text-champagne-dark [&::-webkit-details-marker]:hidden"
+      >
         <span>{item.question}</span>
         <ChevronDownIcon className="h-4 w-4 shrink-0 text-champagne-dark transition-transform duration-200 group-open:rotate-180" />
       </summary>
-      <div className="pr-8 pt-4">
+      <div id={answerId} className="pr-8 pt-4">
         <p className="text-sm leading-7 text-muted-dark">{item.answer}</p>
       </div>
     </details>
@@ -146,6 +156,7 @@ export default function FaqPage() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search questions..."
+                  aria-controls="faq-results"
                   className="min-h-12 w-full rounded border border-line bg-ivory py-3 pl-11 pr-4 text-sm text-ink placeholder:text-muted-dark focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark"
                 />
               </div>
@@ -163,9 +174,10 @@ export default function FaqPage() {
                     key={category.id}
                     type="button"
                     data-category={category.id}
-                    aria-current={active ? "true" : undefined}
+                    aria-pressed={active}
+                    aria-controls="faq-results"
                     onClick={() => setActiveCategory(category.id)}
-                    className={`rounded-full px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.12em] transition-colors ${
+                    className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.12em] transition-colors ${
                       active
                         ? "bg-ink text-ivory"
                         : "bg-cream/50 text-muted-dark hover:text-ink"
@@ -187,6 +199,7 @@ export default function FaqPage() {
               visibleGroups.map((group, groupIndex) => (
                 <section
                   key={group.id}
+                  id={`faq-${group.id}`}
                   data-section-category={group.id}
                   aria-labelledby={`faq-group-${group.id}`}
                 >

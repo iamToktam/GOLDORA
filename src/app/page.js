@@ -23,14 +23,14 @@ export default function HomePage() {
   );
 
   return (
-    <main className="overflow-hidden bg-ivory">
+    <main className="bg-ivory">
       {/* 1. Editorial Hero Section */}
       <section className="relative bg-stone text-ink">
         <div className="shell pb-12 pt-4 sm:pb-16 lg:pb-20">
           {/* Massive Full-Width Display Wordmark */}
           <h1
             aria-label="GOLDORA"
-            className="relative z-20 select-none text-center font-serif text-[19vw] font-normal uppercase leading-[0.82] tracking-[-0.03em] text-ink lg:text-[17vw] 2xl:text-[16rem]"
+            className="relative z-20 select-none text-center font-serif text-[17vw] font-normal uppercase leading-[0.82] tracking-[-0.03em] text-ink lg:text-[16vw] 2xl:text-[16rem]"
           >
             GOLDORA
           </h1>
@@ -132,7 +132,7 @@ export default function HomePage() {
                 src="/images/atelier-wide.png"
                 alt="Artisan carefully crafting a piece of gold jewelry by hand"
                 fill
-                sizes="(max-width: 1024px) 100vw, 48vw"
+                sizes="(max-width: 1023px) 100vw, 48vw"
                 className="object-cover object-center"
               />
             </div>
@@ -143,9 +143,9 @@ export default function HomePage() {
       {/* 3. Categories Section ("OUR PRODUCTS") */}
       <section
         aria-labelledby="our-products-heading"
-        className="w-full bg-[#FAF7F2] px-6 py-12 text-ink lg:px-12"
+        className="w-full bg-[#FAF7F2] py-12 text-ink sm:py-16"
       >
-        <div className="mx-auto w-full max-w-[1280px]">
+        <div className="shell">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2
@@ -224,6 +224,7 @@ export default function HomePage() {
                 key={product.slug}
                 product={product}
                 priority={index < 4}
+                sizes="(max-width: 1023px) 50vw, 25vw"
               />
             ))}
           </div>
