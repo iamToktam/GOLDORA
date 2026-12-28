@@ -7,6 +7,7 @@ export default function CollectionHero({
   image,
   imageAlt,
   imagePosition = "center",
+  imageAspect = "aspect-[4/4.3]",
   children,
 }) {
   return (
@@ -26,7 +27,9 @@ export default function CollectionHero({
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
 
-        <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-tl-[100px] bg-cream sm:rounded-tl-[160px] lg:rounded-tl-[200px]">
+        <div
+          className={`relative w-full overflow-hidden rounded-tl-[100px] bg-cream sm:rounded-tl-[160px] lg:rounded-tl-[200px] ${imageAspect}`}
+        >
           <Image
             src={image}
             alt={imageAlt}

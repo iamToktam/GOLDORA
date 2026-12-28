@@ -12,6 +12,9 @@ import {
 } from "@/lib/structured-data";
 
 const giftGuidePath = "/journal/choosing-gold-jewelry-as-a-gift";
+const giftGuideImage = "/images/journal-gift-guide.webp";
+const giftGuideImageAlt =
+  "Gold jewelry arranged in an open gift box with a pouch and card";
 const featuredGiftProduct =
   products.find((product) => product.category === "necklaces") || products[0];
 const giftGuideDescription =
@@ -25,15 +28,15 @@ export const metadata = createPageMetadata({
   title: "Gold Jewelry Gift Guide",
   description: giftGuideDescription,
   path: giftGuidePath,
-  image: "/images/gift-main.webp",
-  imageAlt: "Gold jewelry arranged for a thoughtful GOLDORA gift guide",
+  image: giftGuideImage,
+  imageAlt: giftGuideImageAlt,
 });
 
 const articleData = articleStructuredData({
   title: "Choosing Gold Jewelry as a Gift",
   description: giftGuideDescription,
   path: giftGuidePath,
-  image: "/images/gift-main.webp",
+  image: giftGuideImage,
 });
 
 export default function GiftGuidePage() {
@@ -55,8 +58,9 @@ export default function GiftGuidePage() {
           </>
         }
         description="A thoughtful guide to finding a piece with meaning, from the metal and the silhouette to the small details that make it personal."
-        image="/images/gift-main.webp"
-        imageAlt="Gold jewelry styled in a soft, warm editorial portrait"
+        image={giftGuideImage}
+        imageAlt={giftGuideImageAlt}
+        imageAspect="aspect-[4/3] lg:aspect-[16/9]"
       >
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted-dark">
           <span>Gift guide</span>
