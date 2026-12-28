@@ -8,19 +8,19 @@ export default function DesignerShell({ eyebrow, title, description, children })
         <div className="flex flex-col gap-4 border-b border-line pb-7 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/customize"
-            className="inline-flex min-h-11 w-fit items-center gap-2 text-[0.62rem] text-muted-dark transition-colors hover:text-champagne-dark"
+            className="inline-flex min-h-11 w-fit items-center gap-2 text-[14px] text-muted-dark transition-colors hover:text-champagne-dark"
           >
             <ArrowLeft className="h-4 w-4" /> بازگشت به آتلیه
           </Link>
-          <span className="w-fit border border-line px-3 py-2 text-[0.56rem] text-champagne-dark">پیش‌نمایش تعاملی دوبعدی · فقط نمایشی</span>
+          <span className="w-fit border border-line px-3 py-2 text-[14px] text-champagne-dark">پیش‌نمایش تعاملی دوبعدی · فقط نمایشی</span>
         </div>
         <div className="mt-10 max-w-4xl border-b border-line pb-10 sm:mt-12">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-champagne" />
             <p className="eyebrow text-champagne-dark">{eyebrow}</p>
           </div>
-          <h1 className="display-title mt-6 text-5xl text-ink sm:text-6xl lg:text-7xl">{title}</h1>
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">{description}</p>
+          <h1 className="mt-6 text-ink hero-title">{title}</h1>
+          <p className="mt-6 max-w-2xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">{description}</p>
         </div>
         {children}
       </div>

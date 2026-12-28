@@ -8,7 +8,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
   const hasRibbon = gift.boxStyle.id === "ribbon";
   const engraving = gift.engraving.trim();
   const engravingText = engraving || "حکاکی شما";
-  const engravingSize = engravingText.length > 18 ? 17 : engravingText.length > 12 ? 22 : 28;
+  const engravingSize = engravingText.length > 18 ? 20 : engravingText.length > 12 ? 22 : 28;
   const ribbonColor = gift.boxColor.id === "ink" ? "#c5a46a" : "#faf8f3";
   const jewelryLabel = isNecklace ? "گردنبند اسمی" : "دستبند";
 
@@ -20,7 +20,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
       aria-label={`پیش‌نمایش تعاملی بسته هدیه با ${jewelryLabel}، ${gift.boxStyle.name} به رنگ ${gift.boxColor.name}${engraving ? `، حکاکی‌شده ${engraving}` : ""}${gift.includeCard ? `، و ${gift.cardStyle.name} کارت هدیه` : "، بدون کارت هدیه"}`}
     >
       <rect width="800" height="600" fill="#f1eadf" />
-      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+      <text className="preview-caption preview-caption-gift" x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14" letterSpacing="0">
         بسته هدیه · پیش‌نمایش تعاملی دوبعدی
       </text>
 
@@ -30,6 +30,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
             cardStyle={gift.cardStyle}
             recipient={gift.recipient}
             message={gift.message}
+            thumbnail
           />
         </g>
       ) : (
@@ -43,7 +44,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
             stroke="#b8ad9d"
             strokeDasharray="5 7"
           />
-          <text x="665" y="380" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
+          <text className="preview-caption preview-caption-gift" x="665" y="380" textAnchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14">
             بدون کارت هدیه
           </text>
         </g>
@@ -78,6 +79,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
             font={necklace.font}
             gold={necklace.gold}
             idPrefix="gift-necklace"
+            thumbnail
           />
         </g>
       ) : (
@@ -93,6 +95,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
       )}
       <path d="M135 120H485L472 205H148Z" fill={gift.boxColor.interiorValue} opacity="0.35" />
       <text
+        className="preview-engraving"
         x="310"
         y="165"
         textAnchor="middle"
@@ -108,7 +111,7 @@ export default function GiftPackagePreview({ gift, bracelet, necklace }) {
         {engravingText}
       </text>
 
-      <text x="400" y="565" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
+      <text className="preview-caption preview-caption-gift" x="400" y="565" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14">
         {gift.boxStyle.name} · {gift.boxColor.name} · {gift.includeCard ? gift.cardStyle.name : "بدون کارت هدیه"}
       </text>
     </svg>

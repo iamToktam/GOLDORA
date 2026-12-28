@@ -75,7 +75,7 @@ export default function Footer() {
               <p>زیورآلات، شخصی‌سازی‌شده.</p>
               <p>قطعات ماندگار. جزئیات با معنا.</p>
             </div>
-            <address className="mt-5 text-xs leading-5 text-muted-dark not-italic">
+            <address className="mt-5 text-[14px] leading-5 text-muted-dark not-italic">
               <p>
                 ۴۱۸ مرسر استریت، واحد ۳ب
                 <br />
@@ -106,7 +106,7 @@ export default function Footer() {
           >
             {footerSections.map((section) => (
               <div key={section.title}>
-                <h2 className="mb-2 font-sans text-[13px] font-semibold text-champagne-dark">
+                <h2 className="mb-2 font-sans text-[14px] font-medium text-champagne-dark">
                   {section.title}
                 </h2>
                 <ul className="text-[14px] leading-[1.5] text-ink sm:text-[15px] lg:text-[14px]">
@@ -138,7 +138,7 @@ export default function Footer() {
 
         <div className="py-7 text-center lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-10 lg:text-start">
           <div className="mx-auto max-w-md lg:mx-0">
-            <h2 className="font-sans text-sm font-semibold text-champagne-dark">
+            <h2 className="font-sans text-sm font-medium text-champagne-dark">
               نامه GOLDORA
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-dark">
@@ -150,7 +150,7 @@ export default function Footer() {
 
         <hr className="border-0 border-t border-line" />
 
-        <div className="flex flex-col gap-3 pt-6 text-center text-[13px] leading-relaxed text-muted-dark sm:flex-row sm:items-center sm:justify-between sm:text-start">
+        <div className="flex flex-col gap-3 pt-6 text-center text-[14px] leading-relaxed text-muted-dark sm:flex-row sm:items-center sm:justify-between sm:text-start">
           <span>© ۲۰۲۶ <span dir="ltr">GOLDORA</span></span>
           <a
             href="#top"

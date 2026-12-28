@@ -10,6 +10,7 @@ export function NameNecklaceArtwork({
   font,
   gold,
   idPrefix = "necklace",
+  thumbnail = false,
 }) {
   const chainStyle = getChainStyle(chain);
   const gradientId = `${idPrefix}-chain-gold`;
@@ -54,21 +55,24 @@ export function NameNecklaceArtwork({
       <line x1="320" y1="345" x2="320" y2="365" stroke={gold.value} strokeWidth="3" />
       <g transform="translate(320 410)">
         <PendantShape shape={plate.id} color={gold.value} />
-        <text
-          x="0"
-          y="7"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="#20221f"
-          fontFamily={font.family}
-          fontSize={fontSize}
-          fontWeight="500"
-          letterSpacing="0"
-          textLength={textLength}
-          lengthAdjust="spacingAndGlyphs"
-        >
-          {displayName}
-        </text>
+        {!thumbnail ? (
+          <text
+            className="necklace-name-text"
+            x="0"
+            y="7"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="#20221f"
+            fontFamily={font.family}
+            fontSize={fontSize}
+            fontWeight="500"
+            letterSpacing="0"
+            textLength={textLength}
+            lengthAdjust="spacingAndGlyphs"
+          >
+            {displayName}
+          </text>
+        ) : null}
       </g>
     </g>
   );
@@ -98,10 +102,10 @@ export default function NameNecklacePreview({
         gold={gold}
         idPrefix={idPrefix}
       />
-      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+      <text className="preview-caption preview-caption-chain" x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14" letterSpacing="0">
         پیش‌نمایش تعاملی دوبعدی
       </text>
-      <text x="320" y="480" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
+      <text className="preview-caption preview-caption-chain" x="320" y="480" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14">
         {plate.name} · {font.name} · {gold.name}
       </text>
     </svg>

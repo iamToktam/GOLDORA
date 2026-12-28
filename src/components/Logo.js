@@ -10,7 +10,7 @@ export default function Logo({ className = "" }) {
       <span className="font-serif text-[1.7rem] transition-opacity group-hover:opacity-75 sm:text-[1.85rem]">
         <span dir="ltr">GOLDORA</span>
       </span>
-      <span className="mt-2 text-[0.5rem] opacity-70">
+      <span className="mt-2 text-[14px] opacity-70">
         زیورآلات ظریف
       </span>
     </Link>

@@ -98,7 +98,7 @@ function FaqItem({ item, initiallyOpen = false }) {
         <ChevronDownIcon className="h-4 w-4 shrink-0 text-champagne-dark transition-transform duration-200 group-open:rotate-180" />
       </summary>
       <div id={answerId} className="pe-8 pt-4">
-        <p className="text-sm leading-7 text-muted-dark">{item.answer}</p>
+        <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">{item.answer}</p>
       </div>
     </details>
   );
@@ -132,10 +132,10 @@ export default function FaqPage() {
       <section className="border-b border-line bg-travertine">
         <div className="shell py-20 text-center sm:py-24 lg:py-28">
           <p className="eyebrow text-champagne-dark">خدمات مشتریان · پاسخ‌ها</p>
-          <h1 className="mt-6 font-serif text-5xl leading-[1.35] text-ink sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="mt-6 font-serif text-ink hero-title">
             پرسش‌های متداول
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-dark sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             هر آنچه باید درباره طلای توپر ۱۸ عیار، زمان ساخت اختصاصی آتلیه، ارسال بیمه‌شده و نگهداری مادام‌العمر بدانید.
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function FaqPage() {
                     aria-pressed={active}
                     aria-controls="faq-results"
                     onClick={() => setActiveCategory(category.id)}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.65rem] font-medium transition-colors ${
+                    className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${
  active
  ? "bg-ink text-ivory"
  : "bg-cream/50 text-muted-dark hover:text-ink"
@@ -190,7 +190,7 @@ export default function FaqPage() {
             </div>
           </div>
 
-          <p className="mt-5 text-xs text-muted-dark" aria-live="polite">
+          <p className="mt-5 text-[14px] text-muted-dark" aria-live="polite">
             {formatNumber(visibleCount)} {visibleCount === 1 ? "پرسش" : "پرسش‌ها"}
           </p>
 
@@ -205,7 +205,7 @@ export default function FaqPage() {
                 >
                   <h2
                     id={`faq-group-${group.id}`}
-                    className="mb-4 font-serif text-2xl text-champagne-dark"
+                    className="mb-4 font-serif text-champagne-dark section-title"
                   >
                     {group.title}
                   </h2>
@@ -235,10 +235,10 @@ export default function FaqPage() {
               <p className="eyebrow text-champagne-dark">
                 پشتیبانی شخصی
               </p>
-              <h2 className="mt-3 font-serif text-2xl text-ink">
+              <h2 className="mt-3 font-serif text-ink section-title">
                 هنوز پرسشی دارید؟
               </h2>
-              <p className="mt-2 text-sm leading-6 text-muted-dark">
+              <p className="mt-2 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 متخصصان زیور ما برای سایزبندی، هدیه یا سفارش اختصاصی آماده کمک هستند.
               </p>
             </div>

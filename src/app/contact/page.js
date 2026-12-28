@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, MailIcon } from "@/components/Icons";
 
 const labelClassName =
-  "block text-[0.65rem] font-medium text-champagne-dark";
+  "block text-[14px] font-medium text-champagne-dark";
 const inputClassName =
   "min-h-12 w-full rounded border border-line bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted-dark focus:border-champagne-dark focus:outline-none focus:ring-1 focus:ring-champagne-dark";
 
@@ -35,10 +35,10 @@ export default function ContactPage() {
           <p className="eyebrow text-champagne-dark">
             خدمات مشتریان و پشتیبانی
           </p>
-          <h1 className="mt-6 font-serif text-5xl leading-[1.35] text-ink sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="mt-6 font-serif text-ink hero-title">
             تماس با ما
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-dark sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             چه در حال سفارش یک یادبود اختصاصی باشید، چه پیگیری سفارش یا هماهنگی بازدید خصوصی از سالن، متخصصان ما در خدمت شما هستند.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function ContactPage() {
               <p className="eyebrow text-champagne-dark">پیام به ما</p>
               <h2
                 id="contact-form-heading"
-                className="mt-3 font-serif text-4xl leading-none text-ink sm:text-5xl"
+                className="mt-3 font-serif text-ink section-title"
               >
                 ارسال پرسش
               </h2>
@@ -138,7 +138,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xs text-sm leading-6 text-muted-dark">
+                <p className="max-w-xs text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   فقط نسخه نمایشی — پیامی ارسال نمی‌شود.
                 </p>
                 <button
@@ -153,7 +153,7 @@ export default function ContactPage() {
               {status ? (
                 <p
                   role="status"
-                  className="rounded border border-line bg-ivory p-4 text-sm leading-6 text-champagne-dark"
+                  className="rounded border border-line bg-ivory p-4 text-champagne-dark text-[15px] sm:text-base leading-[1.9]"
                 >
                   {status}
                 </p>
@@ -167,15 +167,15 @@ export default function ContactPage() {
           >
             <article className="rounded-lg border border-line bg-ivory p-8">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-serif text-2xl text-ink">
+                <h2 className="font-serif text-ink section-title">
                   پشتیبانی مشتریان
                 </h2>
                 <MailIcon className="h-5 w-5 shrink-0 text-champagne-dark" />
               </div>
-              <p className="mt-3 text-sm leading-6 text-muted-dark">
+              <p className="mt-3 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 دوشنبه تا شنبه، ۱۰:۰۰ تا ۱۸:۰۰ به وقت شرق آمریکا
               </p>
-              <div className="mt-5 flex flex-col items-start text-sm leading-6 text-ink">
+              <div className="mt-5 flex flex-col items-start text-ink text-[15px] sm:text-base leading-[1.9]">
                 <a
                   href="mailto:concierge@goldora-atelier.com"
                   className="inline-flex min-h-11 items-center break-words transition-colors hover:text-champagne-dark"
@@ -193,17 +193,17 @@ export default function ContactPage() {
 
             <article className="rounded-lg border border-line bg-cream/40 p-8">
               <p className="eyebrow text-champagne-dark">با وقت قبلی</p>
-              <h2 className="mt-3 font-serif text-2xl text-ink">
+              <h2 className="mt-3 font-serif text-ink section-title">
                 آتلیه مرسر استریت
               </h2>
-              <p className="mt-4 text-sm leading-7 text-muted-dark">
+              <p className="mt-4 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 ۴۱۸ مرسر استریت، واحد ۳ب
                 <br />
                 نیویورک، ایالت نیویورک ۱۰۰۱۳
               </p>
               <a
                 href="#inquiry"
-                className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.65rem] font-medium text-champagne-dark transition-colors hover:text-ink"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 text-[14px] font-medium text-champagne-dark transition-colors hover:text-ink"
               >
                 <span>درخواست بازدید خصوصی</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -212,12 +212,12 @@ export default function ContactPage() {
 
             <article className="rounded-lg border border-line bg-ivory p-8">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-serif text-2xl text-ink">
+                <h2 className="font-serif text-ink section-title">
                   رسانه و نشریات
                 </h2>
                 <MailIcon className="h-5 w-5 shrink-0 text-champagne-dark" />
               </div>
-              <p className="mt-3 text-sm leading-6 text-muted-dark">
+              <p className="mt-3 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 برای درخواست کاتالوگ، امانت نمونه و موضوعات رسانه‌ای:
               </p>
               <a

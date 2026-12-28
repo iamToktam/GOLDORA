@@ -23,7 +23,7 @@ export default function GiftBoxStep({ gift, dispatch }) {
   return (
     <div className="space-y-8">
       <fieldset>
-        <legend className="text-[0.65rem] font-medium text-champagne-dark">استایل جعبه</legend>
+        <legend className="text-[14px] font-medium text-champagne-dark">استایل جعبه</legend>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {giftBoxStyles.map((style) => {
             const isSelected = gift.boxStyle.id === style.id;
@@ -36,10 +36,10 @@ export default function GiftBoxStep({ gift, dispatch }) {
                 className={`border bg-ivory p-4 text-center ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
               >
                 <BoxThumbnail style={style} color={gift.boxColor} />
-                <span className="mt-3 block font-serif text-xl text-ink">{style.name}</span>
-                <span className="mt-2 block text-xs leading-5 text-muted-dark">{style.description}</span>
-                <span className="mt-2 block text-[0.62rem] text-muted-dark">+ {formatPrice(style.price)}</span>
-                {isSelected ? <span className="mt-2 block text-[0.55rem] text-champagne-dark">انتخاب‌شده</span> : null}
+                <span className="mt-3 block font-serif text-ink card-title">{style.name}</span>
+                <span className="mt-2 block text-[14px] leading-5 text-muted-dark">{style.description}</span>
+                <span className="mt-2 block text-[14px] text-muted-dark">+ {formatPrice(style.price)}</span>
+                {isSelected ? <span className="mt-2 block text-[14px] text-champagne-dark">انتخاب‌شده</span> : null}
               </button>
             );
           })}
@@ -47,7 +47,7 @@ export default function GiftBoxStep({ gift, dispatch }) {
       </fieldset>
 
       <fieldset>
-        <legend className="text-[0.65rem] font-medium text-champagne-dark">رنگ جعبه</legend>
+        <legend className="text-[14px] font-medium text-champagne-dark">رنگ جعبه</legend>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {giftBoxColors.map((color) => {
             const isSelected = gift.boxColor.id === color.id;
@@ -60,15 +60,15 @@ export default function GiftBoxStep({ gift, dispatch }) {
                 className={`border bg-ivory p-3 text-start ${isSelected ? "border-champagne bg-champagne/10" : "border-line hover:border-champagne/60"}`}
               >
                 <span className="block h-9 w-9 rounded-full border border-ink/15" style={{ backgroundColor: color.value }} />
-                <span className="mt-3 block text-xs text-ink">{color.name}</span>
-                <span className="mt-1 block text-[0.58rem] text-muted-dark">{color.priceModifier ? `+ ${formatPrice(color.priceModifier)}` : "شامل"}</span>
-                {isSelected ? <span className="mt-2 block text-[0.55rem] text-champagne-dark">انتخاب‌شده</span> : null}
+                <span className="mt-3 block text-[14px] text-ink">{color.name}</span>
+                <span className="mt-1 block text-[14px] text-muted-dark">{color.priceModifier ? `+ ${formatPrice(color.priceModifier)}` : "شامل"}</span>
+                {isSelected ? <span className="mt-2 block text-[14px] text-champagne-dark">انتخاب‌شده</span> : null}
               </button>
             );
           })}
         </div>
       </fieldset>
-      <p className="text-xs leading-5 text-muted-dark">پیش‌نمایش بزرگ بسته با استایل و رنگ جعبه به‌روز می‌شود.</p>
+      <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">پیش‌نمایش بزرگ بسته با استایل و رنگ جعبه به‌روز می‌شود.</p>
     </div>
   );
 }

@@ -84,15 +84,15 @@ export default async function CategoryPage({ params }) {
           <div className="min-w-0">
             <Link
               href="/collection"
-              className="inline-flex min-h-11 items-center text-[0.62rem] text-muted-dark transition-colors hover:text-champagne-dark"
+              className="inline-flex min-h-11 items-center text-[14px] text-muted-dark transition-colors hover:text-champagne-dark"
             >
               → همه قطعات
             </Link>
-            <h2 className="editorial-display mt-2 text-5xl sm:text-7xl lg:text-[5.5rem]">
+            <h2 className="text-stone-display mt-2 section-title">
               {category.name}
             </h2>
           </div>
-          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] text-muted-dark">
+          <p className="w-fit border border-line px-4 py-2 text-[14px] text-muted-dark">
             {formatNumber(categoryProducts.length)} قطعه
           </p>
         </div>
@@ -109,7 +109,7 @@ export default async function CategoryPage({ params }) {
               <Link
                 key={item.slug}
                 href={`/collection/${item.slug}`}
-                className="group flex min-h-16 items-center justify-between border-b border-line font-serif text-3xl text-ink transition-colors hover:text-champagne-dark"
+                className="group flex min-h-16 items-center justify-between border-b border-line font-serif text-ink card-title transition-colors hover:text-champagne-dark"
               >
                 <span>{item.name}</span>
                 <ArrowUpRight className="h-5 w-5 text-champagne-dark transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1" />

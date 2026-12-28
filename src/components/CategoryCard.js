@@ -27,11 +27,11 @@ export default function CategoryCard({ category, index = 0 }) {
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-5 text-ivory sm:p-6">
         <div className="flex min-w-0 flex-col gap-1">
           {subtitle ? (
-            <span className="text-[10px] font-medium text-ivory/80 sm:text-[12px]">
+            <span className="text-[14px] font-medium text-ivory/80 sm:text-[14px]">
               {subtitle}
             </span>
           ) : null}
-          <h3 className="font-serif text-2xl font-normal leading-8">
+          <h3 className="font-serif card-title">
             {title}
           </h3>
         </div>

@@ -43,7 +43,7 @@ export default function CollectionPage() {
         aria-label="دسته‌بندی مجموعه"
         className="border-b border-line bg-ivory"
       >
-        <div className="shell flex flex-wrap gap-x-6 gap-y-1 py-2 text-[0.65rem] font-medium sm:gap-x-8 sm:py-3">
+        <div className="shell flex flex-wrap gap-x-6 gap-y-1 py-2 text-[14px] font-medium sm:gap-x-8 sm:py-3">
           {categories.map((category) => (
             <Link
               key={category.slug}
@@ -63,11 +63,11 @@ export default function CollectionPage() {
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
               <p className="eyebrow text-champagne-dark">برگزیده کامل</p>
             </div>
-            <h2 className="editorial-display mt-4 text-5xl sm:text-7xl lg:text-[5.5rem]">
+            <h2 className="text-stone-display mt-4 section-title">
               همه قطعات
             </h2>
           </div>
-          <p className="w-fit border border-line px-4 py-2 text-[0.62rem] text-muted-dark">
+          <p className="w-fit border border-line px-4 py-2 text-[14px] text-muted-dark">
             {formatNumber(products.length)} قطعه
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function CollectionPage() {
         <div className="shell flex flex-col gap-8 py-16 sm:py-20 md:flex-row md:items-center md:justify-between lg:py-24">
           <div>
             <p className="eyebrow text-champagne-dark">نمی‌دانید از کجا شروع کنید؟</p>
-            <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="mt-4 max-w-2xl font-serif text-ink section-title">
               بگذارید آتلیه قطعه مناسب شما را بیابد.
             </h2>
           </div>

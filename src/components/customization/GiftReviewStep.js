@@ -42,20 +42,20 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
       <div role="status" className="mb-6 flex items-start gap-3 border border-champagne/50 bg-champagne/10 p-4 text-champagne-dark">
         <CheckIcon className="mt-0.5 h-5 w-5 shrink-0" />
         <div>
-          <p className="font-serif text-2xl text-ink">هدیه شما کامل است.</p>
-          <p className="mt-1 text-xs leading-5">جزئیات زیر را بررسی کنید. این فقط یک پیش‌نمایش در مرورگر است؛ سفارشی ثبت نمی‌شود.</p>
+          <p className="font-serif text-ink card-title">هدیه شما کامل است.</p>
+          <p className="mt-1 text-[15px] sm:text-base leading-[1.9]">جزئیات زیر را بررسی کنید. این فقط یک پیش‌نمایش در مرورگر است؛ سفارشی ثبت نمی‌شود.</p>
         </div>
       </div>
       <dl className="divide-y divide-line border-y border-line">
         {rows.map((row) => (
           <div key={row.label} className="grid gap-2 py-4 sm:grid-cols-[130px_1fr_auto] sm:items-start sm:gap-4">
-            <dt className="text-[0.62rem] text-champagne-dark">{row.label}</dt>
-            <dd className="whitespace-pre-wrap text-sm leading-6 text-ink">{row.value}</dd>
+            <dt className="text-[14px] text-champagne-dark">{row.label}</dt>
+            <dd className="whitespace-pre-wrap text-ink text-[15px] sm:text-base leading-[1.9]">{row.value}</dd>
             <button
               type="button"
               onClick={() => onEdit(row.step)}
               aria-label={`ویرایش ${row.label}`}
-              className="inline-flex min-h-11 w-fit items-center text-[0.6rem] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-champagne-dark"
+              className="inline-flex min-h-11 w-fit items-center text-[14px] text-muted-dark underline decoration-line underline-offset-4 transition-colors hover:text-champagne-dark"
             >
               ویرایش
             </button>
@@ -64,8 +64,8 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
       </dl>
 
       <div className="soft-panel mt-6 p-5">
-        <h3 className="font-serif text-2xl text-ink">جزئیات قیمت نمایشی</h3>
-        <dl className="mt-4 space-y-3 text-xs">
+        <h3 className="font-serif text-ink card-title">جزئیات قیمت نمایشی</h3>
+        <dl className="mt-4 space-y-3 text-[15px] sm:text-base leading-[1.9]">
           {breakdown.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4">
               <dt className="text-muted-dark">{label}</dt>
@@ -73,12 +73,12 @@ export default function GiftReviewStep({ gift, bracelet, necklace, pricing, onEd
             </div>
           ))}
           <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
-            <dt className="text-[0.62rem] text-champagne-dark">مبلغ نهایی نمایشی برآوردی</dt>
-            <dd aria-live="polite" className="font-serif text-3xl text-ink">{formatPrice(pricing.total)}</dd>
+            <dt className="text-[14px] text-champagne-dark">مبلغ نهایی نمایشی برآوردی</dt>
+            <dd aria-live="polite" className="font-serif text-[24px] leading-[1.4] text-ink">{formatPrice(pricing.total)}</dd>
           </div>
         </dl>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted-dark">این فقط یک پیش‌نمایش در مرورگر است. پرداخت، تسویه یا پردازش سفارشی متصل نیست.</p>
+      <p className="mt-4 text-muted-dark text-[15px] sm:text-base leading-[1.9]">این فقط یک پیش‌نمایش در مرورگر است. پرداخت، تسویه یا پردازش سفارشی متصل نیست.</p>
     </div>
   );
 }

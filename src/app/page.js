@@ -32,7 +32,7 @@ export default function HomePage() {
           <h1
             aria-label="GOLDORA"
             dir="ltr"
-            className="relative z-20 select-none text-center font-serif text-[17vw] font-normal leading-[0.95] text-ink lg:text-[16vw] 2xl:text-[16rem]"
+            className="relative z-20 select-none text-center font-serif text-ink hero-title"
           >
             GOLDORA
           </h1>
@@ -53,10 +53,10 @@ export default function HomePage() {
           <div className="mt-8 grid items-end gap-10 border-t border-ink/20 pt-8 sm:mt-10 sm:pt-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             {/* Left: Editorial Intro + Pill CTA */}
             <div className="flex flex-col items-start">
-              <p className="font-serif text-3xl leading-[1.35] text-ink sm:text-4xl">
+              <p className="font-serif text-ink section-title">
                 کلکسیون ۲۰۲۶
               </p>
-              <p className="mt-3 max-w-md text-xs leading-relaxed text-ink/80 sm:text-sm">
+              <p className="mt-3 max-w-md text-ink/80 text-[15px] sm:text-base leading-[1.9]">
                 زیور ظریف برای سبک زندگی، عزیزان و لحظاتی که ارزش نگه داشتن دارند.
               </p>
               <Link href="/collection" className="btn btn-primary mt-6">
@@ -67,7 +67,7 @@ export default function HomePage() {
 
             {/* Right: Tagline + Category Stack */}
             <div className="flex flex-col gap-6">
-              <p className="text-start font-serif text-lg leading-[1.35] text-ink sm:text-xl lg:text-end">
+              <p className="text-start font-serif text-ink leading-[1.9] lg:text-end">
                 طلای شخصی‌سازی‌شده برای لحظات ماندگار
               </p>
 
@@ -77,7 +77,7 @@ export default function HomePage() {
                     <li key={category.slug}>
                       <Link
                         href={`/collection/${category.slug}`}
-                        className="group flex min-h-12 items-center justify-between py-2.5 text-[0.68rem] font-medium text-ink transition-opacity hover:opacity-70"
+                        className="group flex min-h-12 items-center justify-between py-2.5 text-[14px] font-medium text-ink transition-opacity hover:opacity-70"
                       >
                         <span>{category.name}</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -97,12 +97,12 @@ export default function HomePage() {
           {/* Left Column: Giant Muted Serif Heading + Story Copy + Pill CTA */}
           <div className="flex flex-col justify-between">
             <div>
-              <h2 className="editorial-display text-6xl sm:text-7xl lg:text-[6.2rem] xl:text-[7.2rem]">
+              <h2 className="text-stone-display section-title">
                 داستان
                 <br />
                 ما
               </h2>
-              <div className="mt-10 max-w-md space-y-5 text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
+              <div className="mt-10 max-w-md space-y-5 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 <p>
                   GOLDORA با ایده‌ای ساده آغاز شد: زیور باید فراتر از یک ترند باشد. ما طلای گرم ۱۸ عیار، تناسبات سنجیده و لمس انسانی آتلیه را گرد هم می‌آوریم تا قطعاتی بسازیم که از نخستین استفاده، حس شخصی داشته باشند.
                 </p>
@@ -125,7 +125,7 @@ export default function HomePage() {
 
           {/* Right Column: Lead Editorial Paragraph + Rounded-Top-Left Framed Image */}
           <div className="flex flex-col justify-between gap-10">
-            <p className="max-w-lg text-xs leading-6 text-muted-dark sm:text-sm sm:leading-7">
+            <p className="max-w-lg text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               در GOLDORA باور داریم زیور چیزی فراتر از اکسسوری است؛ بیانگر گرما، خاطره و هنر آرام است. هر فرم، شکل ماندگار را با جایی برای داستان شما متعادل می‌کند.
             </p>
 
@@ -152,17 +152,17 @@ export default function HomePage() {
             <div>
               <h2
                 id="our-products-heading"
-                className="font-serif text-[28px] font-normal leading-[1.4] text-ink sm:text-[36px] sm:leading-[1.4]"
+                className="font-serif text-ink section-title"
               >
                 قطعات ما
               </h2>
-              <p className="mt-1 max-w-md text-sm leading-[22px] text-muted-dark">
+              <p className="mt-1 max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                 تراش‌خورده از طلای توپر ۱۸ عیار برای لحظات روزمره—هر فرم امضادار را کاوش کنید.
               </p>
             </div>
             <Link
               href="/collection"
-              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-ivory px-6 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:bg-cream sm:self-auto"
+              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-ivory px-6 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-cream sm:self-auto"
             >
               <span>دیدن همه</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -205,7 +205,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <h2
               id="most-loved-heading"
-              className="editorial-display max-w-4xl text-5xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]"
+              className="text-stone-display max-w-4xl section-title"
             >
               محبوب‌ترین
               <br />

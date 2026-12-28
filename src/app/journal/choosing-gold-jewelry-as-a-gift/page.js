@@ -68,7 +68,7 @@ export default function GiftGuidePage() {
         secondaryImageAlt={giftGuideSecondaryImageAlt}
         secondaryImagePosition="65% center"
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.62rem] text-muted-dark">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted-dark">
           <span>راهنمای هدیه</span>
           <span aria-hidden="true">·</span>
           <span>۶ دقیقه مطالعه</span>
@@ -82,39 +82,39 @@ export default function GiftGuidePage() {
               <span aria-hidden="true" className="h-px w-8 bg-champagne" />
               <p className="eyebrow text-champagne-dark">هنر هدیه دادن</p>
             </div>
-            <h2 className="mt-5 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="mt-5 font-serif text-ink section-title">
               از شخص شروع کنید، نه از برچسب قیمت.
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               بهترین هدیه زیور طلا لزوماً پرزرق‌وبرق‌ترین قطعه نیست. آن است که کاملاً شبیه خودشان حس شود: زنجیری که همیشه به آن دست می‌زنند، انگشتری متناسب با دستشان، یا گوشواره‌ای که آماده شدن را به مناسبت تبدیل می‌کند.
             </p>
-            <p className="mt-5 text-base leading-8 text-muted-dark">
+            <p className="mt-5 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               با چند مشاهده شروع کنید. قطعات ظریف و آرام را ترجیح می‌دهند یا چیزی با حضور بیشتر؟ طلا را هر روز می‌پوشند یا برای لحظه‌های خاص نگه می‌دارند؟ پاسخ شما را از هر فهرست ترندی دورتر می‌برد.
             </p>
 
             <h2
               id="gold-guide"
-              className="mt-14 scroll-mt-24 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl"
+              className="mt-14 scroll-mt-24 font-serif text-ink section-title"
             >
               طلا زبانی خاص خود دارد.
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               طلای زرد گرمایی دارد که بلافاصله آشنا حس می‌شود. می‌توان آن را به درخشش نرم صیقل داد یا با بافتی ملایم رها کرد؛ با کت‌وشلوار و لباس ساده به یک اندازه پوشیدنی است. هنگام انتخاب زیور طلای هدیه، به پرداخت به اندازه عیار توجه کنید.
             </p>
 
             <div className="my-10 border-y border-line py-8">
-              <blockquote className="font-serif text-3xl leading-[1.35] text-ink sm:text-4xl">
+              <blockquote className="font-serif text-ink section-title">
                 «هدیه معنادار درباره داشتنِ بیشتر نیست؛ درباره انتخابِ درست است.»
               </blockquote>
-              <p className="mt-4 text-[0.62rem] text-champagne-dark">
+              <p className="mt-4 text-[14px] text-champagne-dark">
                 نگاه GOLDORA
               </p>
             </div>
 
-            <h2 className="font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="font-serif text-ink section-title">
               راهنمای کوچک طلا.
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               عیار به خلوص طلا اشاره دارد. برای زیور ظریف، ۱۸ عیار انتخابی غنی و لوکس است و ۱۴ عیار گزینه‌ای بادوام برای استفاده روزمره فراهم می‌کند. اگر مطمئن نیستید، گردنبند زنجیری طلای کلاسیک یا جفت گوشواره طلای ساده نقطه شروع مناسبی است.
             </p>
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -136,21 +136,21 @@ export default function GiftGuidePage() {
                 ],
               ].map(([karat, title, text]) => (
                 <div key={karat} className="border-t border-champagne/50 pt-5">
-                  <p dir="ltr" className="font-serif text-3xl text-champagne-dark">
+                  <p dir="ltr" className="font-serif text-champagne-dark section-title">
                     {karat}
                   </p>
-                  <h3 className="mt-2 font-serif text-xl text-ink">{title}</h3>
-                  <p className="mt-2 text-xs leading-6 text-muted-dark">
+                  <h3 className="mt-2 font-serif text-ink card-title">{title}</h3>
+                  <p className="mt-2 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                     {text}
                   </p>
                 </div>
               ))}
             </div>
 
-            <h2 className="mt-14 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="mt-14 font-serif text-ink section-title">
               یک حس را انتخاب کنید.
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               انگشتر طلا می‌تواند مثل وعده باشد. آویز می‌تواند یادبود باشد. گوشواره می‌تواند نشانه‌ای آرام و شخصی باشد که هر روز همراه اوست. لحظه‌ای را تصور کنید که می‌خواهید قطعه همراهتان باشد، سپس فرمی را بیابید که آن را کامل کند.
             </p>
             <ul className="mt-7 space-y-4 text-sm leading-7 text-muted-dark">
@@ -191,21 +191,21 @@ export default function GiftGuidePage() {
 
             <h2
               id="care"
-              className="mt-14 scroll-mt-24 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl"
+              className="mt-14 scroll-mt-24 font-serif text-ink section-title"
             >
               نزدیک نگه دارید، درخشان نگه دارید.
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               زیور طلا برای زندگی ساخته شده است. هر قطعه را جداگانه در کیسه نرم یا جعبه زیور نگه دارید، دور از عطر و پاک‌کننده‌های خانگی، و با پارچه نرم بدون پرز به‌آرامی صیقل دهید. مراقبت کوچک، راه زیادی برای حفظ درخشش قطعه است.
             </p>
-            <p className="mt-5 text-base leading-8 text-muted-dark">
+            <p className="mt-5 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               اگر قطعه را هر روز استفاده می‌کنید، قفل راحت و تناسبی را انتخاب کنید که پوشیدن آن طبیعی باشد. زیباترین هدیه آن است که هر روز همراه او بماند.
             </p>
 
-            <h2 className="mt-14 font-serif text-4xl leading-[1.35] text-ink sm:text-5xl">
+            <h2 className="mt-14 font-serif text-ink section-title">
               برگزیده GOLDORA
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-dark">
+            <p className="mt-6 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               برای هدیه‌ای با داستان بیشتر،{" "}
               <Link
                 href={`/product/${featuredGiftProduct.slug}`}
@@ -228,7 +228,7 @@ export default function GiftGuidePage() {
 
           <aside className="h-fit border border-line bg-cream/55 p-7 lg:sticky lg:top-24">
             <p className="eyebrow text-champagne-dark">نسخه کوتاه</p>
-            <ul className="mt-5 space-y-4 text-xs leading-6 text-muted-dark">
+            <ul className="mt-5 space-y-4 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
               <li>استایلی را انتخاب کنید که با کمد روزمره شما هماهنگ باشد.</li>
               <li>برای جلوه بیشتر، طلای ۱۸ عیار و برای استفاده روزمره، طلای ۱۴ عیار را انتخاب کنید.</li>
               <li>قفل راحت و پرداخت موردپسند خود را انتخاب کنید.</li>

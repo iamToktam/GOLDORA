@@ -70,10 +70,10 @@ export default function BraceletPreview({ chain, charms, idPrefix = "bracelet" }
     >
       <rect width="640" height="360" fill="#f1eadf" />
       <BraceletArtwork chain={chain} charms={charms} idPrefix={idPrefix} />
-      <text x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing="0">
+      <text className="preview-caption preview-caption-chain" x="32" y="34" direction="rtl" textAnchor="end" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14" letterSpacing="0">
         پیش‌نمایش تعاملی دوبعدی
       </text>
-      <text x="320" y="340" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="11">
+      <text className="preview-caption preview-caption-chain" x="320" y="340" textAnchor="middle" fill="#62655e" fontFamily="Arial, sans-serif" fontSize="14">
         {charms.length === 0 ? "زنجیر شما، آماده آویز" : `${formatNumber(charms.length)} آویز · جابه‌جایی با فلش‌ها`}
       </text>
     </svg>

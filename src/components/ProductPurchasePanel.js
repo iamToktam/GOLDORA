@@ -94,7 +94,7 @@ export default function ProductPurchasePanel({
       key: "details",
       title: "جزئیات محصول",
       content: (
-        <dl className="space-y-2.5 text-xs leading-6">
+        <dl className="space-y-2.5 text-[15px] sm:text-base leading-[1.9]">
           <div className="flex justify-between gap-4">
             <dt className="text-muted-dark">
               جنس
@@ -126,7 +126,7 @@ export default function ProductPurchasePanel({
       key: "care",
       title: "نگهداری و عیار",
       content: (
-        <p className="text-xs leading-6 text-muted-dark">
+        <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">
           از طلای زرد توپر ۱۸ عیار ساخته شده است؛ گرمایی ماندگار برای استفاده روزمره. هر قطعه را جداگانه در کیسه نرم نگه دارید، دور از عطر و لوسیون، و با پارچه بدون پرز به‌آرامی صیقل دهید.
         </p>
       ),
@@ -135,7 +135,7 @@ export default function ProductPurchasePanel({
       key: "shipping",
       title: "ارسال و بسته‌بندی",
       content: (
-        <p className="text-xs leading-6 text-muted-dark">
+        <p className="text-muted-dark text-[15px] sm:text-base leading-[1.9]">
           در جعبه یادبود GOLDORA ارائه می‌شود، با ارسال بیمه‌شده رایگان و بازگرداندن قطعات استفاده‌نشده تا ۳۰ روز. یادداشت هدیه و حکاکی سفارشی درب نیز در استودیوی هدیه در دسترس است.
         </p>
       ),
@@ -147,10 +147,10 @@ export default function ProductPurchasePanel({
       {/* Variant Selector */}
       <fieldset>
         <div className="flex items-center justify-between">
-          <legend className="text-[0.65rem] font-medium text-muted-dark">
+          <legend className="text-[14px] font-medium text-muted-dark">
             {variantLabel}
           </legend>
-          <span className="text-xs text-ink">{formatVariant(selectedVariant)}</span>
+          <span className="text-[14px] text-ink">{formatVariant(selectedVariant)}</span>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2.5">
@@ -162,7 +162,7 @@ export default function ProductPurchasePanel({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedVariant(option)}
-                className={`min-h-11 border px-4 py-2 text-xs transition-colors ${
+                className={`min-h-11 border px-4 py-2 text-[14px] transition-colors ${
  isSelected
  ? "border-champagne bg-champagne/10 text-ink"
  : "border-line bg-transparent text-muted-dark hover:border-champagne/60 hover:text-ink"
@@ -203,7 +203,7 @@ export default function ProductPurchasePanel({
       <div className="mt-4">
         <Link
           href="/customize/gift"
-          className="inline-flex min-h-11 items-center gap-2 text-[0.64rem] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-[14px] text-champagne-dark underline decoration-champagne/50 underline-offset-4 transition-colors hover:text-ink"
         >
           <span>این قطعه را به‌صورت هدیه بسته‌بندی کنید</span>
           <ArrowRight className="h-3 w-3" />
@@ -224,7 +224,7 @@ export default function ProductPurchasePanel({
                 onClick={() => toggleAccordion(section.key)}
                 className="flex min-h-13 w-full items-center justify-between py-4 text-start"
               >
-                <span className="text-[0.68rem] font-medium text-ink">
+                <span className="text-[14px] font-medium text-ink">
                   {section.title}
                 </span>
                 <span

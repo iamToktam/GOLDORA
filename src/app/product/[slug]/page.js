@@ -98,7 +98,7 @@ export default async function ProductPage({ params }) {
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover object-center"
           />
-          <span className="absolute bottom-5 start-5 bg-ivory/90 px-3 py-2 text-[0.54rem] text-champagne-dark backdrop-blur-sm sm:bottom-8 sm:start-8">
+          <span className="absolute bottom-5 start-5 bg-ivory/90 px-3 py-2 text-[14px] text-champagne-dark backdrop-blur-sm sm:bottom-8 sm:start-8">
             برگزیده GOLDORA
           </span>
         </div>
@@ -111,15 +111,15 @@ export default async function ProductPage({ params }) {
             </p>
           </div>
 
-          <h1 className="mt-5 max-w-lg break-words font-serif text-4xl leading-[1.35] text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-lg break-words font-serif text-ink hero-title">
             {product.name}
           </h1>
 
-          <p className="mt-5 font-serif text-2xl text-ink">
+          <p className="mt-5 font-serif text-[20px] leading-[1.4] text-ink sm:text-[24px]">
             {formatPrice(product.price)}
           </p>
 
-          <p className="mt-5 max-w-md text-sm leading-7 text-muted-dark sm:text-base sm:leading-8">
+          <p className="mt-5 max-w-md text-muted-dark text-[15px] sm:text-base leading-[1.9]">
             {product.description}
           </p>
 
@@ -160,13 +160,13 @@ export default async function ProductPage({ params }) {
               ],
             ].map(([number, title, text]) => (
               <div key={number} className="border-t border-champagne/50 pt-5">
-                <p className="text-[0.58rem] text-champagne-dark">
+                <p className="text-[14px] text-champagne-dark">
                   {number}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+                <h3 className="mt-3 font-serif text-ink card-title">
                   {title}
                 </h3>
-                <p className="mt-3 text-xs leading-6 text-muted-dark sm:text-sm">
+                <p className="mt-3 text-muted-dark text-[15px] sm:text-base leading-[1.9]">
                   {text}
                 </p>
               </div>

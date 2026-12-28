@@ -3,7 +3,7 @@ import { formatPrice } from "@/lib/format";
 export default function ChainSelector({ options, selected, onChange, legend = "زنجیر خود را انتخاب کنید" }) {
   return (
     <fieldset>
-      <legend className="text-[0.65rem] font-medium text-champagne-dark">
+      <legend className="text-[14px] font-medium text-champagne-dark">
         {legend}
       </legend>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -22,12 +22,12 @@ export default function ChainSelector({ options, selected, onChange, legend = "�
  }`}
             >
               <span className="flex items-start justify-between gap-3">
-                <span className="font-serif text-2xl text-ink">{option.name}</span>
-                <span className="shrink-0 pt-1 text-xs text-ink">{formatPrice(option.price)}</span>
+                <span className="font-serif text-ink card-title">{option.name}</span>
+                <span className="shrink-0 pt-1 text-[14px] text-ink">{formatPrice(option.price)}</span>
               </span>
-              <span className="mt-2 block text-xs leading-5 text-muted-dark">{option.description}</span>
+              <span className="mt-2 block text-[14px] leading-5 text-muted-dark">{option.description}</span>
               {isSelected ? (
-                <span className="mt-3 block text-[0.58rem] text-champagne-dark">
+                <span className="mt-3 block text-[14px] text-champagne-dark">
                   انتخاب‌شده
                 </span>
               ) : null}
